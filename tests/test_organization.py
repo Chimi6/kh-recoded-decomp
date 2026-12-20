@@ -125,8 +125,8 @@ class OrganizationTests(unittest.TestCase):
         inv["arm7"] = {"code_bytes": None, "code_ranges": [], "symbols": {}}
         catalog = json.loads((ROOT / "config/bk9e/organization.json").read_text())
         result = build_hierarchy(inv, [], catalog)
-        self.assertEqual(result["code_bytes"], 1_768_220)
-        self.assertEqual(result["identified_functions"], 10_519)
+        self.assertEqual(result["code_bytes"], 1_772_936)
+        self.assertEqual(result["identified_functions"], 10_559)
         owners = set()
         for system in result["systems"]:
             for module in system["modules"]:
@@ -135,7 +135,7 @@ class OrganizationTests(unittest.TestCase):
                         key = (module["module"], function["symbol"])
                         self.assertNotIn(key, owners)
                         owners.add(key)
-        self.assertEqual(len(owners), 10_519)
+        self.assertEqual(len(owners), 10_559)
         self.assertEqual(result["matched_c_bytes"], 0)
 
 
