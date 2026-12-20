@@ -28,14 +28,14 @@ ARM7 is outside these figures.
 <!-- regions:start -->
 | Region | C code bytes | % | Functions |
 |---|---:|---:|---:|
-| **US** `BK9E` | 1,619,974 / 1,768,220 | **91.6%** | 10,173 / 10,359 |
+| **US** `BK9E` | 1,680,266 / 1,768,220 | **95.0%** | 10,333 / 10,519 |
 | **EU** `BK9P` | 1,699,782 / 1,771,024 | **96.0%** | 10,489 / 10,625 |
 | US verified original assembly (not C) | 22,966 | 1.3% | 171 |
 | EU verified library code (hand-written ARM: MobiClip, NitroSDK, MSL, DS Protect; not C) | 71,242 | 4.0% | 136 |
 | EU C + verified library code | 1,771,024 / 1,771,024 | **100.0%** | |
-| **Shared** (same function, matched in both) | 1,501,296 | 84.8% of EU | 9,296 |
+| **Shared** (same function, matched in both) | 1,561,588 | 88.2% of EU | 9,456 |
 
-8,175 shared functions are stored once in `src/` and built for both regions; 1,121 still have separate EU copies. 877 matched functions are US-only so far and 1,193 are EU-only. EU numbers come from `eu/tools/audit_progress.py`; per-module EU detail is in [eu/PROGRESS.md](eu/PROGRESS.md).
+8,175 shared functions are stored once in `src/` and built for both regions; 1,281 still have separate EU copies. 877 matched functions are US-only so far and 1,033 are EU-only. EU numbers come from `eu/tools/audit_progress.py`; per-module EU detail is in [eu/PROGRESS.md](eu/PROGRESS.md).
 <!-- regions:end -->
 
 US detail:
