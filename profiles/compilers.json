@@ -14,6 +14,15 @@
     "mwccarm-3.0-139": {
       "executable": ".tools/mwccarm/mwccarm/2.0/sp2p4/mwccarm.exe",
       "sha256": "6026d180647c2edce21901135e638960567277f615db318ec461be7e2d23c914"
+    },
+    "mwccarm-4.0-1024": {
+      "executable": ".tools/mwccarm/mwccarm/dsi/1.1p1/mwccarm.exe",
+      "sha256": "bcc7d0579ccbb8635ede2d61861bd4599ada44aa4478ebc9d03e6affe2eefe41"
+    },
+    "mwccarm-3.0-138": {
+      "executable": ".tools/mwccarm/mwccarm/2.0/sp2p3/mwccarm.exe",
+      "sha256": "900e6b2ce072b5c178e98d47468f83caa8156eda7fb2e1efa786535b73cf86f2",
+      "extra_flags": ["-fp", "soft", "-ipa", "file"]
     }
   },
   "flags": ["-c", "-O4,p", "-proc", "arm946e", "-interworking", "-lang", "c99", "-enum", "int", "-char", "signed", "-inline", "on,noauto", "-Cpp_exceptions", "off", "-gccext,on"]
