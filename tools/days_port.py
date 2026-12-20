@@ -67,7 +67,7 @@ def compiler_command(variant: str, source: Path, obj: Path, thumb: bool) -> list
     config = cm.compiler_config()
     exe = ROOT / config["variants"][variant]["executable"]
     flags = list(config["flags"]) + ["-i", str(DAYS / "include")] + (["-thumb"] if thumb else [])
-    return [str(exe), *flags, "-o", str(obj), str(source)]
+    return [*cm.launcher(), str(exe), *flags, "-o", str(obj), str(source)]
 
 
 def read_functions(obj: bytes) -> list[dict]:

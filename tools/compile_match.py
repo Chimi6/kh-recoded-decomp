@@ -9,6 +9,7 @@ import io
 import json
 import os
 import re
+import shutil
 import struct
 import subprocess
 import urllib.request
@@ -172,6 +173,17 @@ def link_function(obj: bytes, function_name: str, address: int, bindings: dict[s
 
 
 @functools.lru_cache(maxsize=None)
+def launcher() -> tuple[str, ...]:
+    """Command prefix that runs the Windows compilers: none on Windows, wibo or Wine elsewhere."""
+    if os.name == "nt":
+        return ()
+    found = os.environ.get("MWCC_LAUNCHER") or shutil.which("wibo") or shutil.which("wine")
+    if not found:
+        raise RuntimeError("wibo or Wine is required to run the compilers; add one to PATH or set MWCC_LAUNCHER")
+    return (found,)
+
+
+@functools.lru_cache(maxsize=None)
 def executable_digest(executable: Path, mtime_ns: int) -> str:
     return digest(executable)
 
@@ -192,14 +204,14 @@ def compile_entry(entry: dict, address: int, output: Path) -> dict:
     mode = entry['mode']
     if mode not in ('arm', 'thumb'):
         raise RuntimeError("Function mode must be arm or thumb")
-    flags = list(config['flags']) + ['-i', str(INCLUDE_DIR)]
+    flags = list(config['flags']) + variant.get('extra_flags', []) + ['-i', str(INCLUDE_DIR)]
     if source.suffix == '.cpp':
         flags[flags.index('c99')] = 'c++'
     if mode == 'thumb':
         flags.append('-thumb')
     obj = output.with_suffix('.o')
     env = dict(os.environ, LM_LICENSE_FILE=str(ROOT / config['license']))
-    command = [str(executable), *flags, '-o', str(obj), str(source)]
+    command = [*launcher(), str(executable), *flags, '-o', str(obj), str(source)]
     compiled = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True)
     if compiled.returncode:
         raise RuntimeError(compiled.stdout + compiled.stderr)

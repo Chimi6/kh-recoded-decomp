@@ -197,7 +197,8 @@ def link_rom(rom: Path) -> Path:
     text = lcf.read_text(encoding="utf-8").replace("ALIGNALL(4);", "")
     lcf.write_text(text.replace("SECTIONS {\n", "SECTIONS {\n" + absolutes, 1), encoding="utf-8")
     elf = delinked / "arm9.elf"
-    args = [str(linker), "-proc", "arm946e", "-nostdlib", "-interworking", "-nodead", "-m", "Entry",
+    from compile_match import launcher
+    args = [*launcher(), str(linker), "-proc", "arm946e", "-nostdlib", "-interworking", "-nodead", "-m", "Entry",
             "-map", "closure,unused", "-o", str(elf), f"@{delinked / 'objects.txt'}", str(delinked / "arm9.lcf")]
     print("+", " ".join(args))
     env = dict(os.environ, LM_LICENSE_FILE=str(ROOT / compilers["license"]))

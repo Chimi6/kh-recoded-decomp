@@ -129,10 +129,10 @@ def compile_source(entry: dict) -> bytes:
             compile_match.validate_c_source(source)
             config = compile_match.compiler_config()
             variant = config["variants"][entry["compiler"]]
-            flags = list(config["flags"]) + ["-i", str(compile_match.INCLUDE_DIR)]
+            flags = list(config["flags"]) + variant.get("extra_flags", []) + ["-i", str(compile_match.INCLUDE_DIR)]
             env = dict(os.environ, LM_LICENSE_FILE=str(ROOT / config["license"]))
             result = subprocess.run(
-                [str(ROOT / variant["executable"]), *flags, "-o", str(obj), str(source)],
+                [*compile_match.launcher(), str(ROOT / variant["executable"]), *flags, "-o", str(obj), str(source)],
                 cwd=ROOT, env=env, capture_output=True, text=True,
             )
         if result.returncode:
