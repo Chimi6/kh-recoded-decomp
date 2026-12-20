@@ -1,40 +1,14 @@
-#include "src/overlays/ov086/RecordPageMenu.h"
-
-extern u32 ReadSessionPackedBits(int bitOffset, u32 bitCount);
-extern void *GetPackedFileEntry(int *messages, int messageId);
-extern void DrawTextAnchored(void *layer, int x, int y, int color, u32 flags, const u16 *text);
-extern int GetPageSectionIndex(RecordPageMenu *menu);
-extern int FindThresholdRank(int section, u32 value);
-extern void *OS_SNPrintf_0202e094(char *buffer, unsigned int count, const char *format, ...);
-extern void DrawRecordRowNames(RecordPageMenu *menu, int row, int rank);
-
-void DrawRecordStatisticsRow(RecordPageMenu *menu, int row)
-{
-    RecordRowMessageIds labels = gRecordRowLabelMessageIds;
-    RecordRowMessageIds ranks = gRecordRankMessageIds;
-    u16 valueText[16];
-    u32 bitOffset;
-    u32 value;
-    const u16 *label;
-    int rank;
-    int y = row * 0x48;
-
-    if (menu->stepCount > 1) {
-        bitOffset = gRecordStepCounterBitOffsets[menu->stepCount - 2][row];
-    } else {
-        bitOffset = gRecordPageCounterBitOffsets[menu->pageIndex][row];
-    }
-    value = ReadSessionPackedBits(bitOffset, 20);
-    label = GetPackedFileEntry((int *)&menu->messages, labels.ids[row]);
-    DrawTextAnchored(menu->textLayer, 6, y + 3, 1, 0x209, label);
-    DrawTextAnchored(menu->textLayer, 5, y + 2, 2, 0x209, label);
-    DrawTextAnchored(menu->textLayer, 80, y + 2, 6, 0x209,
-                     GetPackedFileEntry((int *)&menu->messages, 22));
-    rank = FindThresholdRank(GetPageSectionIndex(menu), value);
-    DrawTextAnchored(menu->textLayer, 135, y + 2, 2, 0x209,
-                     GetPackedFileEntry((int *)&menu->messages, ranks.ids[rank]));
-    OS_SNPrintf_0202e094((char *)valueText, 16, (const char *)gRecordStatisticNumberFormat, value);
-    DrawTextAnchored(menu->textLayer, 185, y + 2, 2, 0x821, valueText);
-    DrawTextAnchored(menu->textLayer, 185, y + 2, 2, 0x821, valueText);
-    DrawRecordRowNames(menu, row, rank);
-}
+#define DrawRecordRowNames_020bf8a4 DrawRecordRowNames
+#define DrawRecordStatisticsRow_020bf9d4 DrawRecordStatisticsRow
+#define DrawTextAnchored_020015a0 DrawTextAnchored
+#define FindThresholdRank_0207ebf4 FindThresholdRank
+#define GetPackedFileEntry_020ba2a8 GetPackedFileEntry
+#define GetPageSectionIndex_020bf810 GetPageSectionIndex
+#define OS_SNPrintf_0202e080 OS_SNPrintf_0202e094
+#define ReadSessionPackedBits_02064574 ReadSessionPackedBits
+#define gRecordPageCounterBitOffsets_020c22b0 gRecordPageCounterBitOffsets
+#define gRecordRankMessageIds_020c2118 gRecordRankMessageIds
+#define gRecordRowLabelMessageIds_020c2138 gRecordRowLabelMessageIds
+#define gRecordStatisticNumberFormat_020c2fc8 gRecordStatisticNumberFormat
+#define gRecordStepCounterBitOffsets_020c219c gRecordStepCounterBitOffsets
+#include "src/ov086/unclassified_helpers/DrawRecordStatisticsRow_020bf9d4.c"

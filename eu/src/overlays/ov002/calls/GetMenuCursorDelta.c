@@ -1,15 +1,4 @@
-#include "../include/ov002/MenuTouchState.h"
-
-void GetMenuCursorDelta(MenuTouchPosition *out)
-{
-    MenuTouchState *state = gMenuCursorState;
-    int current = state->current;
-    int previous = gMenuCursorNextPoint[current];
-    MenuTouchPosition delta;
-
-    delta.x = state->points[current].x;
-    delta.y = state->points[current].y;
-    delta.x -= state->points[previous].x;
-    delta.y -= state->points[previous].y;
-    *out = delta;
-}
+#define GetMenuCursorDelta_02066ad0 GetMenuCursorDelta
+#define gMenuCursorNextPoint_0206c434 gMenuCursorNextPoint
+#define gMenuCursorState_0206c46c gMenuCursorState
+#include "src/ov002/unclassified_helpers/GetMenuCursorDelta_02066ad0.c"

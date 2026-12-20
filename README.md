@@ -35,7 +35,7 @@ ARM7 is outside these figures.
 | EU C + verified library code | 1,771,024 / 1,771,024 | **100.0%** | |
 | **Shared** (same function, matched in both) | 1,501,296 | 84.8% of EU | 9,296 |
 
-8,125 shared functions are stored once in `src/` and built for both regions; 1,171 still have separate EU copies. 877 matched functions are US-only so far and 1,193 are EU-only. EU numbers come from `eu/tools/audit_progress.py`; per-module EU detail is in [eu/PROGRESS.md](eu/PROGRESS.md).
+8,175 shared functions are stored once in `src/` and built for both regions; 1,121 still have separate EU copies. 877 matched functions are US-only so far and 1,193 are EU-only. EU numbers come from `eu/tools/audit_progress.py`; per-module EU detail is in [eu/PROGRESS.md](eu/PROGRESS.md).
 <!-- regions:end -->
 
 US detail:
