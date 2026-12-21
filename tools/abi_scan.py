@@ -702,6 +702,115 @@ def cmd_fix_short(report_path: Path, jobs: int, dry: bool, only: str | None) -> 
     return 0
 
 
+# ---------------------------------------------------------------------------
+# Structure results declared in the other form: portable blocks (the form EU #4 settled on)
+
+PORTABLE_NOTE = ("/* {name} is defined in the {form} form. CodeWarrior passes the result's address in r0 either way,\n"
+                 "   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through\n"
+                 "   {helper}. */\n")
+
+
+def _named_params(params: str) -> list[tuple[str, str]] | None:
+    """[(declaration with a name, name)] for a C parameter list; None if it is not simple."""
+    params = params.strip()
+    if params in ("", "void"):
+        return []
+    out = []
+    for i, part in enumerate(p.strip() for p in params.split(",")):
+        if "(" in part or part == "...":
+            return None
+        m = re.fullmatch(r"(.*?[\s*])([A-Za-z_]\w*)", part)
+        if m and m.group(1).strip() and m.group(2) not in ("int", "u32", "s32", "fx32", "u16", "s16", "u8", "s8",
+                                                           "BOOL", "char", "short", "long", "unsigned", "signed"):
+            out.append((part, m.group(2)))
+        else:
+            out.append((f"{part} a{i}" if not part.endswith("*") else f"{part}a{i}", f"a{i}"))
+    return out
+
+
+def portable_struct_block(unit_text: str, name: str, defined_form: str) -> str | None:
+    """Rewrite one unit so that its declaration of `name` sits in a portable block; None if not simple."""
+    decls = list(re.finditer(r"(?m)^extern\s+([^;()]*?)\b" + re.escape(name) + r"\s*\(([^()]*)\)\s*;[ \t]*\n", unit_text))
+    if len(decls) != 1 or "__MWERKS__" in unit_text and name + "Value" in unit_text:
+        return None
+    decl = decls[0]
+    ret, params = decl.group(1).strip(), decl.group(2)
+    named = _named_params(params)
+    if named is None:
+        return None
+    if defined_form == "pointer":
+        # this unit says `T f(P)`; the definition is `void f(T *out, P)`
+        helper = name + "Value"
+        other_params = ", ".join([f"{ret} *out"] + [d for d, _ in named])
+        inline = (f"static inline {ret} {helper}({', '.join(d for d, _ in named) or 'void'})\n{{\n    {ret} out;\n\n"
+                  f"    {name}({', '.join(['&out'] + [n for _, n in named])});\n    return out;\n}}\n")
+        other = f"extern void {name}({other_params});\n"
+    else:
+        # this unit says `void f(T *out, P)`; the definition is `T f(P)`
+        if ret != "void" or not named or "*" not in named[0][0]:
+            return None
+        first = named[0][0]
+        struct = re.sub(r"\*\s*" + re.escape(named[0][1]) + r"$", "", first).strip()
+        struct = re.sub(r"^const\s+", "", struct)
+        helper = name + "Into"
+        rest = named[1:]
+        other = f"extern {struct} {name}({', '.join(d for d, _ in rest) or 'void'});\n"
+        inline = (f"static inline void {helper}({', '.join(d for d, _ in named)})\n{{\n"
+                  f"    *{named[0][1]} = {name}({', '.join(n for _, n in rest)});\n}}\n")
+    note = PORTABLE_NOTE.format(name=name, form=defined_form, helper=helper)
+    block = (note + "#if defined(__MWERKS__)\n" + decl.group(0) + f"#define {helper} {name}\n#else\n" + other + inline
+             + "#endif\n")
+    head, tail = unit_text[:decl.start()], unit_text[decl.end():]
+    tail = re.sub(r"\b" + re.escape(name) + r"(\s*\()", helper + r"\1", tail)
+    return head + block + tail
+
+
+def clang_errors(unit: str) -> int:
+    """Errors clang (not CodeWarrior: the other branch of portable blocks) finds in a unit."""
+    flags = [f for f in CLANG_FLAGS if f not in ("-Xclang", "-ast-dump=json")]
+    done = subprocess.run([clang(), *flags, "-I", str(ROOT / "include"), "-x", "c", unit], cwd=ROOT,
+                          capture_output=True, text=True)
+    return done.stderr.count("error:")
+
+
+def cmd_fix_struct(report_path: Path, jobs: int) -> int:
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    matches = {m["source"]: m for m in matched_units()}
+    fixed, failed = [], []
+    for site in report["sites"]["struct"]:
+        defined = "value" if any(v.endswith("(definition)") for v in site["value"]) else "pointer"
+        units = site["pointer"] if defined == "value" else site["value"]
+        definition = next(v for v in site["value"] + site["pointer"] if v.endswith("(definition)"))
+        def_entry = matches[definition.replace(" (definition)", "")]
+        address = int(site["address"], 16)
+        for unit in units:
+            entry = matches.get(unit)
+            if entry is None:
+                continue
+            names = [n for n, v in entry.get("bindings", {}).items() if int(v, 16) & ~1 == address]
+            path = ROOT / unit
+            old = path.read_text(encoding="utf-8")
+            new = old
+            for name in names:
+                new = portable_struct_block(new, name, defined) or new
+            if new == old:
+                failed.append((unit, "not simple"))
+                continue
+            before = clang_errors(unit)
+            path.write_text(new, encoding="utf-8")
+            after = clang_errors(unit)
+            status = 1 if after > before else cmd_verify([unit], jobs, True)
+            if status:
+                path.write_text(old, encoding="utf-8")
+                failed.append((unit, "clang errors in the other branch" if after > before else "verify"))
+            else:
+                fixed.append((unit, names))
+    print(f"portable blocks in {len(fixed)} units; {len(failed)} left")
+    for unit, why in failed:
+        print("  LEFT", unit, str(why)[:200].replace("\n", " "))
+    return 0
+
+
 def cmd_show(symbol: str) -> None:
     program = abi_rom.cached_program()
     for key, analysis in program.analyses.items():
@@ -730,7 +839,12 @@ def main() -> int:
     fx.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     fx.add_argument("--dry-run", action="store_true")
     fx.add_argument("--only", help="only units whose path contains this")
+    fs = sub.add_parser("fix-struct", help="portable blocks for structure results declared in the other form")
+    fs.add_argument("--report", type=Path, default=CACHE / "report.json")
+    fs.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     args = parser.parse_args()
+    if args.command == "fix-struct":
+        return cmd_fix_struct(args.report, args.jobs)
     if args.command == "fix-short":
         return cmd_fix_short(args.report, args.jobs, args.dry_run, args.only)
     if args.command == "verify":
