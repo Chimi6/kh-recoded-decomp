@@ -184,6 +184,8 @@ class Program:
         self.modules = modules
         self.analyses: dict[tuple, Analysis] = {}
         self.params: dict[tuple, frozenset] = {}
+        # A call into an address several overlays share (relocation `overlays(a,b)`) may reach any of them.
+        self.alternatives: dict[tuple, set] = {}
 
     # -- lookup ------------------------------------------------------------
     def function_at(self, module: str, address: int) -> Function | None:
@@ -197,10 +199,11 @@ class Program:
         candidates = reloc[2] if reloc else []
         if reloc:
             address = reloc[1] & ~1
-        for name in candidates or [module, "arm9", "itcm", "dtcm"]:
-            if self.function_at(name, address):
-                return (name, address)
-        for name in ("arm9", "itcm", "dtcm"):
+        found = [(name, address) for name in candidates if self.function_at(name, address)]
+        if found:
+            self.alternatives[found[0]] = self.alternatives.get(found[0], set()) | set(found)
+            return found[0]
+        for name in [module, "arm9", "itcm", "dtcm"]:
             if self.function_at(name, address):
                 return (name, address)
         return None
@@ -226,6 +229,8 @@ class Program:
             reads, writes = raw.regs_access()
             reads, writes = set(_regs(raw, reads)), set(_regs(raw, writes))
             reads.discard(15)
+            if raw.mnemonic.startswith("mrc"):
+                reads, writes = set(), set(_reg_list(raw)) - {15}  # capstone lists mrc's destination as read
             conditional = raw.cc not in (A.ARM_CC_AL, A.ARM_CC_INVALID)
             nxt = address + raw.size
             mnem = raw.mnemonic
@@ -401,11 +406,21 @@ class Program:
     # -- liveness of r0-r3 ----------------------------------------------------
     def _uses(self, insn: Insn) -> frozenset:
         if insn.kind in ("call", "tail"):
-            callee = self.params.get(insn.target, frozenset()) if insn.target else frozenset()
+            callee = self.callee_params(insn.target)
             return (insn.reads - set(ARG_REGS)) | callee
         if insn.kind == "ret":
             return insn.reads - set(ARG_REGS)
         return insn.reads
+
+    def callee_params(self, target: tuple | None) -> frozenset:
+        """Registers a callee reads; for a shared overlay address, only those every candidate reads."""
+        if target is None:
+            return frozenset()
+        result = None
+        for key in self.alternatives.get(target, {target}):
+            params = self.params.get(key, frozenset())
+            result = params if result is None else result & params
+        return result or frozenset()
 
     def live_in(self, analysis: Analysis) -> frozenset:
         insns = analysis.insns
@@ -442,7 +457,8 @@ class Program:
         for key in keys:
             for insn in self.analyses[key].insns.values():
                 if insn.target:
-                    callers.setdefault(insn.target, set()).add(key)
+                    for alt in self.alternatives.get(insn.target, {insn.target}):
+                        callers.setdefault(alt, set()).add(key)
         work = list(keys)
         queued = set(work)
         while work:

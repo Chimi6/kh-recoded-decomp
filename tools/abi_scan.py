@@ -372,7 +372,7 @@ def scan(jobs: int, out: Path) -> dict:
                 continue
             paired = len(roms) == len(calls)
             target = roms[0].target
-            callee_params = program.params.get(target, frozenset())
+            callee_params = program.callee_params(target)
             callee_words = max(callee_params) + 1 if callee_params else 0
             callee_def = by_key.get(target, (None, None))[1]
             for i, call in enumerate(calls):
@@ -383,6 +383,8 @@ def scan(jobs: int, out: Path) -> dict:
                     missing = {}
                     meaningful = call["words"]
                     for reg in range(call["words"], callee_words):
+                        if reg not in callee_params:
+                            continue  # not read by the callee (it sets it itself before use)
                         values = sorted({r.values[reg] for r in group})
                         missing[f"r{reg}"] = [describe(v, definition["params"]) for v in values]
                         if all(value_class(v, definition["params"]) == "value" for v in values):
@@ -594,8 +596,8 @@ def site_arguments(site: dict) -> list[tuple[str, str, str]] | None:
     offset = 1 if site.get("struct_ret") else 0
     out = []
     for reg in range(site["c_words"], site["pass_words"]):
-        values = site["missing"][f"r{reg}"]
-        if len(values) != 1:
+        values = site["missing"].get(f"r{reg}")
+        if not values or len(values) != 1:
             return None
         value = values[0]
         index = reg - offset
