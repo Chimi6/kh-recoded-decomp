@@ -44,7 +44,7 @@ extern s32 func_0202f4b8(void *anim, u32 track);
 extern s32 FixedPointMultiply12(s32 a, s32 b);
 extern int func_02029f48(void);
 extern void SetFieldMenuSuspended_02077b90(int a, int b);
-extern void func_ov001_0206dfbc(void);
+extern void func_ov001_0206dfbc(s32 amount);
 extern void AddRegionProgress_0206e074(u8 amount);
 
 int UpdateAreaSceneState_020bd108(void) {
@@ -112,7 +112,7 @@ int UpdateAreaSceneState_020bd108(void) {
     }
     if (func_02029f48() == 0) {
         if (data_ov001_020a0460->pendingReward > 0) {
-            func_ov001_0206dfbc();
+            func_ov001_0206dfbc(data_ov001_020a0460->pendingReward);
             data_ov001_020a0460->pendingReward = 0;
         }
         if (data_ov001_020a0460->regionProgress > 0) {

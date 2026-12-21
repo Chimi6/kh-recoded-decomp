@@ -49,7 +49,7 @@ extern unsigned int SceneNode_Draw_01ffb12c();
 extern unsigned int camera_commit_explicit_projection_0202a8c4();
 extern unsigned int func_02036588();
 extern unsigned int func_arm9_02036240();
-extern unsigned int func_ov021_020af4ac();
+extern unsigned int func_ov021_020af4ac(unsigned int buffer);
 
 void func_ov001_0208877c(void) {
   int work;
@@ -83,7 +83,6 @@ void func_ov001_0208877c(void) {
       }
       index = index + 1;
     } while (index < 5);
-    ActorChannel_SelectBuffer_0208bd04();
-    func_ov021_020af4ac();
+    func_ov021_020af4ac(ActorChannel_SelectBuffer_0208bd04());
   }
 }

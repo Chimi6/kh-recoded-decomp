@@ -2,7 +2,7 @@
 
 extern u32 func_0204d924();
 extern u32 func_ov001_020647a4();
-extern u32 func_ov001_02064810();
+extern u32 func_ov001_02064810(u32 selection);
 extern u32 func_ov001_02064828();
 extern u32 func_ov001_02064998();
 extern u32 func_ov033_020baa4c();
@@ -24,7 +24,7 @@ void func_ov087_020c7b64(void) {
       func_ov001_020647a4(selection,*(u32 *)(menu + 0xbc4));
       break;
     case 2:
-      func_ov001_02064810();
+      func_ov001_02064810(selection);
       break;
     case 3:
       func_ov001_02064828(selection,*(u32 *)(menu + 0xbc4));

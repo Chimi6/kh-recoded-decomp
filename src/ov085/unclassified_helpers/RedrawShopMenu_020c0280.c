@@ -126,7 +126,7 @@ extern void func_ov027_020b97b8(void *context, Widget *record, int mode);
 extern void func_0204f204(void *layout, int index, u16 value);
 extern void func_0204f2e4(void *layout, int index);
 extern void func_0204f378(void *layout, int index, int value);
-extern ItemInfo *func_ov085_020bf700();
+extern ItemInfo *func_ov085_020bf700(ItemMenu *menu, int index);
 extern ItemEntry *GetItemMenuEntry_020bf72c(ItemMenu *menu, int index);
 extern BOOL func_ov085_020bf754(ItemMenu *menu, int index, RecordEntry *record);
 extern void SetPackedBit_0202d44c(int *bitWords, int bitIndex);
@@ -187,7 +187,7 @@ void RedrawShopMenu_020c0280(ItemMenu *menu)
                 s16 remaining = menu->visibleRows;
                 s16 y = 3;
                 s16 row = 0;
-                int shownId = func_ov085_020bf700(menu)->id;
+                int shownId = func_ov085_020bf700(menu, menu->cursor)->id;
 
                 SetPackedBit_0202d44c(menu->seenBits, shownId);
                 do {

@@ -1,6 +1,6 @@
 #include "nitro/types.h"
 
-extern unsigned int func_ov001_0209c1fc();
+extern unsigned int func_ov001_0209c1fc(int id);
 extern unsigned int func_ov001_0209d15c();
 
 void func_ov001_02091ac0(int owner,u32 firstId,u32 secondId) {
@@ -11,7 +11,7 @@ void func_ov001_02091ac0(int owner,u32 firstId,u32 secondId) {
   index = 0;
   do {
     slot = (u8 *)(owner + 0x3b4 + index * 2);
-    if ((((slot[1] != '\0') && (entry = (u16 *)func_ov001_0209c1fc(), entry != (u16 *)0x0)
+    if ((((slot[1] != '\0') && (entry = (u16 *)func_ov001_0209c1fc(slot[1]), entry != (u16 *)0x0)
          ) && (*(int *)(entry + 2) != 0)) &&
        (((firstId == 0xffff && (secondId == 0xffff)) ||
         ((*entry == firstId && (entry[1] == secondId)))))) {

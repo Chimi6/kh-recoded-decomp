@@ -27,8 +27,8 @@ extern NotifyBlock data_020574e0;
 extern void func_02009b0c(u32 offset);
 extern unsigned OS_DisableIrqMask(unsigned mask);
 extern unsigned OS_ResetRequestIrqMask(unsigned mask);
-extern void func_02009b38(void);
-extern void func_0200a0fc(void);
+extern u32 func_02009b38(void);
+extern void func_0200a0fc(u32 id);
 
 void func_02009d24(void) {
     StreamRequest *request = data_02057620.request;
@@ -53,8 +53,7 @@ void func_02009d24(void) {
     OS_DisableIrqMask(0x80000);
     OS_ResetRequestIrqMask(0x80000);
     data_02057620.request = 0;
-    func_02009b38();
-    func_0200a0fc();
+    func_0200a0fc(func_02009b38());
 
     if (request->onComplete != 0) {
         request->onComplete(request->completeArg);

@@ -1,30 +1,36 @@
 #include "nitro/types.h"
 
 extern u32 data_ov001_020a04ac;
-extern void func_0202a1c4();
+extern void func_0202a1c4(void *block);
 
 void func_ov001_02074cc0(void)
 {
     u32 context;
     s32 index;
+    void *block;
 
     context = data_ov001_020a04ac;
-    if (*(s32 *)(context + 0x18) != 0) {
-        func_0202a1c4();
+    block = *(void **)(context + 0x18);
+    if (block != 0) {
+        func_0202a1c4(block);
     }
-    if (*(s32 *)(context + 0x1c) != 0) {
-        func_0202a1c4();
+    block = *(void **)(context + 0x1c);
+    if (block != 0) {
+        func_0202a1c4(block);
     }
-    if (*(s32 *)(context + 0x20) != 0) {
-        func_0202a1c4();
+    block = *(void **)(context + 0x20);
+    if (block != 0) {
+        func_0202a1c4(block);
     }
     index = 0;
     do {
-        if (*(s32 *)(context + index * 4) != 0) {
-            func_0202a1c4();
+        block = *(void **)(context + index * 4);
+        if (block != 0) {
+            func_0202a1c4(block);
         }
-        if (*(s32 *)(context + index * 4 + 0xc) != 0) {
-            func_0202a1c4();
+        block = *(void **)(context + index * 4 + 0xc);
+        if (block != 0) {
+            func_0202a1c4(block);
         }
         index = index + 1;
     } while (index < 3);

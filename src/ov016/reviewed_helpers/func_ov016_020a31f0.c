@@ -1,7 +1,7 @@
 #include "nitro/types.h"
 
 extern unsigned int func_ov001_0208635c();
-extern unsigned int func_ov001_020872b8();
+extern unsigned int func_ov001_020872b8(int entry);
 extern unsigned int func_ov016_020a227c();
 
 void func_ov016_020a31f0(int owner) {
@@ -15,7 +15,7 @@ void func_ov016_020a31f0(int owner) {
   if (index < (int)(u32)*(u16 *)(entry + 0x3e)) {
     do {
       entry = func_ov001_0208635c(entry,index);
-      active = func_ov001_020872b8();
+      active = func_ov001_020872b8(entry);
       if (active != 0) {
         if (*(int *)(entry + 0x3c) + 0x1800 < 0x80) {
           func_ov016_020a227c(entry,0);
