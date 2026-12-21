@@ -349,7 +349,8 @@ def scan(jobs: int, out: Path) -> dict:
         rom_words = max(rom_params) + 1 if rom_params else 0
         base = {"caller": m["source_symbol"], "symbol": m["symbol"], "module": m["module"], "source": m["source"],
                 "shared_with_eu": m["source"] in shared}
-        if definition["words"] is not None and rom_words > definition["words"] and not definition["variadic"]:
+        if definition["words"] is not None and rom_words > definition["words"] and not definition["variadic"] \
+                and not analysis.spills:
             sites["forward"].append({**base, "kind": "undeclared-params", "c_words": definition["words"],
                                      "rom_words": rom_words, "no_proto": definition["no_proto"],
                                      "forwards": definition["forwards"]})

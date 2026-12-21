@@ -326,6 +326,10 @@ class Program:
             regs = _reg_list(first.detail)[(0 if first.detail.mnemonic == "push" else 1):]
             # `push {r0-r3}` (or {r1-r3}...) first: the arguments are spilled for va_list-style access
             analysis.spills = len(regs) >= 2 and set(regs) <= set(ARG_REGS)
+            if analysis.spills:
+                # The spill is not a use: how many of the words are arguments only the callers know
+                # (a variadic function such as OS_SPrintf or WMi_CheckStateEx reads them from the stack).
+                first.reads = first.reads - set(ARG_REGS)
         return analysis
 
     def _origin(self, insns, address, reg, fn, mod):
