@@ -7,7 +7,19 @@ extern s32 func_ov001_02063a38(void);
 extern unsigned int random_next_scaled_0202aa04(unsigned int upperBound);
 extern void func_ov021_020af544(int kind, int value);
 extern void func_ov042_020bd74c(u32 first, u32 second);
+/* func_ov021_020af8d4 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_ov021_020af8d4Into. */
+#if defined(__MWERKS__)
 extern void func_ov021_020af8d4(VecFx32 *out, u32 angle);
+#define func_ov021_020af8d4Into func_ov021_020af8d4
+#else
+extern VecFx32 func_ov021_020af8d4(u32 angle);
+static inline void func_ov021_020af8d4Into(VecFx32 *out, u32 angle)
+{
+    *out = func_ov021_020af8d4(angle);
+}
+#endif
 extern void func_0204a5e4(VecFx32 *vec, fx32 scale);
 extern void func_ov043_020bcb38(VecFx32 *pos, int id, int speed, fx32 radius);
 extern void func_ov043_020bca50(int value);
@@ -41,7 +53,7 @@ void HandleSessionEffectEvent_0209cb64(int event, int value) {
             VecFx32 direction;
             VecFx32 scaled;
             sign = random_next_scaled_0202aa04(2) != 0 ? 1 : -1;
-            func_ov021_020af8d4(&direction, random_next_scaled_0202aa04(0x6488));
+            func_ov021_020af8d4Into(&direction, random_next_scaled_0202aa04(0x6488));
             scaled = direction;
             func_0204a5e4(&scaled, 0x1ec);
             position = scaled;

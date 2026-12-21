@@ -103,7 +103,19 @@ extern fx32 func_01ff9cfc(u32 value);
 /* Explicit _ll_mul call keeps the runtime helper bound. */
 extern s64 Mul64_02023d9c(s64 a, s64 b);
 extern fx32 FixedPointMultiply12(fx32 left, fx32 right);
+/* func_0204aea8 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_0204aea8Into. */
+#if defined(__MWERKS__)
 extern void func_0204aea8(VecFx32 *out, const VecFx32 *v, const VecFx32 *normal);
+#define func_0204aea8Into func_0204aea8
+#else
+extern VecFx32 func_0204aea8(const VecFx32 *v, const VecFx32 *normal);
+static inline void func_0204aea8Into(VecFx32 *out, const VecFx32 *v, const VecFx32 *normal)
+{
+    *out = func_0204aea8(v, normal);
+}
+#endif
 extern void func_01ff9f88(const VecFx32 *src, VecFx32 *dst);
 extern void ScaleVecHighShift_0204a640(VecFx32 *vec, s32 scale);
 extern fx32 AbsDotProduct_0204a96c(const VecFx32 *a, const VecFx32 *b);
@@ -282,7 +294,7 @@ BOOL ClassifyCollisionContact_02036d20(SurfaceRef *ref, ContactPlane *contact, C
             }
             if (body->ground != NULL) {
                 slopeNormal = VecS16ToFx32(&body->ground->normal);
-                func_0204aea8(&projected, &contact->normal, &slopeNormal);
+                func_0204aea8Into(&projected, &contact->normal, &slopeNormal);
                 contact->normal = projected;
             } else {
                 contact->normal.y = 0;
@@ -308,7 +320,7 @@ BOOL ClassifyCollisionContact_02036d20(SurfaceRef *ref, ContactPlane *contact, C
 
 finish:
     if (ShouldAlignToModeNormal()) {
-        func_0204aea8(&adjusted, &contact->normal, func_02036cd8());
+        func_0204aea8Into(&adjusted, &contact->normal, func_02036cd8());
         func_0203f040(contact, &adjusted);
     }
     if (IsMode4() && contact->time == -1 && contact->distance > 0x10) {

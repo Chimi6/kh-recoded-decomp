@@ -14,7 +14,19 @@ typedef struct PathCamera {
 extern void Camera_GetRaisedPlayerPosition_020c14a8(VecFx32 *out);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void func_01ff9f88(const VecFx32 *in, VecFx32 *out);
+/* func_0204aea8 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_0204aea8Into. */
+#if defined(__MWERKS__)
 extern void func_0204aea8(VecFx32 *out, const VecFx32 *vec, const VecFx32 *normal);
+#define func_0204aea8Into func_0204aea8
+#else
+extern VecFx32 func_0204aea8(const VecFx32 *vec, const VecFx32 *normal);
+static inline void func_0204aea8Into(VecFx32 *out, const VecFx32 *vec, const VecFx32 *normal)
+{
+    *out = func_0204aea8(vec, normal);
+}
+#endif
 extern s16 AngleBetweenVecs_0204b070(const VecFx32 *a, const VecFx32 *b);
 extern int FixedPointMultiply12(int left, int right);
 extern void func_0204b1fc(VecFx32 *vec, const VecFx32 *target, s32 step);
@@ -60,7 +72,7 @@ void TrackPlayerCameraDirection_020c3888(PathCamera *camera)
     sideArg = sideTmp;
     func_01ff9f88(&sideArg, &sideNorm);
     side = sideNorm;
-    func_0204aea8(&projected, &camera->targetDir, &side);
+    func_0204aea8Into(&projected, &camera->targetDir, &side);
     camera->targetDir = projected;
     angle = (s32)(((s64)AngleBetweenVecs_0204b070(&camera->lookDir, &camera->targetDir) * 0x6488) / 0x10000);
     if (angle < 0x10) {

@@ -7,7 +7,19 @@ extern fx32 VEC_DotProduct_01ff9e6c(const VecFx32 *a, const VecFx32 *b);
 extern void VEC_CrossProduct_01ff9ea8(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void func_01ff9f88(const VecFx32 *src, VecFx32 *dst);
 extern void func_0204a5e4(VecFx32 *vec, fx32 scale);
+/* func_0204aa68 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_0204aa68Into. */
+#if defined(__MWERKS__)
 extern void func_0204aa68(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
+#define func_0204aa68Into func_0204aa68
+#else
+extern VecFx32 func_0204aa68(const VecFx32 *a, const VecFx32 *b);
+static inline void func_0204aa68Into(VecFx32 *out, const VecFx32 *a, const VecFx32 *b)
+{
+    *out = func_0204aa68(a, b);
+}
+#endif
 
 static inline s32 Sign(fx32 value)
 {
@@ -50,7 +62,7 @@ BOOL FlagBlockingNormals_0203d994(const VecFx32 *dir, const VecFx32 *motion, con
     for (i = 0; i < count; i++) {
         dot = VEC_DotProduct_01ff9e6c(&normals[indices[i]], dir);
         if (dot > 2 && dot < 0xffc) {
-            func_0204aa68(&vectors.base, &normals[indices[i]], dir);
+            func_0204aa68Into(&vectors.base, &normals[indices[i]], dir);
             vectors.side = vectors.base;
             vectors.axis = vectors.base;
             dot = VEC_DotProduct_01ff9e6c(motion, &vectors.axis);

@@ -190,7 +190,22 @@ extern void MTX_RotY33_01ff923c(MtxFx33 *mtx, fx32 sinVal, fx32 cosVal);
 extern void MTX_MultVec33_01ff9404(const VecFx32 *vec, const MtxFx33 *m, VecFx32 *dst);
 extern u32 random_next_scaled_0202aa04(u32 upperBound);
 extern BOOL func_ov072_020d8100(RideTask *task);
+/* InitCylinderShape_0203aeac is defined in the pointer form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   InitCylinderShape_0203aeacValue. */
+#if defined(__MWERKS__)
 extern CollisionShape InitCylinderShape_0203aeac(CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+#define InitCylinderShape_0203aeacValue InitCylinderShape_0203aeac
+#else
+extern void InitCylinderShape_0203aeac(CollisionShape *out, CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+static inline CollisionShape InitCylinderShape_0203aeacValue(CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius)
+{
+    CollisionShape out;
+
+    InitCylinderShape_0203aeac(&out, storage, start, end, axis, length, radius);
+    return out;
+}
+#endif
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *actor, u8 kind, u8 unk3C, u8 unk3D, void *shape, QueryWorkspace *workspace, void *filter);
 extern void func_02031fec(QueryWorkspace *workspace, VecFx32 *normal);
@@ -675,7 +690,7 @@ void UpdatePillarRide_020d8528(Actor *actor)
             top.y = y + 0x1000;
             VEC_Subtract_01ff9e3c(&top, &bottom, &diff);
             axis = diff;
-            shape = InitCylinderShape_0203aeac(&cylinder, &bottom, &top, &axis, VEC_Normalize_01ffaff4(&axis, &axis), 0x1000);
+            shape = InitCylinderShape_0203aeacValue(&cylinder, &bottom, &top, &axis, VEC_Normalize_01ffaff4(&axis, &axis), 0x1000);
             swept.shape = shape;
             swept.delta = motion;
             OffsetBoxByDelta_0203ac70(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);
@@ -709,7 +724,7 @@ void UpdatePillarRide_020d8528(Actor *actor)
                 SetVec(&dir, 0, task->origin.y + 0x3000 - pos.y, 0);
                 VEC_Subtract_01ff9e3c(&top, &bottom, &diff3);
                 axis3 = diff3;
-                shape3 = InitCylinderShape_0203aeac(&cylinder, &bottom, &top, &axis3, VEC_Normalize_01ffaff4(&axis3, &axis3), 0x1000);
+                shape3 = InitCylinderShape_0203aeacValue(&cylinder, &bottom, &top, &axis3, VEC_Normalize_01ffaff4(&axis3, &axis3), 0x1000);
                 swept3.shape = shape3;
                 swept3.delta = dir;
                 OffsetBoxByDelta_0203ac70(&swept3.shape.bounds, &swept3.sweptBounds, &swept3.delta);
@@ -753,7 +768,7 @@ void UpdatePillarRide_020d8528(Actor *actor)
             SetVec(&dir, 0, task->origin.y - 0x3000 - y, 0);
             VEC_Subtract_01ff9e3c(&top, &bottom, &diff);
             axis = diff;
-            shape = InitCylinderShape_0203aeac(&cylinder, &bottom, &top, &axis, VEC_Normalize_01ffaff4(&axis, &axis), 0x1000);
+            shape = InitCylinderShape_0203aeacValue(&cylinder, &bottom, &top, &axis, VEC_Normalize_01ffaff4(&axis, &axis), 0x1000);
             swept.shape = shape;
             swept.delta = dir;
             OffsetBoxByDelta_0203ac70(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);
@@ -793,7 +808,7 @@ void UpdatePillarRide_020d8528(Actor *actor)
             top.y = bottom.y + 0x1000;
             VEC_Subtract_01ff9e3c(&top, &bottom, &diff);
             axis = diff;
-            shape = InitCylinderShape_0203aeac(&cylinder, &bottom, &top, &axis, VEC_Normalize_01ffaff4(&axis, &axis), 0x1000);
+            shape = InitCylinderShape_0203aeacValue(&cylinder, &bottom, &top, &axis, VEC_Normalize_01ffaff4(&axis, &axis), 0x1000);
             swept.shape = shape;
             swept.delta = motion;
             OffsetBoxByDelta_0203ac70(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);

@@ -2,7 +2,19 @@
 #include "nitro/fx_types.h"
 
 /* Explicit result-pointer form of the ARM aggregate-return ABI. */
+/* PickPerpendicularAxis_0204acb0 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   PickPerpendicularAxis_0204acb0Into. */
+#if defined(__MWERKS__)
 extern void PickPerpendicularAxis_0204acb0(VecFx32 *out, const VecFx32 *vector);
+#define PickPerpendicularAxis_0204acb0Into PickPerpendicularAxis_0204acb0
+#else
+extern VecFx32 PickPerpendicularAxis_0204acb0(const VecFx32 *vector);
+static inline void PickPerpendicularAxis_0204acb0Into(VecFx32 *out, const VecFx32 *vector)
+{
+    *out = PickPerpendicularAxis_0204acb0(vector);
+}
+#endif
 extern void VEC_CrossProduct_01ff9ea8(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 NormalizeOrVerticalAxis_0204b8bc(const VecFx32 *source, VecFx32 *out, BOOL vertical);
 
@@ -39,7 +51,7 @@ VecFx32 GetNormalizedPerpendicularVectorMasked_0204bac4(const VecFx32 *vector, s
 
     if (IsZeroForMode(vector, skipHorizontal)) {
         if (!skipHorizontal) {
-            PickPerpendicularAxis_0204acb0(&chosenFallbackAxis, vector);
+            PickPerpendicularAxis_0204acb0Into(&chosenFallbackAxis, vector);
             initialPoint = &initial;
             *initialPoint = chosenFallbackAxis;
         } else {
@@ -50,13 +62,13 @@ VecFx32 GetNormalizedPerpendicularVectorMasked_0204bac4(const VecFx32 *vector, s
             *initialPoint = unitFallbackAxis;
         }
         fallback = *initialPoint;
-        PickPerpendicularAxis_0204acb0(&perpendicular, &fallback);
+        PickPerpendicularAxis_0204acb0Into(&perpendicular, &fallback);
         VEC_CrossProduct_01ff9ea8(&fallback, &perpendicular, &fallbackCross);
         normalPoint = &normal;
         *normalPoint = fallbackCross;
     } else {
         if (!skipHorizontal) {
-            PickPerpendicularAxis_0204acb0(&chosenAxis, vector);
+            PickPerpendicularAxis_0204acb0Into(&chosenAxis, vector);
             referencePoint = &reference;
             *referencePoint = chosenAxis;
         } else {

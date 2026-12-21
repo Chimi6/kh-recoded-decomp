@@ -26,7 +26,22 @@ extern RomRegion data_02057b0c;
 extern u8 *func_0200913c(void);
 extern void func_0200b394(File *file);
 extern void MI_CpuCopy8_01ff89a8(const void *src, void *dst, u32 size);
+/* MakeTypeTagPair_0200b824 is defined in the pointer form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   MakeTypeTagPair_0200b824Value. */
+#if defined(__MWERKS__)
 extern FileID MakeTypeTagPair_0200b824(const OverlayInfo *info);
+#define MakeTypeTagPair_0200b824Value MakeTypeTagPair_0200b824
+#else
+extern void MakeTypeTagPair_0200b824(FileID *out, const OverlayInfo *info);
+static inline FileID MakeTypeTagPair_0200b824Value(const OverlayInfo *info)
+{
+    FileID out;
+
+    MakeTypeTagPair_0200b824(&out, info);
+    return out;
+}
+#endif
 extern BOOL OpenFileFast_0200b4d4(File *file, FileID id);
 extern BOOL func_0200d530(File *file, u32 top, u32 bottom);
 extern s32 ReadFileSync_0200b674(File *file, void *buffer, s32 length);
@@ -48,7 +63,7 @@ BOOL LoadOverlayInfo_0200b850(OverlayInfo *info, int target, u32 id)
             func_0200b394(file);
             MI_CpuCopy8_01ff89a8((const void *)(region->offset + pos), info, 0x20);
             info->target = target;
-            if (OpenFileFast_0200b4d4(file, MakeTypeTagPair_0200b824(info))) {
+            if (OpenFileFast_0200b4d4(file, MakeTypeTagPair_0200b824Value(info))) {
                 info->filePos.offset = func_0200d2a4(file);
                 info->filePos.length = func_0200b5f0(file);
                 func_0200b5b0(file);
@@ -68,7 +83,7 @@ BOOL LoadOverlayInfo_0200b850(OverlayInfo *info, int target, u32 id)
                 } else {
                     func_0200b5b0(file);
                     info->target = target;
-                    if (OpenFileFast_0200b4d4(file, MakeTypeTagPair_0200b824(info))) {
+                    if (OpenFileFast_0200b4d4(file, MakeTypeTagPair_0200b824Value(info))) {
                         info->filePos.offset = func_0200d2a4(file);
                         info->filePos.length = func_0200b5f0(file);
                         func_0200b5b0(file);

@@ -111,7 +111,19 @@ extern VecFx32 GetUnitRejectionFromAxis_0204aea8(const VecFx32 *a, const VecFx32
 extern VecFx32 AverageVecs_0204b604(s32 count, ...);
 extern void ScaleVecFx32ComponentsConditional_0204b6c4(VecFx32 *vec, fx32 scale, s32 skipHorizontal);
 extern void ScaleVecComponentsConditional_0204b728(VecFx32 *vec, s32 scale, s32 skipHorizontal);
+/* AddScaledDirection_0204b834 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   AddScaledDirection_0204b834Into. */
+#if defined(__MWERKS__)
 extern void AddScaledDirection_0204b834(VecFx32 *out, fx32 scale, const VecFx32 *up, const VecFx32 *base, BOOL vertical);
+#define AddScaledDirection_0204b834Into AddScaledDirection_0204b834
+#else
+extern VecFx32 AddScaledDirection_0204b834(fx32 scale, const VecFx32 *up, const VecFx32 *base, BOOL vertical);
+static inline void AddScaledDirection_0204b834Into(VecFx32 *out, fx32 scale, const VecFx32 *up, const VecFx32 *base, BOOL vertical)
+{
+    *out = AddScaledDirection_0204b834(scale, up, base, vertical);
+}
+#endif
 extern BOOL IsCrossNearZero_0204b918(const VecFx32 *a, const VecFx32 *b, VecFx32 *out, BOOL vertical);
 extern VecFx32 GetNormalizedAxisRejectionMasked_0204bd6c(const VecFx32 *vec, const VecFx32 *axis, BOOL vertical);
 extern void BuildBasisMatrix_0204bf28(const VecFx32 *a, const VecFx32 *b, EdgeBasis *out);
@@ -398,7 +410,7 @@ BOOL SweepCylinderAgainstPolygon_020456c0(CylinderShapeRef *cylinderRef, Collisi
             fx32 facingDot = VEC_DotProduct_01ff9e6c(&polygon->normal, &cylinder->direction);
             segment.start = 0 < facingDot ? cylinder->start : cylinder->end;
         }
-        AddScaledDirection_0204b834(&segment.start, -cylinder->radius, &polygon->normal, &segment.start, polygonVertical);
+        AddScaledDirection_0204b834Into(&segment.start, -cylinder->radius, &polygon->normal, &segment.start, polygonVertical);
         segment.end = AddVec(&segment.start, velocity);
         InitSegmentFromEndpoints_0203b1f0(&segment);
         segmentRef.segment = &segment;

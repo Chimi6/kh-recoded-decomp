@@ -81,8 +81,32 @@ extern void func_0203afa0(MoverShape *shape, const VecFx32 *pos);
 extern fx32 func_0203d4d0(ObbShape *shape, const VecFx32 *axis);
 extern void func_0204a5e4(VecFx32 *vec, fx32 scale);
 extern BOOL func_0204a8f4(const VecFx32 *a, const VecFx32 *b);
+/* func_0204aa68 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_0204aa68Into. */
+#if defined(__MWERKS__)
 extern void func_0204aa68(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
+#define func_0204aa68Into func_0204aa68
+#else
+extern VecFx32 func_0204aa68(const VecFx32 *a, const VecFx32 *b);
+static inline void func_0204aa68Into(VecFx32 *out, const VecFx32 *a, const VecFx32 *b)
+{
+    *out = func_0204aa68(a, b);
+}
+#endif
+/* func_0204ad4c is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_0204ad4cInto. */
+#if defined(__MWERKS__)
 extern void func_0204ad4c(VecFx32 *out, const VecFx32 *v);
+#define func_0204ad4cInto func_0204ad4c
+#else
+extern VecFx32 func_0204ad4c(const VecFx32 *v);
+static inline void func_0204ad4cInto(VecFx32 *out, const VecFx32 *v)
+{
+    *out = func_0204ad4c(v);
+}
+#endif
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
 extern void func_01ff9f88(const VecFx32 *src, VecFx32 *dst);
 extern void func_01ff8830(void *dst, int value, u32 size);
@@ -138,7 +162,7 @@ static inline VecFx32 PerpNormalized(const VecFx32 *v)
 {
     VecFx32 perp;
     VecFx32 result;
-    func_0204ad4c(&perp, v);
+    func_0204ad4cInto(&perp, v);
     func_01ff9f88(&perp, &result);
     return result;
 }
@@ -146,7 +170,7 @@ static inline VecFx32 PerpNormalized(const VecFx32 *v)
 static inline VecFx32 VecCross(const VecFx32 *a, const VecFx32 *b)
 {
     VecFx32 result;
-    func_0204aa68(&result, a, b);
+    func_0204aa68Into(&result, a, b);
     return result;
 }
 

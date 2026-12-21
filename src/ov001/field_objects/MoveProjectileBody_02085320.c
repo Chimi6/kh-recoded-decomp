@@ -103,7 +103,22 @@ extern void CollisionQuery_Init_02034c74(CollisionQuery *query, u16 id, void *ac
 extern void func_020350d4(CollisionQuery *query, Box *cached);
 extern HitResult *SweepWorldCollision_020364a0(CollisionQuery *query);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
+/* func_0203adcc is defined in the pointer form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_0203adccValue. */
+#if defined(__MWERKS__)
 extern CollisionShape func_0203adcc(ShapeStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
+#define func_0203adccValue func_0203adcc
+#else
+extern void func_0203adcc(CollisionShape *out, ShapeStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length);
+static inline CollisionShape func_0203adccValue(ShapeStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length)
+{
+    CollisionShape out;
+
+    func_0203adcc(&out, storage, start, end, axis, length);
+    return out;
+}
+#endif
 extern void SetShapePosition_0203afa0(CollisionShape *shape, const VecFx32 *position);
 extern void SpawnSoundSlot_0204da8c(int soundId, int mode, const VecFx32 *position, int flags);
 extern void ProbeWorldAlongVelocity_02085278(Projectile *probe, QueryFilter *filter);
@@ -173,7 +188,7 @@ static inline void BuildSegmentShape(CollisionShape *shape, ShapeStorage *storag
     VEC_Subtract_01ff9e3c(top, position, &delta);
     axis = delta;
     length = func_01ffaff4(&axis, &axis);
-    *shape = func_0203adcc(storage, position, top, &axis, length);
+    *shape = func_0203adccValue(storage, position, top, &axis, length);
 }
 
 void MoveProjectileBody_02085320(Projectile *projectile, BOOL collide)

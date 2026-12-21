@@ -31,7 +31,19 @@ extern s32 GetLongestTrackDuration_020aa524(AnimSet *set);
 extern void ComputeRootMotionDelta_020ce9d4(Actor *actor, VecFx32 *out);
 extern BOOL GetLockTargetPosition_020cef64(Actor *actor, VecFx32 *out);
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+/* func_ov052_020cc2f0 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_ov052_020cc2f0Into. */
+#if defined(__MWERKS__)
 extern void func_ov052_020cc2f0(VecFx32 *out, Actor *actor, VecFx32 *delta, AnimSet *set, BOOL unmirrored);
+#define func_ov052_020cc2f0Into func_ov052_020cc2f0
+#else
+extern VecFx32 func_ov052_020cc2f0(Actor *actor, VecFx32 *delta, AnimSet *set, BOOL unmirrored);
+static inline void func_ov052_020cc2f0Into(VecFx32 *out, Actor *actor, VecFx32 *delta, AnimSet *set, BOOL unmirrored)
+{
+    *out = func_ov052_020cc2f0(actor, delta, set, unmirrored);
+}
+#endif
 
 void ApplyAnimRootMotion_020cff8c(Actor *actor, AnimSet *set)
 {
@@ -67,7 +79,7 @@ void ApplyAnimRootMotion_020cff8c(Actor *actor, AnimSet *set)
         actor->velocity.z += delta.z;
         return;
     }
-    func_ov052_020cc2f0(&delta, actor, &delta, set, mirrored == FALSE ? TRUE : FALSE);
+    func_ov052_020cc2f0Into(&delta, actor, &delta, set, mirrored == FALSE ? TRUE : FALSE);
     if (actor->linkedTarget != 0) {
         lift = TRUE;
     }

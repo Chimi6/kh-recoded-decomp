@@ -75,7 +75,19 @@ extern void ScaleVecFx32ComponentsConditional_0204b6c4(VecFx32 *vec, fx32 scale,
 extern void NegateVecComponentsConditional_0204b758(VecFx32 *vec, s32 sign, s32 skipHorizontal);
 extern VecFx32 func_0204b834(fx32 scale, const VecFx32 *axis, const VecFx32 *base, BOOL vertical);
 extern BOOL func_0204b918(const VecFx32 *a, const VecFx32 *b, VecFx32 *out, BOOL vertical);
+/* func_0204b9c8 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_0204b9c8Into. */
+#if defined(__MWERKS__)
 extern void func_0204b9c8(VecFx32 *out, const VecFx32 *a, const VecFx32 *b, BOOL vertical);
+#define func_0204b9c8Into func_0204b9c8
+#else
+extern VecFx32 func_0204b9c8(const VecFx32 *a, const VecFx32 *b, BOOL vertical);
+static inline void func_0204b9c8Into(VecFx32 *out, const VecFx32 *a, const VecFx32 *b, BOOL vertical)
+{
+    *out = func_0204b9c8(a, b, vertical);
+}
+#endif
 
 static inline SweepResult MakeSweepResult(void)
 {
@@ -124,7 +136,7 @@ static inline void SetDirs(VecFx32 *first, VecFx32 *second, const VecFx32 *v)
 static inline void SetSides(VecFx32 *first, VecFx32 *second, const VecFx32 *a, const VecFx32 *b, BOOL vertical)
 {
     VecFx32 unit;
-    func_0204b9c8(&unit, a, b, vertical);
+    func_0204b9c8Into(&unit, a, b, vertical);
     *first = unit;
     *second = *(VecFx32 *)&unit;
 }
@@ -139,7 +151,7 @@ static inline VecFx32 PointAtTime(s64 time, const VecFx32 *direction, const VecF
 static inline VecFx32 GetSideAxis(const VecFx32 *a, const VecFx32 *b, BOOL vertical)
 {
     VecFx32 side;
-    func_0204b9c8(&side, a, b, vertical);
+    func_0204b9c8Into(&side, a, b, vertical);
     return side;
 }
 

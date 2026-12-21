@@ -66,7 +66,19 @@ extern BOOL SweepIntervalOnAxis_0204774c(fx32 extent, fx32 distance, const VecFx
                                 SweepResult *result, s64 *outTime);
 extern BOOL ResolveSweepContact_0204792c(SweepResult *result, void *contact, u32 flags, const VecFx32 *velocity);
 extern void ScaleVecFx32InPlace_0204a5e4(VecFx32 *vec, fx32 scale);
+/* GetUnitCross_0204aa68 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   GetUnitCross_0204aa68Into. */
+#if defined(__MWERKS__)
 extern void GetUnitCross_0204aa68(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
+#define GetUnitCross_0204aa68Into GetUnitCross_0204aa68
+#else
+extern VecFx32 GetUnitCross_0204aa68(const VecFx32 *a, const VecFx32 *b);
+static inline void GetUnitCross_0204aa68Into(VecFx32 *out, const VecFx32 *a, const VecFx32 *b)
+{
+    *out = GetUnitCross_0204aa68(a, b);
+}
+#endif
 extern fx32 BlendVectorsBySqrtComplement_0204b59c(VecFx32 *a, const VecFx32 *b, fx32 t, s32 factor, VecFx32 *out);
 extern VecFx32 AverageVecs_0204b604(s32 count, ...);
 extern fx32 ComputeOneMinusSquareFraction_02049d6c(fx32 t);
@@ -96,7 +108,7 @@ static inline VecFx32 UnitVector(const VecFx32 *v)
 static inline VecFx32 PerpAxis(const VecFx32 *a, const VecFx32 *b)
 {
     VecFx32 perp;
-    GetUnitCross_0204aa68(&perp, a, b);
+    GetUnitCross_0204aa68Into(&perp, a, b);
     return perp;
 }
 

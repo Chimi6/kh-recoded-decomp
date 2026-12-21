@@ -32,7 +32,19 @@ extern fx32 VEC_DotProduct_01ff9e6c(const VecFx32 *a, const VecFx32 *b);
 extern BOOL IsVecZero_0203fc24(const VecFx32 *vec);
 extern BOOL func_0203fba4(fx32 extent, const VecFx32 *offset, const VecFx32 *axis, u8 feature, HitResult *result);
 extern BOOL func_0203fbe4(fx32 extent, const VecFx32 *offset, const VecFx32 *axis, u8 feature, HitResult *result);
+/* func_0204aea8 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_0204aea8Into. */
+#if defined(__MWERKS__)
 extern void func_0204aea8(VecFx32 *out, const VecFx32 *vec, const VecFx32 *dir);
+#define func_0204aea8Into func_0204aea8
+#else
+extern VecFx32 func_0204aea8(const VecFx32 *vec, const VecFx32 *dir);
+static inline void func_0204aea8Into(VecFx32 *out, const VecFx32 *vec, const VecFx32 *dir)
+{
+    *out = func_0204aea8(vec, dir);
+}
+#endif
 extern void WritePenetrationContact_0203d8fc(const HitResult *result, void *contact, u32 flags);
 
 static inline HitResult MakeMaxDistanceHit(void)
@@ -66,7 +78,7 @@ BOOL TestSphereAgainstPolygon_0203fa38(Sphere **sphereRef, CollisionPolygon **po
     for (i = 0; i < count; i++) {
         SubtractVecFx32Into_0203f4a8(&diff, &sphere->center, &polygon->vertices[i].position);
         if (VEC_DotProduct_01ff9e6c(&diff, &polygon->vertices[i].edgeNormal) >= 0) {
-            func_0204aea8(&axis, &diff, &polygon->vertices[i].edgeDir);
+            func_0204aea8Into(&axis, &diff, &polygon->vertices[i].edgeDir);
             if (!func_0203fbe4(sphere->radius, &diff, &axis, 1, &hit)) {
                 return FALSE;
             }

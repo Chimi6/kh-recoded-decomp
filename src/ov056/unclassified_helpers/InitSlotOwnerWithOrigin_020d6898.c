@@ -30,7 +30,19 @@ typedef struct EffectSlotOwner {
     int phase;
 } EffectSlotOwner;
 
+/* func_ov021_020aed24 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_ov021_020aed24Into. */
+#if defined(__MWERKS__)
 extern void func_ov021_020aed24(VecFx32 *out, EffectSlotOwner *owner, u32 fileIndex);
+#define func_ov021_020aed24Into func_ov021_020aed24
+#else
+extern VecFx32 func_ov021_020aed24(EffectSlotOwner *owner, u32 fileIndex);
+static inline void func_ov021_020aed24Into(VecFx32 *out, EffectSlotOwner *owner, u32 fileIndex)
+{
+    *out = func_ov021_020aed24(owner, fileIndex);
+}
+#endif
 extern EntryInfo *GetBoundedEntryField_0206db5c(int index);
 
 void InitSlotOwnerWithOrigin_020d6898(EffectSlotOwner *owner, u32 fileIndex, SlotDesc *desc)
@@ -44,6 +56,6 @@ void InitSlotOwnerWithOrigin_020d6898(EffectSlotOwner *owner, u32 fileIndex, Slo
     owner->duration = desc->duration;
     owner->phase = 1;
     owner->flags |= 2;
-    func_ov021_020aed24(&offset, owner, fileIndex);
+    func_ov021_020aed24Into(&offset, owner, fileIndex);
     owner->origin = GetBoundedEntryField_0206db5c(owner->entryIndex)->position;
 }

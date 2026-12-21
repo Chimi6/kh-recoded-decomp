@@ -54,7 +54,22 @@ extern void func_0204da8c(int bank, int soundId, VecFx32 *position, int flags);
 extern void func_ov032_020bca54(GroupObject *object);
 extern BOOL func_ov032_020be5c0(GroupObject *object);
 extern int func_ov032_020bc6d8(GroupObject *object);
+/* func_ov032_020bc9d0 is defined in the pointer form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_ov032_020bc9d0Value. */
+#if defined(__MWERKS__)
 extern VecFx32 func_ov032_020bc9d0(GroupObject *object, ObjectGroup *group, GroupMemberWork *work, VecFx32 *offset, VecFx32 *position);
+#define func_ov032_020bc9d0Value func_ov032_020bc9d0
+#else
+extern void func_ov032_020bc9d0(VecFx32 *out, GroupObject *object, ObjectGroup *group, GroupMemberWork *work, VecFx32 *offset, VecFx32 *position);
+static inline VecFx32 func_ov032_020bc9d0Value(GroupObject *object, ObjectGroup *group, GroupMemberWork *work, VecFx32 *offset, VecFx32 *position)
+{
+    VecFx32 out;
+
+    func_ov032_020bc9d0(&out, object, group, work, offset, position);
+    return out;
+}
+#endif
 extern BOOL func_ov032_020bc8d4(VecFx32 *position, VecFx32 *velocity, VecFx32 *out, fx32 radius);
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void func_ov032_020be454(GroupObject *object, s32 *mask);
@@ -108,7 +123,7 @@ int UpdateGroupMember_020be6b8(GroupObject *object)
             }
         } else {
             VecFx32 offset = group->memberOffsets[func_ov032_020bc6d8(object)];
-            work->moveDelta = func_ov032_020bc9d0(object, group, work, &offset, &object->position);
+            work->moveDelta = func_ov032_020bc9d0Value(object, group, work, &offset, &object->position);
         }
         break;
     case 9:

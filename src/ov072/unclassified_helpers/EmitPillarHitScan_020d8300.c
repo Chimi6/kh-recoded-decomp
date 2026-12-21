@@ -82,7 +82,22 @@ extern int func_ov021_020a8ca0(MarkerRequest *request, int groupId);
 extern void InitRecord60_020ac0b8(HitAttack *attack);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
+/* InitCylinderShape_0203aeac is defined in the pointer form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   InitCylinderShape_0203aeacValue. */
+#if defined(__MWERKS__)
 extern CollisionShape InitCylinderShape_0203aeac(CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+#define InitCylinderShape_0203aeacValue InitCylinderShape_0203aeac
+#else
+extern void InitCylinderShape_0203aeac(CollisionShape *out, CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+static inline CollisionShape InitCylinderShape_0203aeacValue(CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius)
+{
+    CollisionShape out;
+
+    InitCylinderShape_0203aeac(&out, storage, start, end, axis, length, radius);
+    return out;
+}
+#endif
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void ZeroBytes0x28_020ac0f8(void *obj);
 extern void ZeroAndSetField0xd4_020ac150(void *obj);
@@ -122,7 +137,7 @@ void EmitPillarHitScan_020d8300(EffectOwner *owner, Actor *actor, const VecFx32 
     InitRecord60_020ac0b8(&attack);
     VEC_Subtract_01ff9e3c(&bottom, &top, &diff);
     axis = diff;
-    shapeResult = InitCylinderShape_0203aeac(&cylinder, &top, &bottom, &axis, func_01ffaff4(&axis, &axis), 0x1000);
+    shapeResult = InitCylinderShape_0203aeacValue(&cylinder, &top, &bottom, &axis, func_01ffaff4(&axis, &axis), 0x1000);
     swept.shape = shapeResult;
     swept.delta = data_02053438;
     OffsetBoxByDelta_0203ac70(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);

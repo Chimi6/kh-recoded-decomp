@@ -41,7 +41,19 @@ typedef struct {
 } HitOptions;
 
 extern void func_ov021_020ac148(HitResult *result);
+/* func_ov021_020abebc is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_ov021_020abebcInto. */
+#if defined(__MWERKS__)
 extern void func_ov021_020abebc(HitInfo *info, void *attack, HitOptions *options, void *data);
+#define func_ov021_020abebcInto func_ov021_020abebc
+#else
+extern HitInfo func_ov021_020abebc(void *attack, HitOptions *options, void *data);
+static inline void func_ov021_020abebcInto(HitInfo *info, void *attack, HitOptions *options, void *data)
+{
+    *info = func_ov021_020abebc(attack, options, data);
+}
+#endif
 extern u32 func_ov001_020863e0(void *node, HitInfo *info);
 extern fx32 FixedPointMultiply12(fx32 a, fx32 b);
 extern void AwardPartyGaugePoints_0206ded8(int index, int points);
@@ -57,7 +69,7 @@ HitResult BuildHitResult_020abb50(int owner, void *attack, HitOptions *options, 
     func_ov021_020ac148(&result);
     if (options != NULL) {
         int attacking;
-        func_ov021_020abebc(&info, attack, options, node + 0x38);
+        func_ov021_020abebcInto(&info, attack, options, node + 0x38);
         info.attackType = owner;
         info.unk_0d = 0;
         info.element = options->element;

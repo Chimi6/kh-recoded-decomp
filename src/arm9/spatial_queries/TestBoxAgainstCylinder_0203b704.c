@@ -64,8 +64,32 @@ extern VecFx32 func_0204b604(s32 count, ...);
 extern void ScaleVecFx32ComponentsConditional_0204b6c4(VecFx32 *vec, fx32 scale, s32 skipHorizontal);
 extern VecFx32 func_0204b834(fx32 scale, const VecFx32 *axis, const VecFx32 *base, BOOL vertical);
 extern BOOL func_0204b918(const VecFx32 *a, const VecFx32 *b, VecFx32 *out, BOOL vertical);
+/* func_0204b9c8 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_0204b9c8Into. */
+#if defined(__MWERKS__)
 extern void func_0204b9c8(VecFx32 *out, const VecFx32 *a, const VecFx32 *b, BOOL vertical);
+#define func_0204b9c8Into func_0204b9c8
+#else
+extern VecFx32 func_0204b9c8(const VecFx32 *a, const VecFx32 *b, BOOL vertical);
+static inline void func_0204b9c8Into(VecFx32 *out, const VecFx32 *a, const VecFx32 *b, BOOL vertical)
+{
+    *out = func_0204b9c8(a, b, vertical);
+}
+#endif
+/* func_0204bac4 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_0204bac4Into. */
+#if defined(__MWERKS__)
 extern void func_0204bac4(VecFx32 *vec, const VecFx32 *axis, BOOL vertical);
+#define func_0204bac4Into func_0204bac4
+#else
+extern VecFx32 func_0204bac4(const VecFx32 *axis, BOOL vertical);
+static inline void func_0204bac4Into(VecFx32 *vec, const VecFx32 *axis, BOOL vertical)
+{
+    *vec = func_0204bac4(axis, vertical);
+}
+#endif
 extern VecFx32 func_0204bc78(const VecFx32 *vec, const VecFx32 *axis, BOOL vertical);
 
 static inline PenetrationResult MakeEmptyResult(void)
@@ -179,7 +203,7 @@ static inline VecFx32 CrossWithBoxRow(const VecFx32 *a, const VecFx32 *b, const 
 static inline VecFx32 GetSideAxis(const VecFx32 *edgeAxis, const VecFx32 *axis, BOOL vertical)
 {
     VecFx32 side;
-    func_0204b9c8(&side, edgeAxis, axis, vertical);
+    func_0204b9c8Into(&side, edgeAxis, axis, vertical);
     return side;
 }
 
@@ -359,7 +383,7 @@ BOOL TestBoxAgainstCylinder_0203b704(BoxShapeRef *boxRef, CylinderShapeRef *cyli
                     if ((along < 0 ? -along : along) < halfLength) {
                         normal = RejectAxis(&toCorner, &axis, vertical);
                         if (NormalizeUnlessDefault_0204a980(&normal)) {
-                            func_0204bac4(&normal, &axis, vertical);
+                            func_0204bac4Into(&normal, &axis, vertical);
                         }
                     } else if (isCapsule) {
                         s32 sign = along == 0 ? 0 : along > 0 ? 1 : -1;

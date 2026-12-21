@@ -22,7 +22,19 @@ extern fx32 FX_Div_01ff9c84(fx32 numer, fx32 denom);
 extern void func_0204a5e4(VecFx32 *vec, fx32 scale);
 extern BOOL func_0204a9e4(const VecFx32 *a, const VecFx32 *b, VecFx32 *cross);
 extern fx32 FlipVectorIfDotNegative_0204abd0(VecFx32 *a, const VecFx32 *b);
+/* func_0204af88 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_0204af88Into. */
+#if defined(__MWERKS__)
 extern void func_0204af88(VecFx32 *out, const VecFx32 *vec, const VecFx32 *normal, fx32 *dot);
+#define func_0204af88Into func_0204af88
+#else
+extern VecFx32 func_0204af88(const VecFx32 *vec, const VecFx32 *normal, fx32 *dot);
+static inline void func_0204af88Into(VecFx32 *out, const VecFx32 *vec, const VecFx32 *normal, fx32 *dot)
+{
+    *out = func_0204af88(vec, normal, dot);
+}
+#endif
 extern BOOL FlagBlockingNormals_0203d994(const VecFx32 *dir, const VecFx32 *motion, const VecFx32 *normals, const u8 *indices,
                                          u8 *hits, int count);
 extern BOOL IsAxisInsideVectorCone_0203dd00(const VecFx32 *vecA, const VecFx32 *vecB, const VecFx32 *vecC, const VecFx32 *axis);
@@ -301,7 +313,7 @@ VecFx32 ResolveSlideMovement_0203deac(const Movement *move, const VecFx32 *norma
             break;
         }
     case 1:
-        func_0204af88(&result, &result, &normals[finalList[0]], &projection);
+        func_0204af88Into(&result, &result, &normals[finalList[0]], &projection);
         if (projection < -0xff0) {
             if (outType != NULL) {
                 *outType = 4;

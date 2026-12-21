@@ -20,7 +20,19 @@ extern u32 RewardFlagToItemCode_020bdb8c(u32 flagId);
 extern int AddToStackSlot_02050250(const StackSlot *request);
 extern void func_ov001_02078360(int a, int b);
 extern u16 func_ov001_0207865c(void);
+/* func_02050380 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   func_02050380Into. */
+#if defined(__MWERKS__)
 extern void func_02050380(StackSlot *replaced, StackSlot *request, int slot);
+#define func_02050380Into func_02050380
+#else
+extern StackSlot func_02050380(StackSlot *request, int slot);
+static inline void func_02050380Into(StackSlot *replaced, StackSlot *request, int slot)
+{
+    *replaced = func_02050380(request, slot);
+}
+#endif
 extern void func_ov001_020785c0(s32 slotId, u16 value);
 extern void func_ov001_02078500(s32 slotId, u32 slot, u16 amount);
 extern void func_ov001_020788b8(s32 id, u16 value);
@@ -44,7 +56,7 @@ BOOL GrantRewardItem_020be02c(void *unused, u32 *code, u32 *count)
     if (slot < 0) {
         replacedSlot = TRUE;
         func_ov001_02078360(1, 1);
-        func_02050380(&replaced, &request, func_ov001_0207865c());
+        func_02050380Into(&replaced, &request, func_ov001_0207865c());
         func_ov001_020785c0(request.id, request.count);
         *code = RewardFlagToItemCode_020bdb8c(replaced.id);
         *count = replaced.count;

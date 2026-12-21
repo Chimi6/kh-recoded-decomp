@@ -78,7 +78,22 @@ extern void InitRecord60_020ac0b8(HitAttack *attack);
 extern void RotateOffsetAroundY_020a9160(VecFx32 *out, const VecFx32 *origin, int angle, const VecFx32 *offset);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 func_01ffaff4(const VecFx32 *src, VecFx32 *dst);
+/* InitCylinderShape_0203aeac is defined in the pointer form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   InitCylinderShape_0203aeacValue. */
+#if defined(__MWERKS__)
 extern CollisionShape InitCylinderShape_0203aeac(CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+#define InitCylinderShape_0203aeacValue InitCylinderShape_0203aeac
+#else
+extern void InitCylinderShape_0203aeac(CollisionShape *out, CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius);
+static inline CollisionShape InitCylinderShape_0203aeacValue(CylinderStorage *storage, const VecFx32 *start, const VecFx32 *end, const VecFx32 *axis, fx32 length, fx32 radius)
+{
+    CollisionShape out;
+
+    InitCylinderShape_0203aeac(&out, storage, start, end, axis, length, radius);
+    return out;
+}
+#endif
 extern void func_0203ad14(HitVolume *volume, int *bounds, const VecFx32 *center, fx32 radius);
 extern void OffsetBoxByDelta_0203ac70(const Box *src, Box *dst, const VecFx32 *delta);
 extern void ZeroBytes0x28_020ac0f8(void *obj);
@@ -115,7 +130,7 @@ void PulseHazardHitScans_020d7a44(int index)
     RotateOffsetAroundY_020a9160(&tip, &base, entry->angle, &tip);
     VEC_Subtract_01ff9e3c(&tip, &base, &diff);
     axis = diff;
-    shapeResult = InitCylinderShape_0203aeac(&cylinder, &base, &tip, &axis, func_01ffaff4(&axis, &axis), 0x14cd);
+    shapeResult = InitCylinderShape_0203aeacValue(&cylinder, &base, &tip, &axis, func_01ffaff4(&axis, &axis), 0x14cd);
     swept.shape = shapeResult;
     swept.delta = attack.motion;
     OffsetBoxByDelta_0203ac70(&swept.shape.bounds, &swept.sweptBounds, &swept.delta);

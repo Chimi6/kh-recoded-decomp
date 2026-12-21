@@ -14,7 +14,19 @@ typedef struct ContactSet {
     u8 entryCount;
 } ContactSet;
 
+/* ProjectOntoPlane_0204bd6c is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   ProjectOntoPlane_0204bd6cInto. */
+#if defined(__MWERKS__)
 extern void ProjectOntoPlane_0204bd6c(VecFx32 *out, const VecFx32 *v, const VecFx32 *normal, BOOL normalize);
+#define ProjectOntoPlane_0204bd6cInto ProjectOntoPlane_0204bd6c
+#else
+extern VecFx32 ProjectOntoPlane_0204bd6c(const VecFx32 *v, const VecFx32 *normal, BOOL normalize);
+static inline void ProjectOntoPlane_0204bd6cInto(VecFx32 *out, const VecFx32 *v, const VecFx32 *normal, BOOL normalize)
+{
+    *out = ProjectOntoPlane_0204bd6c(v, normal, normalize);
+}
+#endif
 extern fx32 VEC_DotProduct_01ff9e6c(const VecFx32 *a, const VecFx32 *b);
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 ComputeOneMinusSquareFraction_02049d6c(fx32 value);
@@ -49,14 +61,14 @@ static inline VecFx32 CrossWithVertical(const VecFx32 *v, const VecFx32 *axis)
 static inline void ProjectHorizontal(VecFx32 *out, const VecFx32 *v)
 {
     VecFx32 up = VecMake(0, FX32_ONE, 0);
-    ProjectOntoPlane_0204bd6c(out, v, &up, TRUE);
+    ProjectOntoPlane_0204bd6cInto(out, v, &up, TRUE);
 }
 
 static inline VecFx32 HorizontalDirection(const VecFx32 *v)
 {
     VecFx32 up = VecMake(0, FX32_ONE, 0);
     VecFx32 direction;
-    ProjectOntoPlane_0204bd6c(&direction, v, &up, TRUE);
+    ProjectOntoPlane_0204bd6cInto(&direction, v, &up, TRUE);
     return direction;
 }
 

@@ -67,8 +67,32 @@ extern void ScaleVecFx32InPlace_0204a5e4(VecFx32 *vec, fx32 scale);
 extern BOOL AreVecsWithinRange16_0204a8f4(const VecFx32 *a, const VecFx32 *b);
 extern fx32 AbsDotProduct_0204a96c(const VecFx32 *a, const VecFx32 *b);
 extern void NegateVecFx32_0204aa40(VecFx32 *vec);
+/* GetUnitCross_0204aa68 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   GetUnitCross_0204aa68Into. */
+#if defined(__MWERKS__)
 extern void GetUnitCross_0204aa68(VecFx32 *out, const VecFx32 *a, const VecFx32 *b);
+#define GetUnitCross_0204aa68Into GetUnitCross_0204aa68
+#else
+extern VecFx32 GetUnitCross_0204aa68(const VecFx32 *a, const VecFx32 *b);
+static inline void GetUnitCross_0204aa68Into(VecFx32 *out, const VecFx32 *a, const VecFx32 *b)
+{
+    *out = GetUnitCross_0204aa68(a, b);
+}
+#endif
+/* GetUnitRejectionFromAxis_0204aea8 is defined in the value form. CodeWarrior passes the result's address in r0 either way,
+   and this unit's form gives the ROM's code; other compilers declare the defining form and call it through
+   GetUnitRejectionFromAxis_0204aea8Into. */
+#if defined(__MWERKS__)
 extern void GetUnitRejectionFromAxis_0204aea8(VecFx32 *out, const VecFx32 *v, const VecFx32 *normal);
+#define GetUnitRejectionFromAxis_0204aea8Into GetUnitRejectionFromAxis_0204aea8
+#else
+extern VecFx32 GetUnitRejectionFromAxis_0204aea8(const VecFx32 *v, const VecFx32 *normal);
+static inline void GetUnitRejectionFromAxis_0204aea8Into(VecFx32 *out, const VecFx32 *v, const VecFx32 *normal)
+{
+    *out = GetUnitRejectionFromAxis_0204aea8(v, normal);
+}
+#endif
 extern fx32 BlendVectorsBySqrtComplement_0204b59c(VecFx32 *a, const VecFx32 *b, fx32 t, s32 factor, VecFx32 *out);
 extern VecFx32 AverageVecs_0204b604(s32 count, ...);
 
@@ -174,7 +198,7 @@ static inline VecFx32 MultAdd(fx32 scale, const VecFx32 *v, const VecFx32 *add)
 static inline VecFx32 PerpAxis(const VecFx32 *a, const VecFx32 *b)
 {
     VecFx32 perp;
-    GetUnitCross_0204aa68(&perp, a, b);
+    GetUnitCross_0204aa68Into(&perp, a, b);
     return perp;
 }
 
@@ -227,7 +251,7 @@ BOOL SweepCylinderAgainstCylinder_020449b4(CylinderShapeRef *refA, CylinderShape
     fx32 halfLengthA;
 
     if (parallel) {
-        GetUnitRejectionFromAxis_0204aea8(&axis, &delta, &Normalized(&halfA));
+        GetUnitRejectionFromAxis_0204aea8Into(&axis, &delta, &Normalized(&halfA));
         VEC_NormalizeUnchecked_01ff9f88(&axis, &axis);
     } else {
         VEC_NormalizeUnchecked_01ff9f88(&cross, &axis);
