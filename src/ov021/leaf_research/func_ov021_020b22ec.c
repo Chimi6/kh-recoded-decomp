@@ -2,7 +2,7 @@
 
 extern u32 FixedPointMultiply12();
 extern u32 func_ov001_0209c3c0();
-extern u32 func_ov021_020b0374();
+extern u32 func_ov021_020b0374(u32 context, int value);
 extern u32 TaggedValueToFixed_020b03b0();
 
 u32 func_ov021_020b22ec(u32 self, int args)
@@ -12,7 +12,7 @@ u32 func_ov021_020b22ec(u32 self, int args)
     s32 state;
     u32 scaled;
 
-    base = func_ov021_020b0374();
+    base = func_ov021_020b0374(self, args);
     factor = func_ov021_020b0374(self, args + 8);
     state = func_ov001_0209c3c0();
     scaled = TaggedValueToFixed_020b03b0(factor);

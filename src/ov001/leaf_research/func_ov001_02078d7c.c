@@ -10,7 +10,7 @@ typedef struct NNSG2dPaletteData {
 extern BOOL G2D_GetPaletteFromFile_02014d84(void *file, NNSG2dPaletteData **out);
 extern void DC_FlushRange_0200344c(const void *addr, u32 size);
 extern void func_02007250(void *addr, u32 val, u32 size);
-extern u32 func_ov027_020ba1d8();
+extern u32 func_ov027_020ba1d8(u32 argument0);
 extern void func_ov027_020ba1e0(u32 entry, u32 flag);
 extern void func_ov001_0207a1d0(u32 field);
 
@@ -29,7 +29,7 @@ void func_ov001_02078d7c(u32 entry, u32 unused1, u32 unused2, u32 unused3)
         func_ov027_020ba1e0(entry, 1);
         return;
     }
-    file = func_ov027_020ba1d8();
+    file = func_ov027_020ba1d8(entry);
     G2D_GetPaletteFromFile_02014d84((void *)file, &palette);
     DC_FlushRange_0200344c(palette->pRawData, 0x200);
     func_02007250(palette->pRawData, 0, 0x1a0);

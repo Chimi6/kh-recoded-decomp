@@ -1,7 +1,7 @@
 #include "nitro/types.h"
 
 extern u32 func_ov021_020b0250();
-extern u32 func_ov021_020b0374();
+extern u32 func_ov021_020b0374(u32 context, s32 value);
 
 /* Leaf script command updates a step counter. */
 u32 func_ov021_020b37a0(u32 context, s32 operands)
@@ -10,7 +10,7 @@ u32 func_ov021_020b37a0(u32 context, s32 operands)
     s32 stepOperand;
     u32 step;
 
-    actor = func_ov021_020b0374();
+    actor = func_ov021_020b0374(context, operands);
     stepOperand = func_ov021_020b0374(context, operands + 8);
     actor = func_ov021_020b0250(context, *(u32 *)(actor + 4));
     step = (*(s32 *)(stepOperand + 4) + 1U) & 0xffff;

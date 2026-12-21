@@ -9,14 +9,14 @@ typedef struct MatrixMenu {
     int currentMode;
 } MatrixMenu;
 
-extern BOOL IsMenuModeUnlocked_020c4324(int mode);
+extern BOOL IsMenuModeUnlocked_020c4324(int mode, int arg1);
 
 u16 GetModeLabelColor_020cc9b0(MatrixMenu *menu, int mode)
 {
     if (menu->currentMode == mode) {
         return 0x77bd;
     }
-    if (IsMenuModeUnlocked_020c4324(mode) && ((menu->phase & ~0xff) != 0x600 || menu->phaseTimer > 0x10)) {
+    if (IsMenuModeUnlocked_020c4324(mode, mode) && ((menu->phase & ~0xff) != 0x600 || menu->phaseTimer > 0x10)) {
         return 0x7fff;
     }
     return 0x3def;

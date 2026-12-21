@@ -2,7 +2,7 @@
 
 extern u32 func_ov001_020910c4();
 extern u32 func_ov021_020b02b8();
-extern u32 func_ov021_020b0374();
+extern u32 func_ov021_020b0374(u32 context, s32 value);
 extern u32 func_ov021_020b03b0();
 extern u32 func_ov021_020b03c8();
 
@@ -16,7 +16,7 @@ u32 func_ov021_020b364c(u32 context, s32 operands, u32 unusedArg, u32 extraArg)
     u32 stashedExtraArg;
 
     stashedExtraArg = extraArg;
-    actor = func_ov021_020b0374();
+    actor = func_ov021_020b0374(context, operands);
     yOperand = func_ov021_020b0374(context, operands + 0x10);
     zOperand = func_ov021_020b0374(context, operands + 0x18);
     actor = func_ov021_020b02b8(context, *(u32 *)(actor + 4));

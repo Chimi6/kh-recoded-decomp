@@ -12,7 +12,7 @@ typedef struct ListView {
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-extern void func_ov025_020b6e70(ListView *list);
+extern void func_ov025_020b6e70(ListView *list, BOOL touch);
 extern void func_ov025_020b6f78(ListView *list, int input);
 extern void func_ov025_020b6ca0(ListView *list, int entryIndex);
 extern void func_ov025_020b6d00(ListView *list, int entryIndex);
@@ -22,7 +22,7 @@ void UpdateListScrollAnimation_020b7268(ListView *list, BOOL refresh, int input)
     int delta;
 
     if (refresh) {
-        func_ov025_020b6e70(list);
+        func_ov025_020b6e70(list, refresh);
     }
     func_ov025_020b6f78(list, input);
     if (list->scrolling) {

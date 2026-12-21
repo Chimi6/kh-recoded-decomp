@@ -2,13 +2,13 @@
 
 extern unsigned int NNSi_FndAllocFromDefaultHeap_0202a178();
 extern unsigned int func_01ff8740();
-extern unsigned int func_ov001_0208635c();
+extern unsigned int func_ov001_0208635c(u32 argument0, u32 argument1);
 
 unsigned int * func_ov001_02086308(unsigned int owner,u8 kind) {
   unsigned int *request;
   void *work;
 
-  request = (unsigned int *)func_ov001_0208635c();
+  request = (unsigned int *)func_ov001_0208635c(owner, kind);
   if (*(unsigned short *)(request + 0xc) != 0) {
     return (unsigned int *)0x0;
   }

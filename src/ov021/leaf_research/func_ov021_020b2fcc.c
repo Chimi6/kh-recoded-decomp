@@ -1,7 +1,7 @@
 #include "nitro/types.h"
 
 extern u32 func_ov001_0209c3c0();
-extern u32 func_ov021_020b0374();
+extern u32 func_ov021_020b0374(u32 context, s32 value);
 
 /* Leaf script command: writes indexed table entry. */
 u32 func_ov021_020b2fcc(u32 context, s32 operands)
@@ -12,7 +12,7 @@ u32 func_ov021_020b2fcc(u32 context, s32 operands)
     s32 value3Operand;
     s32 table;
 
-    indexOperand = func_ov021_020b0374();
+    indexOperand = func_ov021_020b0374(context, operands);
     value1Operand = func_ov021_020b0374(context, operands + 8);
     value2Operand = func_ov021_020b0374(context, operands + 0x10);
     value3Operand = func_ov021_020b0374(context, operands + 0x18);

@@ -4,7 +4,7 @@ extern int func_02004938(void);
 extern void func_0200494c(int state);
 #endif
 extern void func_02002af8(void *queue);
-extern void func_0200a200(void *file);
+extern void func_0200a200(void *file, int value);
 extern int func_0200a67c(void *archive, int arg);
 extern void func_0200a828(void *command);
 
@@ -24,7 +24,7 @@ void CompleteFileTransfer_0200b178(void *context, int result)
         return;
     }
 
-    func_0200a200(file);
+    func_0200a200(file, result);
     next = (void *)func_0200a67c(context, 1);
     if (next == 0) {
         return;

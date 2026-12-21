@@ -2,7 +2,7 @@
 
 extern u32 func_ov001_02091a00();
 extern u32 func_ov021_020b02b8();
-extern u32 func_ov021_020b0374();
+extern u32 func_ov021_020b0374(u32 context, s32 value);
 
 /* Leaf script command with four operands. */
 u32 func_ov021_020b3730(u32 context, s32 operands)
@@ -13,7 +13,7 @@ u32 func_ov021_020b3730(u32 context, s32 operands)
     s32 operand3;
     s32 operand4;
 
-    actor = func_ov021_020b0374();
+    actor = func_ov021_020b0374(context, operands);
     operand1 = func_ov021_020b0374(context, operands + 8);
     operand2 = func_ov021_020b0374(context, operands + 0x10);
     operand3 = func_ov021_020b0374(context, operands + 0x18);

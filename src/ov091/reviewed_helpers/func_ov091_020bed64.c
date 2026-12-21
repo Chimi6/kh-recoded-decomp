@@ -5,12 +5,12 @@ typedef unsigned int code();
 extern unsigned char data_ov091_020c281c;
 extern unsigned int func_ov091_020bf540();
 extern unsigned int func_ov091_020bf8ac();
-extern unsigned int func_ov091_020c1754();
+extern unsigned int func_ov091_020c1754(u32 argument0);
 
 void func_ov091_020bed64(unsigned int work) {
   int state;
 
-  state = func_ov091_020c1754();
+  state = func_ov091_020c1754(work);
   if (*(code **)(&data_ov091_020c281c + state * 4) != (code *)0x0) {
     (**(code **)(&data_ov091_020c281c + state * 4))(work);
   }

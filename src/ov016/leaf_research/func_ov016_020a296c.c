@@ -7,14 +7,14 @@ typedef struct ObjectState {
     u32 flags;
 } ObjectState;
 
-extern void func_ov016_020a4ccc(void);
+extern void func_ov016_020a4ccc(ObjectState *obj);
 extern void func_ov016_020a28d0(ObjectState *obj);
 extern void func_ov001_02063a80(u32 param1, u32 param2);
 extern void func_ov016_020a2668(ObjectState *obj, u32 param2);
 
 void func_ov016_020a296c(ObjectState *obj, BOOL doReset)
 {
-    func_ov016_020a4ccc();
+    func_ov016_020a4ccc(obj);
     if ((obj->flags & 0x80) != 0) {
         obj->callback(obj);
     }

@@ -4,13 +4,13 @@ extern u32 func_0204d924();
 extern u32 func_ov039_020bbf78();
 extern u32 func_ov039_020bcd68();
 extern u32 func_ov103_020c0180();
-extern u32 func_ov103_020c030c();
+extern u32 func_ov103_020c030c(u32 argument0);
 
 void func_ov103_020beca4(u32 *work) {
   int ready;
   u32 selection;
 
-  ready = func_ov103_020c030c();
+  ready = func_ov103_020c030c(work);
   if (ready != 3) {
     return;
   }

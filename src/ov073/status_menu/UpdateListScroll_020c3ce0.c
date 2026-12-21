@@ -10,7 +10,7 @@ typedef struct ListView {
     int selectedIndex;
 } ListView;
 
-extern void func_ov073_020c38e8(ListView *list);
+extern void func_ov073_020c38e8(ListView *list, BOOL touch);
 extern void func_ov073_020c39f0(ListView *list, int input);
 extern void SelectListEntry_020c3718(ListView *list, int entryIndex);
 extern void PlaceCursorAtListEntry_020c3778(ListView *list, int entryIndex);
@@ -21,7 +21,7 @@ void UpdateListScroll_020c3ce0(ListView *list, BOOL refresh, int input)
     int distance;
 
     if (refresh) {
-        func_ov073_020c38e8(list);
+        func_ov073_020c38e8(list, refresh);
     }
     func_ov073_020c39f0(list, input);
     if (list->scrolling) {

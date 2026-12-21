@@ -50,13 +50,13 @@ extern unsigned int func_02036924();
 extern unsigned int func_arm9_02036240();
 extern unsigned int func_ov018_020a1ebc();
 extern unsigned int func_ov018_020a333c();
-extern unsigned int func_ov018_020a3404();
+extern unsigned int func_ov018_020a3404(int work);
 
 void func_ov018_020a3484(int work) {
   ActorNode *actor;
   int slot;
 
-  func_ov018_020a3404();
+  func_ov018_020a3404(work);
   actor = func_arm9_02036240((u32)*(u8 *)(work + 0x32));
   RebindAnimTracks_020809d0(&actor->flags_004,(int)*(char *)(work + 0x47),0);
   func_0202f4e8(&actor->flags_004);
