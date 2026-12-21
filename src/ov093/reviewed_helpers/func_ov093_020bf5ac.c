@@ -3,12 +3,12 @@
 extern u32 func_0204d924();
 extern u32 func_ov039_020bbf78();
 extern u32 func_ov039_020bc8a0();
-extern u32 func_ov093_020c2348();
+extern u32 func_ov093_020c2348(u32 *work);
 
-void func_ov093_020bf5ac(void) {
+void func_ov093_020bf5ac(u32 *work) {
   int state;
 
-  state = func_ov093_020c2348();
+  state = func_ov093_020c2348(work);
   if (state != 6) {
     return;
   }

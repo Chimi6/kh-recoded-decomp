@@ -1,13 +1,13 @@
 #include "nitro/types.h"
 
 extern unsigned int func_01ff8710();
-extern unsigned int func_ov059_020cf3e8(void *list);
+extern unsigned int func_ov059_020cf3e8(void *list, int value);
 
-unsigned int func_ov059_020cf394(int actor) {
+unsigned int func_ov059_020cf394(int actor, int value) {
   int entryIndex;
   u32 remaining;
 
-  entryIndex = func_ov059_020cf3e8(actor);
+  entryIndex = func_ov059_020cf3e8(actor, value);
   if (entryIndex != -1) {
     remaining = (*(u8 *)(actor + 0x120) - 1) - entryIndex & 0xff;
     if (remaining != 0) {

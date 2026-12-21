@@ -1,5 +1,5 @@
-extern void *PXI_InitFifo();
+extern void *PXI_InitFifo(void *heap);
 
-void *PXI_Init_02013128() {
-    return PXI_InitFifo();
+void *PXI_Init_02013128(void *heap) {
+    return PXI_InitFifo(heap);
 }
