@@ -10,9 +10,9 @@ typedef struct EntryGroupDesc {
 
 extern void ZeroBytes0x14_020a8adc(EntryGroupDesc *desc);
 extern int func_ov001_0206dba0(int clock);
-extern void func_ov021_020a89a8(EntryGroupDesc *desc);
+extern u16 func_ov021_020a89a8(EntryGroupDesc *desc);
 
-void CreateTimedEntryPair_020acc00(int unused, u32 index, int param, int extra)
+u16 CreateTimedEntryPair_020acc00(int unused, u32 index, int param, int extra)
 {
     EntryGroupDesc desc;
 
@@ -21,5 +21,5 @@ void CreateTimedEntryPair_020acc00(int unused, u32 index, int param, int extra)
     desc.endKey = ((func_ov001_0206dba0(3) + 0x8000U & 0xfffffc) << 7) | 0x80000000 | (index + 1 & 0x1ff);
     desc.param = param;
     desc.extra = extra;
-    func_ov021_020a89a8(&desc);
+    return func_ov021_020a89a8(&desc);
 }

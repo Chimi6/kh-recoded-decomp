@@ -3,7 +3,7 @@
 typedef struct SessionTask SessionTask;
 
 struct SessionTask {
-    void (*run)(SessionTask *task);
+    s32 (*run)(SessionTask *task);
 };
 
 typedef struct SessionEntry {
@@ -23,7 +23,7 @@ extern SessionEntry *func_ov001_02069014(SessionQueue *queue, u32 id);
 extern void func_01ff86d8(const void *source, void *dest, u32 size);
 extern void func_ov001_020645dc(u32 bitOffset);
 
-void PopSessionQueue_0206910c(u32 *outId)
+s32 PopSessionQueue_0206910c(u32 *outId)
 {
     SessionQueue *queue = data_ov001_020a0478;
     u32 id = queue->ids[0];
@@ -37,5 +37,5 @@ void PopSessionQueue_0206910c(u32 *outId)
     if (entry->silent == 0) {
         func_ov001_020645dc(id * 2 + 0x331f);
     }
-    entry->task.run(&entry->task);
+    return entry->task.run(&entry->task);
 }

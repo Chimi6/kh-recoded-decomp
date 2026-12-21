@@ -24,7 +24,7 @@ extern EffectManager *data_ov001_020a04dc;
 
 extern void *NNSi_FndAllocFromDefaultHeapEx_0202a19c(u32 size, int alignment);
 
-void AllocEffectBufferSlot_020872f0(EffectEntry *entry, u32 size)
+void *AllocEffectBufferSlot_020872f0(EffectEntry *entry, u32 size)
 {
     BufferSlot *slots = data_ov001_020a04dc->slots;
     BufferSlot *slot = &slots[entry->slotIndex];
@@ -32,5 +32,5 @@ void AllocEffectBufferSlot_020872f0(EffectEntry *entry, u32 size)
     slot->kind = entry->kind;
     slot->resourceId = entry->resourceId;
     slot->size = size;
-    slot->buffer = NNSi_FndAllocFromDefaultHeapEx_0202a19c(size, -4);
+    return slot->buffer = NNSi_FndAllocFromDefaultHeapEx_0202a19c(size, -4);
 }

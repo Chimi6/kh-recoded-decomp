@@ -18,7 +18,7 @@ extern const u32 data_ov075_020d1784[];
 extern u16 BuildCategoryList_020cd35c(ItemList *list, u32 category);
 extern u16 BuildCategorySetList_020cd370(ItemList *list, const u32 *categories, u32 categoryCount, BOOL exclude);
 
-void BuildTabItemList_020cde04(ItemMenu *menu, int tab)
+u16 BuildTabItemList_020cde04(ItemMenu *menu, int tab)
 {
     s8 category = data_ov075_020d1658[tab];
     const u32 *categories;
@@ -32,8 +32,7 @@ void BuildTabItemList_020cde04(ItemMenu *menu, int tab)
             categories = data_ov075_020d1784;
             count = 3;
         }
-        BuildCategorySetList_020cd370(&menu->list, categories, count, FALSE);
-        return;
+        return BuildCategorySetList_020cd370(&menu->list, categories, count, FALSE);
     }
-    BuildCategoryList_020cd35c(&menu->list, category);
+    return BuildCategoryList_020cd35c(&menu->list, category);
 }

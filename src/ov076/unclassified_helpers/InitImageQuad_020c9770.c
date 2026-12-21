@@ -19,7 +19,7 @@ typedef struct {
     u16 color;
 } ImageQuad;
 
-void InitImageQuad_020c9770(ImageQuad *quad, const MenuImage *image, s16 x, s16 y, fx32 depth, u16 color)
+ImageQuad *InitImageQuad_020c9770(ImageQuad *quad, const MenuImage *image, s16 x, s16 y, fx32 depth, u16 color)
 {
     quad->image = image;
     quad->x = x;
@@ -30,4 +30,5 @@ void InitImageQuad_020c9770(ImageQuad *quad, const MenuImage *image, s16 x, s16 
     quad->width = image->width;
     quad->height = image->height;
     quad->color = color;
+    return quad;
 }

@@ -20,7 +20,7 @@ extern const u32 data_ov076_020cd20c[];
 extern u16 ItemList_FilterByCategory_020c95a4(ItemList *list, u32 category);
 extern u16 ItemList_FilterByCategorySet_020c95b8(ItemList *list, const u32 *categories, u32 categoryCount, BOOL invert);
 
-void MenuPanel_ApplyCategoryFilter_020c9c14(MenuPanel *panel, int mode)
+u16 MenuPanel_ApplyCategoryFilter_020c9c14(MenuPanel *panel, int mode)
 {
     int category = data_ov076_020cd104[mode];
     const u32 *categories;
@@ -34,8 +34,7 @@ void MenuPanel_ApplyCategoryFilter_020c9c14(MenuPanel *panel, int mode)
             categories = data_ov076_020cd20c;
             count = 3;
         }
-        ItemList_FilterByCategorySet_020c95b8(&panel->list, categories, count, FALSE);
-        return;
+        return ItemList_FilterByCategorySet_020c95b8(&panel->list, categories, count, FALSE);
     }
-    ItemList_FilterByCategory_020c95a4(&panel->list, category);
+    return ItemList_FilterByCategory_020c95a4(&panel->list, category);
 }

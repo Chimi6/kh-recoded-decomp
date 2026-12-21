@@ -13,8 +13,8 @@ typedef struct FieldManagerHandle {
 extern FieldManagerHandle data_ov001_020a04a4;
 extern char data_020cf1d8[];
 
-void InvokeFieldModeOp1d8_02072e38(void)
+int InvokeFieldModeOp1d8_02072e38(void)
 {
-    ((void (*)(void *))data_020cf1d8)(data_ov001_020a04a4.manager->modeState);
+    return ((int (*)(void *))data_020cf1d8)(data_ov001_020a04a4.manager->modeState);
 }
 

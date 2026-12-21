@@ -29,7 +29,7 @@ extern int GetPanelPageCount_020779dc(void);
 extern unsigned int func_0202a9d0(unsigned int range);
 extern BOOL GrantRewardEntry_02078438(Reward *dst, const Reward *src);
 
-void PickWeightedReward_0207830c(Reward *out, int listIndex)
+int PickWeightedReward_0207830c(Reward *out, int listIndex)
 {
     RewardTier *row;
     int slot;
@@ -72,5 +72,5 @@ void PickWeightedReward_0207830c(Reward *out, int listIndex)
             break;
         }
     }
-    GrantRewardEntry_02078438(out, &row->entries[pick]);
+    return GrantRewardEntry_02078438(out, &row->entries[pick]);
 }

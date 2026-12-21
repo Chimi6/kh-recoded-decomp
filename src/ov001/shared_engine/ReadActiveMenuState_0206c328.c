@@ -6,13 +6,13 @@ typedef struct MenuContext {
 } MenuContext;
 
 extern MenuContext *data_ov001_020a0484;
-extern void func_ov001_0206b95c(void *state, u8 *out);
+extern BOOL func_ov001_0206b95c(void *state, u8 *out);
 
-void ReadActiveMenuState_0206c328(u8 *out)
+BOOL ReadActiveMenuState_0206c328(u8 *out)
 {
     if (data_ov001_020a0484 == NULL) {
         *out = 0;
-        return;
+        return FALSE;
     }
-    func_ov001_0206b95c(data_ov001_020a0484->state, out);
+    return func_ov001_0206b95c(data_ov001_020a0484->state, out);
 }
