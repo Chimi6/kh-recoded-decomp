@@ -372,6 +372,10 @@ def scan(jobs: int, out: Path) -> dict:
                 continue
             paired = len(roms) == len(calls)
             target = roms[0].target
+            named = re.search(r"(?:^|_)ov(\d{3})_", calls[0]["callee"] or "")
+            for alt in program.alternatives.get(target, ()):
+                if named and alt[0] == f"ov{named.group(1)}":
+                    target = alt  # an address several overlays share: the one the C names
             callee_params = program.callee_params(target)
             callee_words = max(callee_params) + 1 if callee_params else 0
             callee_def = by_key.get(target, (None, None))[1]
