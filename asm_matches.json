@@ -1134,6 +1134,36 @@
     },
     {
       "module": "arm9",
+      "symbol": "func_02016cac",
+      "name": "GetCharIndex1D",
+      "language": "asm",
+      "source": "src/arm9/asm/GetCharIndex1D_02016cac.c",
+      "source_symbol": "GetCharIndex1D_02016cac",
+      "compiler": "mwccarm-4.0-1036",
+      "mode": "arm",
+      "bindings": {
+        "sMaxObjectSizeTable_020530b4": "0x20530b4"
+      },
+      "evidence": "C ported from the verified EU source, with NitroSDK's CLZ helper as one inline instruction; not counted as C for that."
+    },
+    {
+      "module": "arm9",
+      "symbol": "func_02017a58",
+      "name": "NNS_G2dCharCanvasInitForOBJ1D",
+      "language": "asm",
+      "source": "src/arm9/asm/NNS_G2dCharCanvasInitForOBJ1D_02017a58.c",
+      "source_symbol": "NNS_G2dCharCanvasInitForOBJ1D_02017a58",
+      "compiler": "mwccarm-4.0-1036",
+      "mode": "arm",
+      "bindings": {
+        "G2D_SetCanvasLayout_020178e8": "0x20178e8",
+        "sMaxObjectSizeTable_020530b4": "0x20530b4",
+        "VTABLE_OBJ1D_020530a8": "0x20530a8"
+      },
+      "evidence": "C ported from the verified EU source, with NitroSDK's CLZ helper as one inline instruction; not counted as C for that."
+    },
+    {
+      "module": "arm9",
       "symbol": "func_02022af0",
       "name": "_dadd",
       "language": "asm",
@@ -1927,6 +1957,28 @@
       "mode": "arm",
       "bindings": {},
       "evidence": "Original assembly; ported from the EU build's verified stub libs/nitro/gx/asm_stubs/auto/GX_SendFifo48B.c"
+    },
+    {
+      "module": "ov015",
+      "symbol": "func_ov015_02073e1c",
+      "name": "WH_StateInStartScan",
+      "language": "asm",
+      "source": "src/ov015/asm/WH_StateInStartScan_02073e1c.c",
+      "source_symbol": "WH_StateInStartScan_02073e1c",
+      "compiler": "mwccarm-4.0-1036",
+      "mode": "arm",
+      "bindings": {
+        "GetTransitionFrame_020115ac": "0x20115ad",
+        "WH_SetError_020737d4": "0x20737d4",
+        "GetDispersionScanPeriod_02011610": "0x2011611",
+        "MI_CpuFill8_01ff8830": "0x1ff8830",
+        "WM_StartScanEx_02011868": "0x2011869",
+        "gWhState_0207e980": "0x207e980",
+        "gWhScanExParam_0207ea60": "0x207ea60",
+        "gWirelessScanBuffer_0207efa0": "0x207efa0",
+        "WH_StateOutStartScanEx_02073f34": "0x2073f34"
+      },
+      "evidence": "C ported from the verified EU source, with NitroSDK's CLZ helper as one inline instruction; not counted as C for that."
     },
     {
       "module": "ov022",

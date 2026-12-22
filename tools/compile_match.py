@@ -48,7 +48,7 @@ def install() -> None:
 INCLUDE_DIR = ROOT / "include"
 # Compiler switches only; the byte comparison still decides ARM/Thumb state.
 ALLOWED_PRAGMA = re.compile(
-    r"#\s*pragma\s+(?:push|pop|(?:opt_[a-z_]+|optimize_for_size|explicit_zero_data|scheduling|"
+    r"#\s*pragma\s+(?:push|pop|(?:opt_[a-z_]+|optimize_for_size|explicit_zero_data|scheduling|defer_codegen|"
     r"peephole|dont_inline|always_inline|thumb)\s+(?:on|off|reset)|optimization_level\s+\d|"
     r"inline_max_size\(\d+\)|pack\(\d*\)|unused\(\w+(?:,\s*\w+)*\))\s*$")
 
@@ -112,6 +112,22 @@ def relocate_word(word: int, kind: int, symbol: int, addend: int, place: int) ->
     raise RuntimeError(f"Unsupported ARM relocation type {kind}")
 
 
+def own_variable(elf, symbol):
+    """The variable a relocation names when the source file defines it without a value (.bss), or None.
+
+    MWCC schedules code differently around a file's own variables, so some functions only match with
+    the definition present. A reference through the section symbol belongs to its first variable.
+    """
+    index = symbol['st_shndx']
+    if not isinstance(index, int) or elf.get_section(index)['sh_type'] != 'SHT_NOBITS':
+        return None
+    if symbol['st_info']['type'] != 'STT_SECTION':
+        return symbol
+    inside = [s for s in elf.get_section_by_name('.symtab').iter_symbols()
+              if s['st_shndx'] == index and s['st_info']['type'] == 'STT_OBJECT']
+    return min(inside, key=lambda s: s['st_value'], default=None)
+
+
 def link_function(obj: bytes, function_name: str, address: int, bindings: dict[str, int]) -> bytes:
     from elftools.elf.elffile import ELFFile
 
@@ -161,6 +177,12 @@ def link_function(obj: bytes, function_name: str, address: int, bindings: dict[s
                 # An inline helper emitted in its own section binds to the original copy like an external.
                 value = bindings[symbol.name]
                 used.add(symbol.name)
+            elif (variable := own_variable(elf, symbol)) is not None and variable.name in bindings:
+                # The storage is the module's .bss at the bound address; there are no bytes to compare.
+                value = bindings[variable.name]
+                if symbol['st_info']['type'] == 'STT_SECTION':
+                    value -= variable['st_value']
+                used.add(variable.name)
             else:
                 raise RuntimeError(f"Unresolved symbol or unsupported data section: {symbol.name}")
             word = struct.unpack_from('<I', result, offset)[0]

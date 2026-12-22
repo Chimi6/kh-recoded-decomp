@@ -134,6 +134,55 @@ def compile_object(entry: dict, address: int) -> Path:
     return obj
 
 
+def release_own_bss(data: bytes, bindings) -> bytes:
+    """Turn the .bss variables a C file defines for itself into externals: the module's data unit has them."""
+    shoff, shentsize, sections = read_elf(data)
+    own = {i for i, s in enumerate(sections) if s[1] == 8 and s[5]}
+    if not own:
+        return data
+    symtab, strtab, symbols = symbols_of(data, sections)
+    variables = [(i, s) for i, s in enumerate(symbols) if s[5] in own and s[4] & 15 == 1]
+    out, rows, names, externals = bytearray(data), bytearray(), bytearray(), {}
+    for rela in (s for s in sections if s[1] == 4):
+        for place in range(rela[4], rela[4] + rela[5] // 12 * 12, 12):
+            _, info, addend = struct.unpack_from("<IIi", data, place)
+            _, _, _, _, kind, home = symbols[info >> 8]
+            if home not in own:
+                continue
+            by_section = kind & 15 == 3  # the reference is to the section: its first variable
+            index = min((v for v in variables if v[1][5] == home), key=lambda v: v[1][2])[0] if by_section else info >> 8
+            offset, name, value, _, kind, _ = symbols[index]
+            if name not in bindings:
+                return data
+            if index not in externals:
+                externals[index] = index
+                if kind >> 4 == 1:
+                    struct.pack_into("<IIBBH", out, offset + 4, 0, 0, 0x10, 0, 0)
+                else:  # a static: global entries follow the local ones, so its external goes at the end
+                    externals[index] = len(symbols) + len(rows) // 16
+                    rows += struct.pack("<IIIBBH", strtab[5] + len(names), 0, 0, 0x10, 0, 0)
+                    names += name.encode() + b"\0"
+            struct.pack_into("<Ii", out, place + 4, externals[index] << 8 | info & 0xFF,
+                             addend - value if by_section else addend)
+    for index, (offset, name, value, _, kind, home) in variables:
+        if kind >> 4 == 1 and index not in externals:  # reached only through another variable's address
+            base = next((v[1] for v in variables if v[0] in externals and v[1][5] == home), None)
+            if base is None:
+                return data
+            address = int(bindings[base[1]], 0) + value - base[2]
+            struct.pack_into("<IIBBH", out, offset + 4, address, 0, 0x10, 0, 0xFFF1)
+        elif kind >> 4 == 0:
+            struct.pack_into("<II", out, offset + 4, 0, 0)
+    for index in own:
+        struct.pack_into("<I", out, shoff + index * shentsize + 20, 0)
+    for section, extra in ((symtab, rows), (strtab, names)) if rows else ():
+        old = bytes(out[section[4]:section[4] + section[5]])
+        out += b"\0" * (-len(out) % 4)
+        struct.pack_into("<II", out, shoff + sections.index(section) * shentsize + 16, len(out), len(old) + len(extra))
+        out += old + extra
+    return bytes(out)
+
+
 def prepare(entry: dict, info: dict, canonical: dict, relocs: dict, addresses: dict) -> tuple[bytes | None, str]:
     module = entry["module"]
     address, size = info["address"], info["size"]
@@ -141,6 +190,7 @@ def prepare(entry: dict, info: dict, canonical: dict, relocs: dict, addresses: d
         data = compile_object(entry, address).read_bytes()
     except Exception as exc:  # noqa: BLE001 - compile failures are reported, not fatal
         return None, f"compile: {str(exc).splitlines()[0][:80]}"
+    data = release_own_bss(data, entry.get("bindings", {}))
     _, _, sections = read_elf(data)
     extra = [s[10] for s in sections if s[10] not in ALLOWED_SECTIONS and "mwcats" not in s[10]
              and not (s[1] == 8 and s[5] == 0) and s[5] != 0]
