@@ -376,13 +376,5 @@ data_ov015_0207f20d kind:bss addr:0x0207f20d ambiguous
 data_ov015_0207f245 kind:bss addr:0x0207f245 ambiguous
 data_ov015_0207f3a0 kind:bss addr:0x0207f3a0
 data_ov015_0207fbc0 kind:bss addr:0x0207fbc0
-data_ov015_02080000 kind:bss addr:0x02080000
-data_ov015_02080202 kind:bss addr:0x02080202
-data_ov015_0208020e kind:bss addr:0x0208020e
-data_ov015_02080303 kind:bss addr:0x02080303
 data_ov015_020803e0 kind:bss addr:0x020803e0
-data_ov015_02080404 kind:bss addr:0x02080404
-data_ov015_02080504 kind:bss addr:0x02080504
-data_ov015_02080605 kind:bss addr:0x02080605
-data_ov015_02080606 kind:bss addr:0x02080606
 data_ov015_020812e0 kind:bss addr:0x020812e0

@@ -8496,8 +8496,6 @@ from:0x020530a4 kind:load to:0x02017564 module:main
 from:0x020530a8 kind:load to:0x0201728c module:main
 from:0x020530ac kind:load to:0x02017494 module:main
 from:0x020530b0 kind:load to:0x020176fc module:main
-from:0x02053610 kind:load to:0x02080202 module:overlay(15)
-from:0x020544c4 kind:load to:0x0208020e module:overlay(15)
 from:0x020555cc kind:load to:0x0202b03d module:main
 from:0x020555d0 kind:load to:0x0202b079 module:main
 from:0x020555dc kind:load to:0x0202b21d module:main

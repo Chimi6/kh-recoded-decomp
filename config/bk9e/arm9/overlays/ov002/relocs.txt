@@ -1152,8 +1152,6 @@ from:0x0206acd0 kind:load to:0x02065c4c module:overlay(2)
 from:0x0206acd4 kind:load to:0x02065c50 module:overlay(2)
 from:0x0206ace4 kind:load to:0x02065c4c module:overlay(2)
 from:0x0206ace8 kind:load to:0x02065c50 module:overlay(2)
-from:0x0206c1a4 kind:load to:0x02080000 module:overlay(15)
-from:0x0206c1ec kind:load to:0x0206005a module:main
 from:0x0206c280 kind:load to:0x0206c2d8 module:overlay(2)
 from:0x0206c284 kind:load to:0x0206c2b0 module:overlay(2)
 from:0x0206c288 kind:load to:0x0206c2a0 module:overlay(2)
