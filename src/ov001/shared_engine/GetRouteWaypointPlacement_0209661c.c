@@ -213,7 +213,7 @@ static inline RouteLink *Entry_GetLink(StageEntry *entry, u16 index)
     }
     return (RouteLink *)(links + index * header->linkStride);
 }
-
+/* Its shifts can reach 32 or more, which give 0 on ARM. */
 BOOL GetRouteWaypointPlacement_0209661c(RouteActor *actor, int index, Placement *out)
 {
     RoutePoint *point = NULL;

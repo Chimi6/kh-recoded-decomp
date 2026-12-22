@@ -258,7 +258,7 @@ static inline BOOL IsZeroVec(const VecFx32 *vec)
 {
     return vec->x == 0 && vec->y == 0 && vec->z == 0;
 }
-
+/* Its shifts can reach 32 or more, which give 0 on ARM. */
 u32 HitTestRoutePoints_02096234(RouteActor *actor, int slot, BOOL sweep, CollSweep *target, CollHit *hit)
 {
     StageActor *stageActor;

@@ -10,7 +10,7 @@ typedef struct Ov024Board {
 extern u32 func_0202a9d0(u32 range);
 extern u64 DivModS32_02023dbc(int dividend, int divisor);
 extern int PickRandomSetBit_020b6554(u32 mask);
-
+/* An empty slot (-1) leaves the mask: ARM shifts by 255 to 0. */
 void FillRandomEmptySlots_020b6188(Ov024Board *board, int count) {
     int placed;
     u32 freeMask = board->freeMask;

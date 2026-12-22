@@ -29,7 +29,7 @@ static inline void InitRand32(RandContext32 *context, u32 seed)
     context->mul = 0x5d588b65;
     context->add = 0x269ec3;
 }
-
+/* Both seeds are folded before anything sets them, in the ROM too. */
 void InitRandomFromEntropy_02029ad8(void)
 {
     u32 entropy[8];

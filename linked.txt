@@ -68,6 +68,7 @@ arm9 func_02001fe8
 arm9 func_0200201c
 arm9 func_0200202c
 arm9 func_0200205c
+arm9 func_02002088
 arm9 func_02002158
 arm9 func_020021a4
 arm9 func_020021b4
@@ -1227,6 +1228,7 @@ arm9 func_02021b08
 arm9 func_02021b80
 arm9 func_02021bd8
 arm9 func_02021c54
+arm9 func_02021c94
 arm9 func_02021dcc
 arm9 func_02021e44
 arm9 func_02021e60
@@ -3285,6 +3287,7 @@ ov001 func_ov001_020708f4
 ov001 func_ov001_02070934
 ov001 func_ov001_02070cfc
 ov001 func_ov001_02070d94
+ov001 func_ov001_02070e98
 ov001 func_ov001_020711b0
 ov001 func_ov001_020711bc
 ov001 func_ov001_020711c8
@@ -3351,6 +3354,7 @@ ov001 func_ov001_02072884
 ov001 func_ov001_020728a4
 ov001 func_ov001_020728c4
 ov001 func_ov001_020728e4
+ov001 func_ov001_0207292c
 ov001 func_ov001_02072ad0
 ov001 func_ov001_02072b84
 ov001 func_ov001_02072bac
@@ -3361,6 +3365,7 @@ ov001 func_ov001_02072d44
 ov001 func_ov001_02072d5c
 ov001 func_ov001_02072d98
 ov001 func_ov001_02072dd4
+ov001 func_ov001_02072dec
 ov001 func_ov001_02072e08
 ov001 func_ov001_02072e20
 ov001 func_ov001_02072e38
@@ -3369,6 +3374,7 @@ ov001 func_ov001_02072e68
 ov001 func_ov001_02072e80
 ov001 func_ov001_02072e98
 ov001 func_ov001_02072eb0
+ov001 func_ov001_02072ec8
 ov001 func_ov001_02072fc4
 ov001 func_ov001_02073030
 ov001 func_ov001_02073060
@@ -4924,6 +4930,7 @@ ov003 func_ov003_020649a0
 ov003 func_ov003_020649a8
 ov003 func_ov003_020649fc
 ov003 func_ov003_02064ac0
+ov003 func_ov003_02064c10
 ov003 func_ov003_02064e08
 ov003 func_ov003_02064e2c
 ov003 func_ov003_02064ec4
@@ -5500,6 +5507,7 @@ ov015 func_ov015_02074ec8
 ov015 func_ov015_02074fd0
 ov015 func_ov015_02075014
 ov015 func_ov015_02075024
+ov015 func_ov015_02075034
 ov015 func_ov015_0207509c
 ov015 func_ov015_020752f4
 ov015 func_ov015_02075320
@@ -6506,6 +6514,7 @@ ov022 func_ov022_020a8a70
 ov022 func_ov022_020a8a78
 ov022 func_ov022_020a8acc
 ov022 func_ov022_020a8b90
+ov022 func_ov022_020a8ce0
 ov022 func_ov022_020a8ed8
 ov022 func_ov022_020a8efc
 ov022 func_ov022_020a8f94
@@ -7204,6 +7213,7 @@ ov033 func_ov033_020ba9b8
 ov033 func_ov033_020ba9cc
 ov033 func_ov033_020baa40
 ov033 func_ov033_020baa4c
+ov034 func_ov034_020ba3e0
 ov034 func_ov034_020bab94
 ov034 func_ov034_020bac50
 ov034 func_ov034_020bb04c
@@ -7257,6 +7267,8 @@ ov035 func_ov035_020ba6a0
 ov035 func_ov035_020ba6b8
 ov035 func_ov035_020ba6c4
 ov035 func_ov035_020ba740
+ov035 func_ov035_020ba75c
+ov035 func_ov035_020ba7dc
 ov035 func_ov035_020ba898
 ov035 func_ov035_020ba940
 ov035 func_ov035_020ba958

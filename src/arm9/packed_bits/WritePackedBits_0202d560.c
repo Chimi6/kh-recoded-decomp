@@ -1,4 +1,4 @@
-typedef unsigned int u32;
+typedef unsigned int u32; /* Its shifts can reach 32 or more, which give 0 on ARM. */
 void WritePackedBits_0202d560(u32 *base, u32 bitOffset, u32 bitCount, u32 value)
 {
     u32 mask;

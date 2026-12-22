@@ -26,6 +26,8 @@ typedef struct MapLayout {
     MapFile *file;
     MapCell *grid[0x6c0];
     MapCell *cellList[0x190];
+    /* Twelve groups of up to 16 cells;
+       six of the cells swap places after loading. */
     MapCell *groupCells[12][16];
     u8 unk_24E0[0x40];
     u8 groupCounts[12];
