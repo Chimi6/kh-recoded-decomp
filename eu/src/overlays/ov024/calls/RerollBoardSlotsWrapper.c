@@ -1,3 +1,3 @@
-#define PXI_InitFifo RerollBoardSlots
-#define PXI_Init_020b72dc RerollBoardSlotsWrapper
-#include "src/ov024/library_nitro_pxi/PXI_Init_020b72dc.c"
+#define RerollBoardSlots_020b5f0c RerollBoardSlots
+#define RerollBoardSlotsWrapper_020b72dc RerollBoardSlotsWrapper
+#include "src/ov024/board_setup/RerollBoardSlotsWrapper_020b72dc.c"

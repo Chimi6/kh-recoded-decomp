@@ -25,7 +25,7 @@ typedef struct SceneContext {
 
 extern SceneContext data_ov036_020c3920;
 extern void SetSoundListenersEnabled_0204df9c(int enabled);
-extern void PXI_Init_0202a638(void *handle);
+extern void DestroyTaskObject_0202a638(void *handle);
 extern void NNSi_FndFreeFromDefaultHeap_0202a1c4(void *ptr);
 extern int ZeroHalfThenFree_0202cd78(void *resource);
 extern void func_020257e4(void *channel);
@@ -36,7 +36,7 @@ void ShutdownSceneWork_020ba6a4(void)
     SceneWork *work = data_ov036_020c3920.work;
 
     SetSoundListenersEnabled_0204df9c(0);
-    PXI_Init_0202a638(work->pxiHandle);
+    DestroyTaskObject_0202a638(work->pxiHandle);
     NNSi_FndFreeFromDefaultHeap_0202a1c4(work->slotBuffer);
     NNSi_FndFreeFromDefaultHeap_0202a1c4(work->layers);
     NNSi_FndFreeFromDefaultHeap_0202a1c4(work->viewers);

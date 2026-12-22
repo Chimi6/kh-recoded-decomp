@@ -1,7 +1,7 @@
 #define InitMovieSourceOps_020bad94 InitMovieSourceOps
 #define MobiClip_SrcClose_020ba9c0 MobiClip_SrcClose_020ba9e0
 #define MobiClip_SrcIsOpen_020ba9a4 MobiClip_SrcIsOpen_020ba9c4
-#define MobiClip_SrcOpen_020ba940 CreateAreaSceneTask
+#define CreateAreaSceneTask_020ba940 CreateAreaSceneTask
 #define func_ov001_02064734 BindScriptHandlersSlot8
 #define func_ov035_020ba7dc UpdateSceneSystems
 #define func_ov035_020ba958 IsAreaSceneStartupComplete

@@ -5,7 +5,7 @@
 #define IsContextFlag20Set_020bb56c IsContextFlag20Set
 #define MobiClip_SrcClose_020bb4c8 MobiClip_SrcClose
 #define MobiClip_SrcIsOpen_020bb4ac MobiClip_SrcIsOpen
-#define MobiClip_SrcOpen_020bb448 CreateOv032FieldSceneTask
+#define CreateOv032FieldSceneTask_020bb448 CreateOv032FieldSceneTask
 #define SetContextModeAndFlag_020bb494 SetContextModeAndFlag
 #define StartMoviePlayback_020bb4e0 StartMoviePlayback
 #define func_ov032_020bb368 UpdateOv032FieldScene

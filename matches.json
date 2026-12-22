@@ -306,7 +306,7 @@
       "compiler": "mwccarm-4.0-1018",
       "mode": "arm",
       "bindings": {
-        "MTX_Copy43To33": "0x1ff913c",
+        "MTX_Transpose43To33_01ff913c": "0x1ff913c",
         "GetActiveCameraStateAddress": "0x20af5f5",
         "FX_Atan2": "0x2006124",
         "RotateVecTowardVec": "0x204b0ac",
@@ -13023,7 +13023,7 @@
       "symbol": "func_02013164",
       "language": "c",
       "source": "src/arm9/library_nitro_nns/func_02013164.c",
-      "source_symbol": "FreeExpandedHeapBlock_02013164",
+      "source_symbol": "ResizeExpandedHeapBlock_02013164",
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
@@ -13040,8 +13040,8 @@
         "source": "libs/nitro/nns/calls/func_0201082c.c",
         "license": "CC0-1.0"
       },
-      "name": "FreeExpandedHeapBlock",
-      "behavior": "Releases an expanded-heap allocation, reinserts memory and coalesces adjacent free regions.",
+      "name": "ResizeExpandedHeapBlock",
+      "behavior": "Resizes an expanded-heap allocation in place, taking free memory after it or giving memory back.",
       "evidence": "The exact-verified 352-byte body at arm9:func_02013164 is recovered from libs/nitro/nns/calls/func_0201082c.c (ab832f38b943c15f461228968a89002e1a99c03e); Updates memory-block headers and free-list links.",
       "uncertainty": "The middleware operation is supported by this body; its caller-specific use and any higher-level game meaning are not established here.",
       "domain": "nitro_nns",
@@ -38392,10 +38392,10 @@
     {
       "module": "ov030",
       "symbol": "func_ov030_020baba8",
-      "name": "MobiClip_SrcOpen",
+      "name": "CreateOv030FieldSceneTask",
       "language": "c",
-      "source": "src/ov030/shared_engine/MobiClip_SrcOpen_020baba8.c",
-      "source_symbol": "MobiClip_SrcOpen_020baba8",
+      "source": "src/ov030/shared_engine/CreateOv030FieldSceneTask_020baba8.c",
+      "source_symbol": "CreateOv030FieldSceneTask_020baba8",
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
@@ -38403,9 +38403,9 @@
         "data_020bcf84": "0x20bcf84",
         "data_020bcf80": "0x20bcf80"
       },
-      "behavior": "Shared engine routine, identical to KH 358/2 Days MobiClip_SrcOpen.",
+      "behavior": "Creates and keeps the overlay's field scene task.",
       "evidence": "Relocation-masked bytes equal KH Days Ov024_MobiClip_SrcOpen (src/overlays/system/ov024_mobiclip/Ov024_MobiClip_SrcOpen.c); every call and pointer resolves consistently and the rebuilt C matches all 24 bytes.",
-      "uncertainty": "Name and role come from the Days decompilation; Re:coded callers not reviewed.",
+      "uncertainty": "Named after the EU twin and its callee; the earlier name came from identical Days code.",
       "domain": "shared_engine",
       "origin": "adapted CC0 shared C",
       "understanding": "unknown",
@@ -38419,10 +38419,10 @@
     {
       "module": "ov031",
       "symbol": "func_ov031_020bb474",
-      "name": "MobiClip_SrcOpen",
+      "name": "CreateOv031FieldSceneTask",
       "language": "c",
-      "source": "src/ov031/shared_engine/MobiClip_SrcOpen_020bb474.c",
-      "source_symbol": "MobiClip_SrcOpen_020bb474",
+      "source": "src/ov031/shared_engine/CreateOv031FieldSceneTask_020bb474.c",
+      "source_symbol": "CreateOv031FieldSceneTask_020bb474",
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
@@ -38430,9 +38430,9 @@
         "func_020bc784": "0x20bc784",
         "data_020bc780": "0x20bc780"
       },
-      "behavior": "Shared engine routine, identical to KH 358/2 Days MobiClip_SrcOpen.",
+      "behavior": "Creates and keeps the overlay's field scene task.",
       "evidence": "Relocation-masked bytes equal KH Days Ov024_MobiClip_SrcOpen (src/overlays/system/ov024_mobiclip/Ov024_MobiClip_SrcOpen.c); every call and pointer resolves consistently and the rebuilt C matches all 24 bytes.",
-      "uncertainty": "Name and role come from the Days decompilation; Re:coded callers not reviewed.",
+      "uncertainty": "Named after the EU twin and its callee; the earlier name came from identical Days code.",
       "domain": "shared_engine",
       "origin": "adapted CC0 shared C",
       "understanding": "unknown",
@@ -38446,10 +38446,10 @@
     {
       "module": "ov032",
       "symbol": "func_ov032_020bb448",
-      "name": "MobiClip_SrcOpen",
+      "name": "CreateOv032FieldSceneTask",
       "language": "c",
-      "source": "src/ov032/shared_engine/MobiClip_SrcOpen_020bb448.c",
-      "source_symbol": "MobiClip_SrcOpen_020bb448",
+      "source": "src/ov032/shared_engine/CreateOv032FieldSceneTask_020bb448.c",
+      "source_symbol": "CreateOv032FieldSceneTask_020bb448",
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
@@ -38457,9 +38457,9 @@
         "data_020bffc4": "0x20bffc4",
         "data_020bffc0": "0x20bffc0"
       },
-      "behavior": "Shared engine routine, identical to KH 358/2 Days MobiClip_SrcOpen.",
+      "behavior": "Creates and keeps the overlay's field scene task.",
       "evidence": "Relocation-masked bytes equal KH Days Ov024_MobiClip_SrcOpen (src/overlays/system/ov024_mobiclip/Ov024_MobiClip_SrcOpen.c); every call and pointer resolves consistently and the rebuilt C matches all 24 bytes.",
-      "uncertainty": "Name and role come from the Days decompilation; Re:coded callers not reviewed.",
+      "uncertainty": "Named after the EU twin and its callee; the earlier name came from identical Days code.",
       "domain": "shared_engine",
       "origin": "adapted CC0 shared C",
       "understanding": "unknown",
@@ -38473,10 +38473,10 @@
     {
       "module": "ov034",
       "symbol": "func_ov034_020bddf0",
-      "name": "MobiClip_SrcOpen",
+      "name": "CreateResultsScreenTask",
       "language": "c",
-      "source": "src/ov034/shared_engine/MobiClip_SrcOpen_020bddf0.c",
-      "source_symbol": "MobiClip_SrcOpen_020bddf0",
+      "source": "src/ov034/shared_engine/CreateResultsScreenTask_020bddf0.c",
+      "source_symbol": "CreateResultsScreenTask_020bddf0",
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
@@ -38484,9 +38484,9 @@
         "data_020be934": "0x20be934",
         "data_020be920": "0x20be920"
       },
-      "behavior": "Shared engine routine, identical to KH 358/2 Days MobiClip_SrcOpen.",
+      "behavior": "Creates and keeps the System Sector results screen task.",
       "evidence": "Relocation-masked bytes equal KH Days Ov024_MobiClip_SrcOpen (src/overlays/system/ov024_mobiclip/Ov024_MobiClip_SrcOpen.c); every call and pointer resolves consistently and the rebuilt C matches all 24 bytes.",
-      "uncertainty": "Name and role come from the Days decompilation; Re:coded callers not reviewed.",
+      "uncertainty": "Named after the EU twin and its callee; the earlier name came from identical Days code.",
       "domain": "shared_engine",
       "origin": "adapted CC0 shared C",
       "understanding": "unknown",
@@ -38500,10 +38500,10 @@
     {
       "module": "ov035",
       "symbol": "func_ov035_020ba940",
-      "name": "MobiClip_SrcOpen",
+      "name": "CreateAreaSceneTask",
       "language": "c",
-      "source": "src/ov035/shared_engine/MobiClip_SrcOpen_020ba940.c",
-      "source_symbol": "MobiClip_SrcOpen_020ba940",
+      "source": "src/ov035/shared_engine/CreateAreaSceneTask_020ba940.c",
+      "source_symbol": "CreateAreaSceneTask_020ba940",
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
@@ -38511,9 +38511,9 @@
         "func_020bc464": "0x20bc464",
         "data_020bc460": "0x20bc460"
       },
-      "behavior": "Shared engine routine, identical to KH 358/2 Days MobiClip_SrcOpen.",
+      "behavior": "Creates and keeps the area scene task.",
       "evidence": "Relocation-masked bytes equal KH Days Ov024_MobiClip_SrcOpen (src/overlays/system/ov024_mobiclip/Ov024_MobiClip_SrcOpen.c); every call and pointer resolves consistently and the rebuilt C matches all 24 bytes.",
-      "uncertainty": "Name and role come from the Days decompilation; Re:coded callers not reviewed.",
+      "uncertainty": "Named after the EU twin and its callee; the earlier name came from identical Days code.",
       "domain": "shared_engine",
       "origin": "adapted CC0 shared C",
       "understanding": "unknown",
@@ -41009,19 +41009,19 @@
     {
       "module": "arm9",
       "symbol": "func_0202a168",
-      "name": "NNS_SndPlayerPause",
+      "name": "DestroyHeapRecord",
       "language": "c",
-      "source": "src/arm9/library_nns_snd/NNS_SndPlayerPause_0202a168.c",
-      "source_symbol": "NNS_SndPlayerPause_0202a168",
+      "source": "src/arm9/memory/DestroyHeapRecord_0202a168.c",
+      "source_symbol": "DestroyHeapRecord_0202a168",
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "NNSi_SndPlayerPause": "0x2013128"
+        "NNS_FndDestroyExpHeap_02013128": "0x2013128"
       },
-      "behavior": "Nitro middleware routine NNS_SndPlayerPause; no direct gameplay role on its own.",
+      "behavior": "Destroys the expanded heap a heap record points at.",
       "evidence": "Relocation-masked bytes equal KH Days NNS_SndPlayerPause (libs/nns/snd/calls/NNS_SndPlayerPause.c); every call and pointer resolves consistently and the rebuilt C matches all 16 bytes.",
-      "uncertainty": "Name and role come from the Days decompilation; Re:coded callers not reviewed.",
-      "domain": "library_nns_snd",
+      "uncertainty": "Named after the EU twin and its callee; the earlier name came from identical Days code.",
+      "domain": "memory",
       "origin": "adapted CC0 library C",
       "understanding": "subsystem",
       "provenance": {
@@ -41034,19 +41034,19 @@
     {
       "module": "arm9",
       "symbol": "func_0202a280",
-      "name": "NNS_SndPlayerPause",
+      "name": "ResizeExpandedHeapBlockWithHeapRef",
       "language": "c",
-      "source": "src/arm9/library_nns_snd/NNS_SndPlayerPause_0202a280.c",
-      "source_symbol": "NNS_SndPlayerPause_0202a280",
+      "source": "src/arm9/memory/ResizeExpandedHeapBlockWithHeapRef_0202a280.c",
+      "source_symbol": "ResizeExpandedHeapBlockWithHeapRef_0202a280",
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "NNSi_SndPlayerPause": "0x2013164"
+        "ResizeExpandedHeapBlock_02013164": "0x2013164"
       },
-      "behavior": "Nitro middleware routine NNS_SndPlayerPause; no direct gameplay role on its own.",
+      "behavior": "Resizes an allocated block of the heap a record points at and returns its new size.",
       "evidence": "Relocation-masked bytes equal KH Days NNS_SndPlayerPause (libs/nns/snd/calls/NNS_SndPlayerPause.c); every call and pointer resolves consistently and the rebuilt C matches all 16 bytes.",
-      "uncertainty": "Name and role come from the Days decompilation; Re:coded callers not reviewed.",
-      "domain": "library_nns_snd",
+      "uncertainty": "Named after the EU twin and its callee; the earlier name came from identical Days code.",
+      "domain": "memory",
       "origin": "adapted CC0 library C",
       "understanding": "subsystem",
       "provenance": {
@@ -43740,19 +43740,19 @@
     {
       "module": "arm9",
       "symbol": "func_0202a638",
-      "name": "PXI_Init",
+      "name": "DestroyTaskObject",
       "language": "c",
-      "source": "src/arm9/library_nitro_pxi/PXI_Init_0202a638.c",
-      "source_symbol": "PXI_Init_0202a638",
+      "source": "src/arm9/runtime_data_utilities/DestroyTaskObject_0202a638.c",
+      "source_symbol": "DestroyTaskObject_0202a638",
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "PXI_InitFifo": "0x202a5b4"
+        "DestroyRegisteredObject_0202a5b4": "0x202a5b4"
       },
-      "behavior": "Nitro middleware routine PXI_Init; no direct gameplay role on its own.",
+      "behavior": "Destroys a registered task object and returns the result.",
       "evidence": "Relocation-masked bytes equal KH Days PXI_Init (libs/nitro/pxi/calls/PXI_Init.c); every call and pointer resolves consistently and the rebuilt C matches all 12 bytes.",
-      "uncertainty": "Name and role come from the Days decompilation; Re:coded callers not reviewed.",
-      "domain": "library_nitro_pxi",
+      "uncertainty": "Named after the EU twin and its callee; the earlier name came from identical Days code.",
+      "domain": "runtime_data_utilities",
       "origin": "adapted CC0 library C",
       "understanding": "subsystem",
       "provenance": {
@@ -47361,19 +47361,19 @@
     {
       "module": "ov024",
       "symbol": "func_ov024_020b72dc",
-      "name": "PXI_Init",
+      "name": "RerollBoardSlotsWrapper",
       "language": "c",
-      "source": "src/ov024/library_nitro_pxi/PXI_Init_020b72dc.c",
-      "source_symbol": "PXI_Init_020b72dc",
+      "source": "src/ov024/board_setup/RerollBoardSlotsWrapper_020b72dc.c",
+      "source_symbol": "RerollBoardSlotsWrapper_020b72dc",
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "PXI_InitFifo": "0x20b5f0d"
+        "RerollBoardSlots_020b5f0c": "0x20b5f0d"
       },
-      "behavior": "Nitro middleware routine PXI_Init; no direct gameplay role on its own.",
+      "behavior": "Rolls the board's slots again from the results parameters.",
       "evidence": "Relocation-masked bytes equal KH Days PXI_Init (libs/nitro/pxi/calls/PXI_Init.c); every call and pointer resolves consistently and the rebuilt C matches all 8 bytes.",
-      "uncertainty": "Name and role come from the Days decompilation; Re:coded callers not reviewed.",
-      "domain": "library_nitro_pxi",
+      "uncertainty": "Named after the EU twin and its callee; the earlier name came from identical Days code.",
+      "domain": "board_setup",
       "origin": "adapted CC0 library C",
       "understanding": "subsystem",
       "provenance": {
@@ -52742,7 +52742,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "data_ov001_020a0460": "0x20a0460"
       },
       "behavior": "Releases a PXI handle in the shared context if still active.",
@@ -53176,7 +53176,7 @@
       "mode": "thumb",
       "bindings": {
         "func_ov001_02066e38": "0x2066e39",
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "data_ov001_0209e9fc": "0x209e9fc"
       },
       "behavior": "Reinitializes PXI and clears the handle if it was set.",
@@ -56709,7 +56709,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "func_ov000_0206141c": "0x206141c"
       },
       "behavior": "Passes a stored field to PXI_Init, clears it, then calls a follow-up reset helper.",
@@ -57349,7 +57349,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "g_pxiChannel_0209eae8": "0x209eae8"
       },
       "behavior": "Tears down the PXI channel handle and marks it closed.",
@@ -57745,7 +57745,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638"
+        "DestroyTaskObject_0202a638": "0x202a638"
       },
       "behavior": "Releases nine handles stored across a shared context struct.",
       "evidence": "Rebuilt C matches all 104 bytes including relocations.",
@@ -58143,7 +58143,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "FS_RunOverlayCleanupCallbacks_0200bc64": "0x200bc64",
         "FS_UnloadOverlayImage_0200bd54": "0x200bd54"
       },
@@ -63624,7 +63624,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "g_stageManager_020a0508": "0x20a0508"
       },
       "behavior": "Frees the stage manager's resource handle and clears the manager pointer.",
@@ -73067,7 +73067,7 @@
       "mode": "arm",
       "bindings": {
         "func_0204df9c": "0x204df9c",
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "func_ov001_020667b4": "0x20667b5",
         "func_ov001_0206a714": "0x206a715",
         "ArmObject_0206c6f4": "0x206c6f5",
@@ -73376,7 +73376,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "g_handle_020bb300": "0x20bb300"
       },
       "behavior": "Releases a shared handle through PXI_Init and marks it invalid.",
@@ -73442,7 +73442,7 @@
       "mode": "arm",
       "bindings": {
         "func_0204df9c": "0x204df9c",
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "func_ov001_02063c54": "0x2063c55",
         "g_ov029SoundCtx_020baba0": "0x20baba0"
       },
@@ -73613,7 +73613,7 @@
       "bindings": {
         "func_0204df9c": "0x204df9c",
         "NNSi_FndFreeFromDefaultHeap_0202a1c4": "0x202a1c4",
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "func_ov001_020667b4": "0x20667b5",
         "func_ov001_0206a714": "0x206a715",
         "ArmObject_0206c6f4": "0x206c6f5",
@@ -74035,7 +74035,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "data_020baa80": "0x20baa80"
       },
       "behavior": "Releases a stored object handle and resets it to -1.",
@@ -74055,7 +74055,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "data_020be920": "0x20be920"
       },
       "behavior": "Releases the MobiClip source handle and marks it invalid.",
@@ -74680,7 +74680,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "g_ov029ObjHandle_020bab60": "0x20bab60"
       },
       "behavior": "Releases the tracked object handle and marks it invalid.",
@@ -74739,7 +74739,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "func_0204f98c": "0x204f98c",
         "func_0204fabc": "0x204fabc",
         "g_mobiClipSrcHandle_020bcf80": "0x20bcf80"
@@ -77253,7 +77253,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "data_0205fea8": "0x205fea8"
       },
       "behavior": "Initializes two PXI channels using values from global data.",
@@ -79074,7 +79074,7 @@
       "bindings": {
         "func_0204df9c": "0x204df9c",
         "func_ov031_020ba51c": "0x20ba51d",
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "func_ov001_020667b4": "0x20667b5",
         "func_ov001_0206a714": "0x206a715",
         "ArmObject_0206c6f4": "0x206c6f5",
@@ -79492,7 +79492,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "func_0204f98c": "0x204f98c",
         "func_0204fabc": "0x204fabc",
         "g_pxiFifoTag_020bc780": "0x20bc780"
@@ -79735,7 +79735,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "data_ov032_020bffc0": "0x20bffc0"
       },
       "behavior": "Closes the overlay's MobiClip source handle and marks it invalid.",
@@ -80063,7 +80063,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "data_ov035_020bc460": "0x20bc460"
       },
       "behavior": "Releases the MobiClip movie source handle and invalidates it.",
@@ -80642,7 +80642,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "g_pxiChannel_020bb6a0": "0x20bb6a0"
       },
       "behavior": "Releases the PXI channel handle and marks it closed.",
@@ -80785,7 +80785,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "g_ov038ObjHandle_020bbd80": "0x20bbd80"
       },
       "behavior": "Releases the overlay object handle and clears it to -1.",
@@ -108616,7 +108616,7 @@
       "mode": "arm",
       "bindings": {
         "func_ov000_02063770": "0x2063770",
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "SetupDisplayBanksAndLayers_0206141c": "0x206141c"
       },
       "behavior": "Releases the panel handle at offset 0x6690 and reinitialises the display banks when the session mode is 2.",
@@ -113105,7 +113105,7 @@
       "bindings": {
         "SetSoundListenersEnabled_0204df9c": "0x204df9c",
         "FreePointerIfSet_020ba294": "0x20ba295",
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "SuspendTaskAndSetFlag_020667b4": "0x20667b5",
         "func_ov001_0206a714": "0x206a715",
         "ArmObject_0206c6f4": "0x206c6f5",
@@ -114407,7 +114407,7 @@
         "func_ov035_020bafb4": "0x20bafb5",
         "func_ov001_02087214": "0x2087215",
         "func_ov019_020a3640": "0x20a3641",
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "func_ov001_020633d4": "0x20633d5",
         "NNSi_FndFreeFromDefaultHeap_0202a1c4": "0x202a1c4",
         "PopVramState_020365f0": "0x20365f1",
@@ -114555,7 +114555,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "MTX_Copy43To33_01ff913c": "0x1ff913c",
+        "MTX_Transpose43To33_01ff913c": "0x1ff913c",
         "func_ov021_020afa70": "0x20afa71",
         "data_0205a970": "0x205a970",
         "g_cameraManager_020c34e0": "0x20c34e0"
@@ -129575,7 +129575,7 @@
         "func_ov001_0207ef40": "0x207ef41",
         "func_ov001_0207ef78": "0x207ef79",
         "func_ov035_020bb788": "0x20bb789",
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "SuspendTaskAndSetFlag_020667b4": "0x20667b5",
         "PopVramState_020365f0": "0x20365f1",
         "func_02036434": "0x2036434",
@@ -136831,7 +136831,7 @@
         "func_ov042_020bd290": "0x20bd291",
         "GetShapeCenter_0203b43c": "0x203b43c",
         "VEC_Subtract_01ff9e3c": "0x1ff9e3c",
-        "MTX_Copy43To33_01ff913c": "0x1ff913c",
+        "MTX_Transpose43To33_01ff913c": "0x1ff913c",
         "func_ov042_020bd590": "0x20bd591",
         "func_0203b2cc": "0x203b2cc",
         "VEC_DotProduct_01ff9e6c": "0x1ff9e6c",
@@ -136856,7 +136856,7 @@
       "bindings": {
         "func_ov042_020bd290": "0x20bd291",
         "VEC_Subtract_01ff9e3c": "0x1ff9e3c",
-        "MTX_Copy43To33_01ff913c": "0x1ff913c",
+        "MTX_Transpose43To33_01ff913c": "0x1ff913c",
         "func_ov042_020bd590": "0x20bd591",
         "VEC_DotProduct_01ff9e6c": "0x1ff9e6c",
         "data_0205a970": "0x205a970"
@@ -143441,7 +143441,7 @@
       "mode": "thumb",
       "bindings": {
         "func_ov001_0207123c": "0x207123d",
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "func_ov027_020b9d18": "0x20b9d18",
         "func_02029f98": "0x2029f98",
         "data_ov001_020a04a4": "0x20a04a4",
@@ -173967,7 +173967,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "MobiClip_SrcOpen_020bb474": "0x20bb475",
+        "CreateOv031FieldSceneTask_020bb474": "0x20bb475",
         "ApplyAreaMusicEntry_02064734": "0x2064735",
         "func_ov031_020bb48c": "0x20bb48d",
         "func_ov031_020bb4a8": "0x20bb4a9",
@@ -174150,7 +174150,7 @@
       "bindings": {
         "func_ov001_020645c8": "0x20645c9",
         "ApplyAreaMusicEntry_02064734": "0x2064735",
-        "MobiClip_SrcOpen_020bb448": "0x20bb449",
+        "CreateOv032FieldSceneTask_020bb448": "0x20bb449",
         "func_ov032_020bb460": "0x20bb461",
         "func_ov032_020bb47c": "0x20bb47d",
         "SetContextModeAndFlag_020bb494": "0x20bb495",
@@ -175506,7 +175506,7 @@
         "func_ov001_02063620": "0x2063621",
         "func_ov001_020648c8": "0x20648c9",
         "func_0202a448": "0x202a448",
-        "PXI_Init_020b72dc": "0x20b72dd",
+        "RerollBoardSlotsWrapper_020b72dc": "0x20b72dd",
         "func_ov034_020be258": "0x20be259",
         "func_ov034_020bd0a0": "0x20bd0a1",
         "StoreToGlobalPtr4Field28_0202a778": "0x202a778",
@@ -175735,7 +175735,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "MobiClip_SrcOpen_020bddf0": "0x20bddf1",
+        "CreateResultsScreenTask_020bddf0": "0x20bddf1",
         "IsResultsInputEnabled_020bde08": "0x20bde09",
         "ClearResultsFlagTwo_020bde24": "0x20bde25",
         "MarkResultsComplete_020bde3c": "0x20bde3d",
@@ -175964,7 +175964,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "MobiClip_SrcOpen_020ba940": "0x20ba941",
+        "CreateAreaSceneTask_020ba940": "0x20ba941",
         "func_ov001_02064734": "0x2064735",
         "func_ov035_020ba958": "0x20ba959",
         "func_ov035_020ba974": "0x20ba975",
@@ -177836,7 +177836,7 @@
       "mode": "arm",
       "bindings": {
         "SetSoundListenersEnabled_0204df9c": "0x204df9c",
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "NNSi_FndFreeFromDefaultHeap_0202a1c4": "0x202a1c4",
         "ZeroHalfThenFree_0202cd78": "0x202cd78",
         "func_020257e4": "0x20257e5",
@@ -180197,7 +180197,7 @@
         "NNSi_FndFreeFromDefaultHeap_0202a1c4": "0x202a1c4",
         "ZeroHalfThenFree_0202cd78": "0x202cd78",
         "FreeManagerRecordTable_020be204": "0x20be205",
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "func_ov041_020ce1e0": "0x20ce1e1",
         "PXI_Init_020be070": "0x20be071",
         "GetPlayerFlagRecord_0205036c": "0x205036c",
@@ -182346,7 +182346,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "MTX_Copy43To33_01ff913c": "0x1ff913c",
+        "MTX_Transpose43To33_01ff913c": "0x1ff913c",
         "InitLaunchedParticle_020afa70": "0x20afa71",
         "data_0205a970": "0x205a970",
         "data_ov043_020bd2c0": "0x20bd2c0"
@@ -182825,7 +182825,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "MTX_Copy43To33_01ff913c": "0x1ff913c",
+        "MTX_Transpose43To33_01ff913c": "0x1ff913c",
         "func_0204b0ac": "0x204b0ac",
         "ReflectVectorAcrossNormal_0204adf8": "0x204adf8",
         "FX_Div_01ff9c84": "0x1ff9c84",
@@ -183500,7 +183500,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "MTX_Copy43To33_01ff913c": "0x1ff913c",
+        "MTX_Transpose43To33_01ff913c": "0x1ff913c",
         "Math_AsinIdx_0202aaa8": "0x202aaa8",
         "_ll_mul": "0x2023d9c",
         "_ll_sdiv": "0x2023ba4",
@@ -183553,7 +183553,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "MTX_Copy43To33_01ff913c": "0x1ff913c",
+        "MTX_Transpose43To33_01ff913c": "0x1ff913c",
         "InitDriftParticle_020afb34": "0x20afb35",
         "data_0205a970": "0x205a970",
         "g_cameraManager_020c34e0": "0x20c34e0"
@@ -214889,7 +214889,7 @@
         "DefaultStepDone_0204f5d8": "0x204f5d9",
         "FreeAllocatedBuffers_020b9a60": "0x20b9a61",
         "_fp_init_020be714": "0x20be715",
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "func_02029f98": "0x2029f98",
         "func_02003fd4": "0x2003fd4",
         "GetCardThreadStartTick_0202726c": "0x202726d",
@@ -216551,7 +216551,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "PXI_Init_0202a638": "0x202a638",
+        "DestroyTaskObject_0202a638": "0x202a638",
         "func_02029f98": "0x2029f98",
         "SetupDisplayBanksAndLayers_0206141c": "0x206141c",
         "OverlayId3_00000003": "0x3"
@@ -230403,7 +230403,7 @@
         "StackAlloc_FreeIfSetB_0208f0b0": "0x208f0b1",
         "ZeroHalfThenFree_0202cd78": "0x202cd78",
         "NNSi_FndFreeFromDefaultHeap_0202a1c4": "0x202a1c4",
-        "NNS_SndPlayerPause_0202a168": "0x202a168",
+        "DestroyHeapRecord_0202a168": "0x202a168",
         "gStageManager_020a0508": "0x20a0508",
         "DrawVisibleStageQuads_02099a84": "0x2099a85"
       },
@@ -231813,7 +231813,7 @@
       "mode": "thumb",
       "bindings": {
         "VEC_Mag_01ff9f28": "0x1ff9f28",
-        "MTX_Copy43To33_01ff913c": "0x1ff913c",
+        "MTX_Transpose43To33_01ff913c": "0x1ff913c",
         "_ll_mul": "0x2023d9c",
         "_ll_sdiv": "0x2023ba4",
         "FixedPointMultiply12": "0x2006450",

@@ -34,7 +34,7 @@ extern void SetSoundListenersEnabled_0204df9c(int enabled);
 extern void DefaultStepDone_0204f5d8(void *image);
 extern void FreeAllocatedBuffers_020b9a60(void *buffers);
 extern void _fp_init_020be714(void *menu);
-extern void PXI_Init_0202a638(void *task);
+extern void DestroyTaskObject_0202a638(void *task);
 extern void func_02029f98(int processor, int overlayId);
 extern u64 func_02003fd4(void);
 extern u64 GetCardThreadStartTick_0202726c(void);
@@ -58,7 +58,7 @@ void CloseResultsSession_020bae34(void)
     FreeAllocatedBuffers_020b9a60(g_resultsScreen_020c0f80.work->tileTable);
     _fp_init_020be714(g_resultsScreen_020c0f80.work->menuState);
     if (g_resultsScreen_020c0f80.work->task != NULL) {
-        PXI_Init_0202a638(g_resultsScreen_020c0f80.work->task);
+        DestroyTaskObject_0202a638(g_resultsScreen_020c0f80.work->task);
     }
     func_02029f98(0, (int)OverlayId27_0000001b);
     func_02029f98(0, (int)OverlayId24_00000018);

@@ -23,7 +23,7 @@ typedef struct CameraFrustumState {
 
 extern CameraFrustumState *gOv043CameraState;
 extern int NNS_G3dGlb_cameraMtx[];
-extern void MTX_Copy43To33(const void *source, FrustumBasis *out);
+extern void MTX_Transpose43To33_01ff913c(const void *source, FrustumBasis *out);
 extern int GetActiveCameraStateAddress(void);
 extern fx16 FX_Atan2(fx32 y, fx32 x);
 extern fx32 FX_Div(fx32 numerator, fx32 denominator);
@@ -36,7 +36,7 @@ extern void VEC_Normalize(const VecFx32 *vector, VecFx32 *out);
 static inline FrustumBasis GetFrustumBasis(void)
 {
     FrustumBasis basis;
-    MTX_Copy43To33(NNS_G3dGlb_cameraMtx, &basis);
+    MTX_Transpose43To33_01ff913c(NNS_G3dGlb_cameraMtx, &basis);
     return basis;
 }
 

@@ -6,7 +6,7 @@
 #define ArmObject_0206c6f4 DestroySessionCallbackTask
 #define DestroySceneState_020ba804 DestroySceneState
 #define FreePointerIfSet_020ba294 FreePointerIfSet
-#define PXI_Init_0202a638 DestroyTaskObjectWrapper
+#define DestroyTaskObject_0202a638 DestroyTaskObjectWrapper
 #define SetSoundListenersEnabled_0204df9c SetSoundListenersEnabled
 #define SuspendTaskAndSetFlag_020667b4 SuspendTaskAndSetFlag
 #define data_ov001_020a0460 gFieldSessionWork

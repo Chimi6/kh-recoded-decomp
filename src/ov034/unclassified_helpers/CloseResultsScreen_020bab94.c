@@ -25,7 +25,7 @@ extern u8 data_ov024_020b7480[];
 extern u32 func_ov001_02063620(void);
 extern void func_ov001_020648c8(u32 value);
 extern void *func_0202a448(void *descriptor, void *userData);
-extern void PXI_Init_020b72dc(ResultsParams *params);
+extern void RerollBoardSlotsWrapper_020b72dc(ResultsParams *params);
 extern void func_ov034_020be258(ResultsParams *params);
 extern void func_ov034_020bd0a0(void);
 extern void StoreToGlobalPtr4Field28_0202a778(int value);
@@ -42,7 +42,7 @@ int CloseResultsScreen_020bab94(void)
         } else {
             if (g_resultsScreen_020c0f80.params->needsSave != 0) {
                 g_resultsScreen_020c0f80.work->saveTask = func_0202a448(data_ov024_020b7480, (void *)0x7b);
-                PXI_Init_020b72dc(g_resultsScreen_020c0f80.params);
+                RerollBoardSlotsWrapper_020b72dc(g_resultsScreen_020c0f80.params);
                 func_ov034_020be258(g_resultsScreen_020c0f80.params);
                 g_resultsScreen_020c0f80.params->needsSave = 0;
             }

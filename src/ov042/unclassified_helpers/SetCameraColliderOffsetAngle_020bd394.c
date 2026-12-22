@@ -28,7 +28,7 @@ typedef struct CameraMatrix43 { VecFx32 rows[4]; } CameraMatrix43;
 extern CameraMatrix43 NNS_G3dGlb_cameraMtx_0205a970;
 extern const fx16 gSinFx12Table_0205356c[4096];
 extern fx32 VEC_Mag_01ff9f28(const VecFx32 *vector);
-extern void MTX_Copy43To33_01ff913c(const CameraMatrix43 *source, CameraMatrix33 *destination);
+extern void MTX_Transpose43To33_01ff913c(const CameraMatrix43 *source, CameraMatrix33 *destination);
 extern fx32 FixedPointMultiply12(fx32 a, fx32 b);
 extern void ScaleVecFx32InPlace_0204a5e4(VecFx32 *vector, fx32 scale);
 extern void VEC_MultAdd_01ffa09c(fx32 scale, const VecFx32 *a, const VecFx32 *b, VecFx32 *result);
@@ -45,7 +45,7 @@ void SetCameraColliderOffsetAngle_020bd394(fx32 degrees)
     fx32 cosine;
     fx32 sine;
 
-    MTX_Copy43To33_01ff913c(&NNS_G3dGlb_cameraMtx_0205a970, &camera);
+    MTX_Transpose43To33_01ff913c(&NNS_G3dGlb_cameraMtx_0205a970, &camera);
     basis = camera;
     radians = ((fx64)degrees * FX32_PI) / (180 * 4096);
     index = (s32)(((radians * 0x10000) / (2 * FX32_PI)) & 0xffff) >> 4;

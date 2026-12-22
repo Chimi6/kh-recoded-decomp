@@ -1,5 +1,5 @@
 #define InstantiateClass CreateTaskObject
-#define MobiClip_SrcOpen_020bddf0 CreateResultsScreenTask
+#define CreateResultsScreenTask_020bddf0 CreateResultsScreenTask
 #define data_020be920 gResultsScreenTaskHandle
 #define data_020be934 gResultsScreenTaskClass
-#include "src/ov034/shared_engine/MobiClip_SrcOpen_020bddf0.c"
+#include "src/ov034/shared_engine/CreateResultsScreenTask_020bddf0.c"

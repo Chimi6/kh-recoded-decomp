@@ -278,7 +278,7 @@ Native source view: void result. Apply the callback or tail-forwarding qualifica
 Demonstrated behavior and evidence:
 
 - Instantiates this overlay's own scene TaskObject descriptor and stores the returned task handle. Source: [eu/src/overlays/ov030/calls/CreateOv030FieldSceneTask.c:1-5](../src/overlays/ov030/calls/CreateOv030FieldSceneTask.c).
-- Shared body included by the EU wrapper with exact EU aliases. Source: [src/ov030/shared_engine/MobiClip_SrcOpen_020baba8.c:1-7](../../src/ov030/shared_engine/MobiClip_SrcOpen_020baba8.c).
+- Shared body included by the EU wrapper with exact EU aliases. Source: [src/ov030/shared_engine/CreateOv030FieldSceneTask_020baba8.c:1-7](../../src/ov030/shared_engine/CreateOv030FieldSceneTask_020baba8.c).
 
 Contract limits:
 

@@ -144,7 +144,7 @@ Limits: These wrapper names do not make the handle a movie decoder or file point
 Pinned references:
 
 - `eu/src/ov034/data/Data_ov034_020be940.c`; reference line(s) 5.
-- `eu/src/overlays/ov034/calls/CreateResultsScreenTask.c` → `src/ov034/shared_engine/MobiClip_SrcOpen_020bddf0.c`; reference line(s) 3, 6.
+- `eu/src/overlays/ov034/calls/CreateResultsScreenTask.c` → `src/ov034/shared_engine/CreateResultsScreenTask_020bddf0.c`; reference line(s) 3, 6.
 - `eu/src/overlays/ov034/calls/MobiClip_SrcClose_020bde8c.c` → `src/ov034/shared_engine/MobiClip_SrcClose_020bde6c.c`; reference line(s) 3, 8, 9.
 - `eu/src/overlays/ov034/calls/MobiClip_SrcIsOpen_020bde70.c` → `src/ov034/shared_engine/MobiClip_SrcIsOpen_020bde50.c`; reference line(s) 3, 8.
 
@@ -161,7 +161,7 @@ Limits: Keep all callback relocations and native source declarations. Constructo
 Pinned references:
 
 - `eu/src/ov034/data/Data_ov034_020be954.c`; reference line(s) 8.
-- `eu/src/overlays/ov034/calls/CreateResultsScreenTask.c` → `src/ov034/shared_engine/MobiClip_SrcOpen_020bddf0.c`; reference line(s) 2, 6.
+- `eu/src/overlays/ov034/calls/CreateResultsScreenTask.c` → `src/ov034/shared_engine/CreateResultsScreenTask_020bddf0.c`; reference line(s) 2, 6.
 
 ### `ov037:020bb6c0` → `gOv037SceneTaskHandle`
 

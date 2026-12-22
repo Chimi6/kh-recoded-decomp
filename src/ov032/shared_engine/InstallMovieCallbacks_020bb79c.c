@@ -14,7 +14,7 @@ typedef struct {
     void *isPaused;
 } MovieCallbacks;
 
-extern void MobiClip_SrcOpen_020bb448(int arg);
+extern void CreateOv032FieldSceneTask_020bb448(int arg);
 extern void func_ov032_020bb460(void);
 extern void func_ov032_020bb47c(void);
 extern void SetContextModeAndFlag_020bb494(u8 mode);
@@ -29,7 +29,7 @@ extern void ApplyAreaMusicEntry_02064734(int entry);
 
 void InstallMovieCallbacks_020bb79c(MovieCallbacks *callbacks)
 {
-    callbacks->open = MobiClip_SrcOpen_020bb448;
+    callbacks->open = CreateOv032FieldSceneTask_020bb448;
     callbacks->step = func_ov032_020bb460;
     callbacks->render = func_ov032_020bb47c;
     callbacks->setMode = SetContextModeAndFlag_020bb494;

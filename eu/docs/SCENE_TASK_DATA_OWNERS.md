@@ -398,7 +398,7 @@ Limits: TaskObject class IDs are not priorities or flags. Constructor return is 
 Pinned references (EU wrapper → shared source where applicable):
 
 - `eu/src/ov031/data/Data_ov031_020bc7a0.c`, symbol reference line(s) 62.
-- `eu/src/overlays/ov031/calls/CreateOv031FieldSceneTask.c` → `src/ov031/shared_engine/MobiClip_SrcOpen_020bb474.c`, symbol reference line(s) 2, 6.
+- `eu/src/overlays/ov031/calls/CreateOv031FieldSceneTask.c` → `src/ov031/shared_engine/CreateOv031FieldSceneTask_020bb474.c`, symbol reference line(s) 2, 6.
 
 Relocations inside this symbol: 2. Native target expressions and addends are retained.
 
@@ -415,7 +415,7 @@ Limits: Scene ownership is established by its bank and descriptor; the old Movie
 Pinned references (EU wrapper → shared source where applicable):
 
 - `eu/src/ov031/data/Data_ov031_020bc7a0.c`, symbol reference line(s) 70.
-- `eu/src/overlays/ov031/calls/CreateOv031FieldSceneTask.c` → `src/ov031/shared_engine/MobiClip_SrcOpen_020bb474.c`, symbol reference line(s) 3, 6.
+- `eu/src/overlays/ov031/calls/CreateOv031FieldSceneTask.c` → `src/ov031/shared_engine/CreateOv031FieldSceneTask_020bb474.c`, symbol reference line(s) 3, 6.
 - `eu/src/overlays/ov031/calls/IsPxiFifoTagSet.c` → `src/ov031/unclassified_helpers/IsPxiFifoTagSet_020bb4dc.c`, symbol reference line(s) 3, 10.
 - `eu/src/overlays/ov031/calls/ReleasePxiFifoTag.c` → `src/ov031/unclassified_helpers/ReleasePxiFifoTag_020bb4f8.c`, symbol reference line(s) 3, 10, 11.
 
@@ -526,7 +526,7 @@ Limits: TaskObject class IDs are not priorities or flags. Constructor return is 
 Pinned references (EU wrapper → shared source where applicable):
 
 - `eu/src/ov032/data/Data_ov032_020bffe0.c`, symbol reference line(s) 8.
-- `eu/src/overlays/ov032/calls/CreateOv032FieldSceneTask.c` → `src/ov032/shared_engine/MobiClip_SrcOpen_020bb448.c`, symbol reference line(s) 2, 6.
+- `eu/src/overlays/ov032/calls/CreateOv032FieldSceneTask.c` → `src/ov032/shared_engine/CreateOv032FieldSceneTask_020bb448.c`, symbol reference line(s) 2, 6.
 
 Relocations inside this symbol: 2. Native target expressions and addends are retained.
 
@@ -543,7 +543,7 @@ Limits: Do not confuse the task handle with routed-context or scene-work pointer
 Pinned references (EU wrapper → shared source where applicable):
 
 - `eu/src/ov032/data/Data_ov032_020bffe0.c`, symbol reference line(s) 16.
-- `eu/src/overlays/ov032/calls/CreateOv032FieldSceneTask.c` → `src/ov032/shared_engine/MobiClip_SrcOpen_020bb448.c`, symbol reference line(s) 3, 6.
+- `eu/src/overlays/ov032/calls/CreateOv032FieldSceneTask.c` → `src/ov032/shared_engine/CreateOv032FieldSceneTask_020bb448.c`, symbol reference line(s) 3, 6.
 - `eu/src/overlays/ov032/calls/MobiClip_SrcClose.c` → `src/ov032/shared_engine/MobiClip_SrcClose_020bb4c8.c`, symbol reference line(s) 3, 8, 9.
 - `eu/src/overlays/ov032/calls/MobiClip_SrcIsOpen.c` → `src/ov032/shared_engine/MobiClip_SrcIsOpen_020bb4ac.c`, symbol reference line(s) 3, 8.
 

@@ -1,5 +1,5 @@
 #define InstantiateClass CreateTaskObject
-#define MobiClip_SrcOpen_020bb448 CreateOv032FieldSceneTask
+#define CreateOv032FieldSceneTask_020bb448 CreateOv032FieldSceneTask
 #define data_020bffc0 gGroupSceneTaskHandle
 #define data_020bffc4 gGroupSceneTaskClass
-#include "src/ov032/shared_engine/MobiClip_SrcOpen_020bb448.c"
+#include "src/ov032/shared_engine/CreateOv032FieldSceneTask_020bb448.c"

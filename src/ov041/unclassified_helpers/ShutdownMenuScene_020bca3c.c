@@ -22,7 +22,7 @@ extern void func_ov041_020c0aac(int slot);
 extern void NNSi_FndFreeFromDefaultHeap_0202a1c4(void *block);
 extern void ZeroHalfThenFree_0202cd78(u32 value);
 extern void FreeManagerRecordTable_020be204(void);
-extern void PXI_Init_0202a638(u32 value);
+extern void DestroyTaskObject_0202a638(u32 value);
 extern void func_ov041_020ce1e0(void *object);
 extern void PXI_Init_020be070(void);
 extern PlayerFlagRecord *GetPlayerFlagRecord_0205036c(int index);
@@ -47,7 +47,7 @@ void ShutdownMenuScene_020bca3c(Scene **scenePtr) {
     ZeroHalfThenFree_0202cd78(scene->heapHandle);
     NNSi_FndFreeFromDefaultHeap_0202a1c4(scene->table);
     FreeManagerRecordTable_020be204();
-    PXI_Init_0202a638(scene->unk_20);
+    DestroyTaskObject_0202a638(scene->unk_20);
     func_ov041_020ce1e0((u8 *)scene + 0x53c);
     if (scene != NULL) {
         NNSi_FndFreeFromDefaultHeap_0202a1c4(scene);

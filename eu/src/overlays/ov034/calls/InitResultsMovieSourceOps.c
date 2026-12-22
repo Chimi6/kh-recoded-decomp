@@ -5,5 +5,5 @@
 #define MarkResultsComplete_020bde3c MarkResultsComplete
 #define MobiClip_SrcClose_020bde6c MobiClip_SrcClose_020bde8c
 #define MobiClip_SrcIsOpen_020bde50 MobiClip_SrcIsOpen_020bde70
-#define MobiClip_SrcOpen_020bddf0 CreateResultsScreenTask
+#define CreateResultsScreenTask_020bddf0 CreateResultsScreenTask
 #include "src/ov034/shared_engine/InitResultsMovieSourceOps_020be548.c"

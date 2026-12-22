@@ -6,7 +6,7 @@ typedef struct HeapRecord {
 } HeapRecord;
 
 extern HeapRecord *CreateHeapRecord(HeapRecord *record, void *memory, u32 size);
-extern void NNS_SndPlayerPause_0202a168(HeapRecord *record);
+extern void DestroyHeapRecord_0202a168(HeapRecord *record);
 
 struct NnsFndHeapHead;
 
@@ -127,7 +127,7 @@ void DestroyStageManager_020998dc(void)
 
     for (i = 0; i < 2; i++) {
         if (manager->heapScope.blocks[i].activeRecord != NULL) {
-            NNS_SndPlayerPause_0202a168(manager->heapScope.blocks[i].activeRecord);
+            DestroyHeapRecord_0202a168(manager->heapScope.blocks[i].activeRecord);
             manager->heapScope.blocks[i].activeRecord = NULL;
         }
         if (manager->heapScope.blocks[i].memory != NULL) {

@@ -1,4 +1,4 @@
-#define PXI_Init_0202a638 DestroyTaskObjectWrapper
+#define DestroyTaskObject_0202a638 DestroyTaskObjectWrapper
 #define ReleasePxiChannel_020bac10 ReleasePxiChannel
 #define g_pxiChannel_020bb6a0 gOv037SceneTaskHandle
 #include "src/ov037/unclassified_helpers/ReleasePxiChannel_020bac10.c"

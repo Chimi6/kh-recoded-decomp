@@ -18,7 +18,7 @@ typedef struct {
 extern Panel *g_panel_020d0ea0;
 extern MtxFx43 data_0205a970;
 
-extern void MTX_Copy43To33_01ff913c(const MtxFx43 *src, MtxFx33 *dst);
+extern void MTX_Transpose43To33_01ff913c(const MtxFx43 *src, MtxFx33 *dst);
 extern void func_0204b0ac(VecFx32 *vec, const VecFx32 *axis, fx32 angle);
 extern VecFx32 ReflectVectorAcrossNormal_0204adf8(const VecFx32 *vec, const VecFx32 *normal);
 extern fx32 FX_Div_01ff9c84(fx32 numer, fx32 denom);
@@ -39,7 +39,7 @@ void UpdatePanelViewAxes_020d0bb8(void)
     fx32 scale;
     fx32 angle;
 
-    MTX_Copy43To33_01ff913c(&data_0205a970, &fetched);
+    MTX_Transpose43To33_01ff913c(&data_0205a970, &fetched);
     view = fetched;
     angle = panel->fieldOfView / 2;
     up = *(VecFx32 *)view.m[1];

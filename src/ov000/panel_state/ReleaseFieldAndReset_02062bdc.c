@@ -5,12 +5,12 @@ typedef struct {
     u32 field;
 } Panel;
 
-extern void PXI_Init_0202a638(u32 field);
+extern void DestroyTaskObject_0202a638(u32 field);
 extern void func_ov000_0206141c(Panel *panel);
 
 void ReleaseFieldAndReset_02062bdc(Panel *panel)
 {
-    PXI_Init_0202a638(panel->field);
+    DestroyTaskObject_0202a638(panel->field);
     panel->field = 0;
     func_ov000_0206141c(panel);
 }

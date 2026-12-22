@@ -1,7 +1,7 @@
 #include "nitro/types.h"
 
 extern unsigned int data_ov035_020bc4e0;
-extern unsigned int PXI_Init_0202a638();
+extern unsigned int DestroyTaskObject_0202a638();
 extern unsigned int PopVramState_020365f0();
 extern unsigned int ReleaseMovieResources_020baac4();
 extern unsigned int ReleaseSeqArcHeapLevel_0204e040();
@@ -38,7 +38,7 @@ unsigned int func_ov035_020ba6c4(void) {
   func_ov001_0207ef78();
   func_ov035_020bb788();
   if (*(int *)(data_ov035_020bc4e0 + 0x14) != -1) {
-    PXI_Init_0202a638(*(int *)(data_ov035_020bc4e0 + 0x14));
+    DestroyTaskObject_0202a638(*(int *)(data_ov035_020bc4e0 + 0x14));
     *(unsigned int *)(data_ov035_020bc4e0 + 0x14) = 0xffffffff;
   }
   SuspendTaskAndSetFlag_020667b4();

@@ -1,3 +1,4 @@
 #define UpdateCameraFrustumNormals_020bd0a0 UpdateCameraFrustumNormals
 #define GetActiveCameraStateAddress GetActiveSubModeCameraWork
+#define MTX_Transpose43To33_01ff913c MTX_Copy43To33
 #include "src/ov043/camera/UpdateCameraFrustumNormals_020bd0a0.c"

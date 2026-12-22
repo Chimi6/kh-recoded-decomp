@@ -3,7 +3,7 @@
 #define ApplyStartParams_020bb518 ApplyStartParams
 #define InstallMovieSceneHandlers_020bbf7c InstallMovieSceneHandlers
 #define IsPxiFifoTagSet_020bb4dc IsPxiFifoTagSet
-#define MobiClip_SrcOpen_020bb474 CreateOv031FieldSceneTask
+#define CreateOv031FieldSceneTask_020bb474 CreateOv031FieldSceneTask
 #define ReleasePxiFifoTag_020bb4f8 ReleasePxiFifoTag
 #define ResetSceneState_020bbf34 ResetSceneState
 #define SetModeByte_020bb4c0 SetModeByte

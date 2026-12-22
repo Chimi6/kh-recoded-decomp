@@ -3,7 +3,7 @@
 #define ArmObject_0206c6f4 DestroySessionCallbackTask
 #define MoviePlayer_Close_020ba518 MoviePlayer_Close
 #define NNSi_FndFreeFromDefaultHeap_0202a1c4 NNSi_FndFreeFromDefaultHeap
-#define PXI_Init_0202a638 DestroyTaskObjectWrapper
+#define DestroyTaskObject_0202a638 DestroyTaskObjectWrapper
 #define func_0204df9c SetSoundListenersEnabled
 #define func_ov001_020667b4 SuspendTaskAndSetFlag
 #define g_moviePlayerCtx_020bd000 gOv030SceneWork

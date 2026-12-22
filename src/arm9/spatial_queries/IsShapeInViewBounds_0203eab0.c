@@ -11,7 +11,7 @@ extern VecFx32 GetShapeCenter_0203b43c(const CollisionShape *shape);
 extern fx32 func_0203b2cc(const CollisionShape *shape, const VecFx32 *axis);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern fx32 VEC_DotProduct_01ff9e6c(const VecFx32 *a, const VecFx32 *b);
-extern void MTX_Copy43To33_01ff913c(const MtxFx43 *src, MtxFx33 *dst);
+extern void MTX_Transpose43To33_01ff913c(const MtxFx43 *src, MtxFx33 *dst);
 
 static inline VecFx32 SubtractVec(const VecFx32 *a, const VecFx32 *b)
 {
@@ -23,7 +23,7 @@ static inline VecFx32 SubtractVec(const VecFx32 *a, const VecFx32 *b)
 static inline MtxFx33 GetViewRotation(void)
 {
     MtxFx33 rotation;
-    MTX_Copy43To33_01ff913c(&data_0205a970, &rotation);
+    MTX_Transpose43To33_01ff913c(&data_0205a970, &rotation);
     return rotation;
 }
 

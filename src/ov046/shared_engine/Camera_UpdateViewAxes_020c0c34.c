@@ -16,7 +16,7 @@ typedef struct CameraManager {
 extern CameraManager *g_cameraManager_020c34e0;
 extern MtxFx43 data_0205a970;
 
-extern void MTX_Copy43To33_01ff913c(const MtxFx43 *src, MtxFx33 *dst);
+extern void MTX_Transpose43To33_01ff913c(const MtxFx43 *src, MtxFx33 *dst);
 extern u16 Math_AsinIdx_0202aaa8(int sine);
 extern void func_0204b0ac(VecFx32 *vec, const VecFx32 *axis, fx32 angle);
 extern VecFx32 ReflectVectorAcrossNormal_0204adf8(const VecFx32 *vec, const VecFx32 *normal);
@@ -39,7 +39,7 @@ void Camera_UpdateViewAxes_020c0c34(void)
     fx32 scale;
     fx32 angle;
 
-    MTX_Copy43To33_01ff913c(&data_0205a970, &fetched);
+    MTX_Transpose43To33_01ff913c(&data_0205a970, &fetched);
     view = fetched;
     angle = (fx32)((s64)Math_AsinIdx_0202aaa8(camera->sideOffset) * 0x6488 / 0x10000);
     up = *(VecFx32 *)view.m[1];

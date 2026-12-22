@@ -95,7 +95,7 @@ static inline void FillAllocMemory(
     }
 }
 
-u32 FreeExpandedHeapBlock_02013164(
+u32 ResizeExpandedHeapBlock_02013164(
     struct NnsFndHeapHead *heapHead,
     void *memoryBlock,
     u32 size)

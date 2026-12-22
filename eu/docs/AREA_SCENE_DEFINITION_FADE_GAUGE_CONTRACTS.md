@@ -187,7 +187,7 @@ Native source view: void result. Apply the callback or tail-forwarding qualifica
 Demonstrated behavior and evidence:
 
 - Instantiates the descriptor whose construct callback is InitMovieSceneWork and stores its TaskObject handle. Source: [eu/src/overlays/ov035/calls/CreateAreaSceneTask.c:1-5](../src/overlays/ov035/calls/CreateAreaSceneTask.c).
-- Shared C body selected by the EU wrapper; wrapper aliases establish the EU owner and callees. Source: [src/ov035/shared_engine/MobiClip_SrcOpen_020ba940.c:1-7](../../src/ov035/shared_engine/MobiClip_SrcOpen_020ba940.c).
+- Shared C body selected by the EU wrapper; wrapper aliases establish the EU owner and callees. Source: [src/ov035/shared_engine/CreateAreaSceneTask_020ba940.c:1-7](../../src/ov035/shared_engine/CreateAreaSceneTask_020ba940.c).
 - Descriptor resolves to the constructor/update/destructor of the area-scene TaskObject. Source: [eu/src/overlays/ov035/data/gMovieSourceClassDescriptor.c:1-14](../src/overlays/ov035/data/gMovieSourceClassDescriptor.c).
 - Constructor uses current TaskObject work, creates field/session context and returns the scene state dispatcher. Source: [src/ov035/shared_engine/InitMovieSceneWork_020ba3e0.c:1-59](../../src/ov035/shared_engine/InitMovieSceneWork_020ba3e0.c).
 

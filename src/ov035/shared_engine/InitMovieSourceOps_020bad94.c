@@ -14,7 +14,7 @@ typedef struct MovieSourceOps {
     void *op10;
 } MovieSourceOps;
 
-extern void MobiClip_SrcOpen_020ba940(void);
+extern void CreateAreaSceneTask_020ba940(void);
 extern void func_ov035_020ba958(void);
 extern void func_ov035_020ba974(void);
 extern void func_ov035_020ba98c(void);
@@ -27,7 +27,7 @@ extern void func_ov035_020baa18(void);
 extern void func_ov001_02064734(int mode);
 
 void InitMovieSourceOps_020bad94(MovieSourceOps *ops) {
-    ops->open = MobiClip_SrcOpen_020ba940;
+    ops->open = CreateAreaSceneTask_020ba940;
     ops->op1 = func_ov035_020ba958;
     ops->op2 = func_ov035_020ba974;
     ops->op3 = func_ov035_020ba98c;

@@ -36,7 +36,7 @@ Native source view: void result. Apply the callback or tail-forwarding qualifica
 
 Demonstrated behavior and evidence:
 
-- Creates and stores the task using the results descriptor and caller argument. Source: [src/ov034/shared_engine/MobiClip_SrcOpen_020bddf0.c:1-7](../../src/ov034/shared_engine/MobiClip_SrcOpen_020bddf0.c).
+- Creates and stores the task using the results descriptor and caller argument. Source: [src/ov034/shared_engine/CreateResultsScreenTask_020bddf0.c:1-7](../../src/ov034/shared_engine/CreateResultsScreenTask_020bddf0.c).
 - Installs this exact function as interface create slot0. Source: [eu/src/overlays/ov034/calls/InitResultsMovieSourceOps.c:1-9](../src/overlays/ov034/calls/InitResultsMovieSourceOps.c).
 
 Contract limits:

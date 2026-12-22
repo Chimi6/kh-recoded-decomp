@@ -1,5 +1,5 @@
 #define FixedPointMultiply12 FX_Mul
-#define MTX_Copy43To33_01ff913c MTX_Copy43To33
+#define MTX_Transpose43To33_01ff913c MTX_Copy43To33
 #define NNS_G3dGlb_cameraMtx_0205a970 NNS_G3dGlb_cameraMtx
 #define ScaleVecFx32InPlace_0204a5e4 ScaleVecFx32InPlace
 #define SetCameraColliderOffsetAngle_020bd394 SetCameraColliderOffsetAngle

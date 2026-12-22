@@ -25,7 +25,7 @@ extern Ov032Globals data_ov032_020c0060;
 extern SessionState *data_ov001_020a0460;
 extern void SetSoundListenersEnabled_0204df9c(int enabled);
 extern void FreePointerIfSet_020ba294(void **ptr);
-extern void *PXI_Init_0202a638();
+extern void *DestroyTaskObject_0202a638();
 extern void SuspendTaskAndSetFlag_020667b4(void);
 extern void func_ov001_0206a714(void);
 extern int ArmObject_0206c6f4(void);
@@ -35,10 +35,10 @@ extern void func_ov001_020646b8(s32 index);
 void DestroySceneState_020ba804(void) {
     SetSoundListenersEnabled_0204df9c(0);
     FreePointerIfSet_020ba294(&data_ov032_020c0060.scene->buffer);
-    PXI_Init_0202a638(data_ov032_020c0060.scene->resourceA);
-    PXI_Init_0202a638(data_ov032_020c0060.scene->resourceB);
+    DestroyTaskObject_0202a638(data_ov032_020c0060.scene->resourceA);
+    DestroyTaskObject_0202a638(data_ov032_020c0060.scene->resourceB);
     if (data_ov032_020c0060.scene->resourceC != (void *)-1) {
-        PXI_Init_0202a638(data_ov032_020c0060.scene->resourceC);
+        DestroyTaskObject_0202a638(data_ov032_020c0060.scene->resourceC);
     }
     SuspendTaskAndSetFlag_020667b4();
     if (data_ov032_020c0060.scene->taskHandle != -1) {

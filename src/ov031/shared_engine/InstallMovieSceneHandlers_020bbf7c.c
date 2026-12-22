@@ -9,7 +9,7 @@ typedef struct {
     SceneHandler onExit;
 } SceneHandlerTable;
 
-extern int MobiClip_SrcOpen_020bb474(void);
+extern int CreateOv031FieldSceneTask_020bb474(void);
 extern int func_ov031_020bb48c(void);
 extern int func_ov031_020bb4a8(void);
 extern int SetModeByte_020bb4c0(void);
@@ -24,7 +24,7 @@ extern void ApplyAreaMusicEntry_02064734(int index);
 
 void InstallMovieSceneHandlers_020bbf7c(SceneHandlerTable *table)
 {
-    table->states[0] = MobiClip_SrcOpen_020bb474;
+    table->states[0] = CreateOv031FieldSceneTask_020bb474;
     table->states[1] = func_ov031_020bb48c;
     table->states[2] = func_ov031_020bb4a8;
     table->states[3] = SetModeByte_020bb4c0;
