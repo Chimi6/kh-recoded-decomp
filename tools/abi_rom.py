@@ -8,10 +8,13 @@ graph and computes:
   * params: which of r0-r3 the function reads before writing them on some path
     (its real register parameters). A call reads what its callee reads, so the
     sets are solved over the whole program until nothing changes.
-  * call sites: every direct call (bl/blx immediate, and jumps to another
-    function: tail calls), with a symbolic description of what r0-r3 hold at
-    the call (`param1`, `const(0x5)`, `ret(func_02001234#2)`, `load(param0+0x18)`,
-    `?` when paths disagree).
+  * call sites: every direct call (bl/blx immediate, jumps to another function:
+    tail calls, and `bx`/`blx` through a register holding a function's address
+    from a literal), with a symbolic description of what r0-r3 hold at the call
+    (`param1`, `const(0x5)`, `ret(func_02001234#2)`, `load(param0+0x18)`). Where
+    paths disagree (a loop variable, an if's arms) the writes reaching the call are
+    named instead: `reach(insn @addr)` for one instruction, `mixed(a | b)`, `?`
+    beyond four.
   * returns: what r0 holds at each return.
 
 Used by tools/abi_scan.py; tests in tests/test_abi_scan.py.
@@ -121,6 +124,8 @@ class Analysis:
     calls: list[CallSite] = field(default_factory=list)
     return_r0: set = field(default_factory=set)
     spills: bool = False
+    literal_functions: dict = field(default_factory=dict)  # `&name` (a literal's value) -> (module, address)
+    states: dict | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -483,6 +488,33 @@ class Program:
         self.solve()
         for analysis in self.analyses.values():
             Symbolic(self, analysis).run()
+        changed = self.resolve_indirect()
+        if changed:
+            # the calls now known read their callees' parameters: solve again and redo the values
+            self.solve()
+            for analysis in self.analyses.values():
+                analysis.calls, analysis.return_r0 = [], set()
+                Symbolic(self, analysis).run()
+
+    def resolve_indirect(self) -> set:
+        """`ldr r3, =f; bx r3` (a long tail call) and `blx r3` with r3 = &f: calls of f. The forward pass
+        names the register's value; returns the functions changed."""
+        changed = set()
+        for key, analysis in self.analyses.items():
+            for address, insn in analysis.insns.items():
+                if insn.kind not in ("icall", "itail") or insn.detail is None:
+                    continue
+                regs = _reg_list(insn.detail)
+                state = (analysis.states or {}).get(address)
+                if not regs or regs[0] is None or state is None:
+                    continue
+                target = analysis.literal_functions.get(state[0][regs[0]])
+                if target is None:
+                    continue
+                insn.kind = "call" if insn.kind == "icall" else "tail"
+                insn.target = target
+                changed.add(key)
+        return changed
 
     def name(self, key: tuple | None) -> str:
         if key is None:
@@ -495,6 +527,8 @@ class Program:
 # Symbolic values at call sites
 
 TOP = "?"
+ENTRY_DEF = -1                     # the register's value on entry (not written on that path)
+ENTRY = frozenset((ENTRY_DEF,))
 
 
 def _join(a, b):
@@ -515,7 +549,30 @@ class Symbolic:
 
     def initial(self):
         regs = [f"param{i}" if i < 4 else f"entry_r{i}" for i in range(16)]
-        return (tuple(regs), 0, ())  # registers, sp delta, stack slots ((offset, expr), ...)
+        # registers, sp delta, stack slots ((offset, expr), ...), the writes of r0-r3 that reach here
+        return (tuple(regs), 0, (), (ENTRY,) * 4)
+
+    def reaching(self, reg: int, defs: frozenset) -> str:
+        """What a register holds where its symbolic value is lost (`?`: a loop, or paths that disagree),
+        from the instructions that wrote it: `reach(ldrsh r1, [r4, #0x56] @20a51ea)` when every write
+        reaching the point is the same instruction (or copies of it), `?` otherwise."""
+        if not defs:
+            return TOP
+
+        def one(address):
+            if address == ENTRY_DEF:
+                return f"entry r{reg}"
+            insn = self.a.insns[address]
+            if insn.kind in ("call", "icall", "swi"):
+                what = "ret" if reg == 0 else f"ret{reg}" if reg == 1 else "clobber"
+                return f"{what} {self.p.name(insn.target) if insn.kind == 'call' else insn.kind} @{insn.address:x}"
+            return f"{insn.mnemonic} {insn.op_str} @{insn.address:x}"
+
+        texts = {(self.a.insns[a].mnemonic, self.a.insns[a].op_str) for a in defs if a != ENTRY_DEF}
+        if ENTRY_DEF not in defs and len(texts) == 1:
+            return f"reach({one(min(defs))})"
+        # several writes reach the call: `mixed(...)`, listed for review, not counted as meant
+        return "mixed(" + " | ".join(one(a) for a in sorted(defs)) + ")" if len(defs) <= 4 else TOP
 
     def run(self):
         insns = self.a.insns
@@ -555,7 +612,7 @@ class Symbolic:
                 continue
             if insn.kind in ("call", "tail", "icall", "itail"):
                 counts[insn.target] = counts.get(insn.target, 0) + 1
-                values = list(state[0][:4])
+                values = [v if v != TOP else self.reaching(r, state[3][r]) for r, v in enumerate(state[0][:4])]
                 after = False
                 if insn.kind in ("call", "icall"):
                     nxt = address + insn.size
@@ -572,7 +629,7 @@ class Symbolic:
         regs = tuple(_join(x, y) for x, y in zip(a[0], b[0]))
         sp = a[1] if a[1] == b[1] else None
         slots = tuple(sorted(set(a[2]) & set(b[2]))) if sp is not None else ()
-        return (regs, sp, slots)
+        return (regs, sp, slots, tuple(x | y for x, y in zip(a[3], b[3])))
 
     def short(self, text: str) -> str:
         return text if len(text) <= self.MAX_LEN else "expr"
@@ -586,6 +643,7 @@ class Symbolic:
             for name in reloc[2]:
                 fn = self.p.function_at(name, reloc[1])
                 if fn:
+                    self.a.literal_functions.setdefault(f"&{fn.name}", (name, fn.address))
                     return f"&{fn.name}"
             return f"&{reloc[1]:#x}"
         return f"const({word:#x})"
@@ -593,7 +651,7 @@ class Symbolic:
     def step(self, insn: Insn, state):
         import capstone.arm as A
 
-        regs, sp, slots = list(state[0]), state[1], dict(state[2])
+        regs, sp, slots, defs = list(state[0]), state[1], dict(state[2]), list(state[3])
         raw = insn.detail
         mnem = raw.mnemonic
         base = mnem[:-2] if insn.conditional and len(mnem) > 2 else mnem
@@ -694,9 +752,11 @@ class Symbolic:
             if r is None or r == 15:
                 continue
             regs[r] = v  # only executed instructions are stepped (see expanded())
+            if r < 4:
+                defs[r] = frozenset((insn.address,))
         if sp is None:
             slots = {}
-        return (tuple(regs), sp, tuple(sorted(slots.items())))
+        return (tuple(regs), sp, tuple(sorted(slots.items())), tuple(defs))
 
 
 # ---------------------------------------------------------------------------

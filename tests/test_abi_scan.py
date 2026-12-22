@@ -68,6 +68,34 @@ class RomAnalysisTests(unittest.TestCase):
         self.assertTrue(call.r0_used_after)
         self.assertEqual(p.params[("arm9", caller_at)], frozenset())
 
+    def test_a_value_loaded_for_a_loop_test_reaches_the_call(self):
+        # The chain walk of ov017/ov020: the next index is loaded for the `< 0` test and left in r1
+        # for the getter; on the second trip round the loop the symbolic value is lost (`?`), but one
+        # instruction wrote r1 on every path.
+        callee = struct.pack("<HH", 0x1C08, 0x4770)            # adds r0, r1, #0; bx lr
+        at = BASE + 4
+        caller = struct.pack("<HHHHH", 0xB510, 0x8A01, 0x2900, 0xD003, 0x6840)  # push; ldrh r1,[r0,#0x10]; cmp; beq; ldr r0,[r0,#4]
+        caller += thumb_bl(at + 10, BASE) + struct.pack("<HH", 0xE7F8, 0xBD10)  # bl; b loop; pop
+        p = program(callee + caller, [("callee", BASE, 4, "thumb"), ("caller", at, len(caller), "thumb")])
+        (call,) = p.analyses[("arm9", at)].calls
+        self.assertEqual(call.values[1], f"reach(ldrh r1, [r0, #0x10] @{at + 2:x})")
+        self.assertEqual(call.values[0], f"reach(ldr r0, [r0, #4] @{at + 8:x})")
+        self.assertEqual(abi_scan.value_class(call.values[1], ["entry"]), "value")
+
+    def test_a_register_passed_on_undeclared_is_followed_to_the_callers(self):
+        # leaf reads r1; middle passes its r1 on (undeclared in its C); top calls middle with r1 = 7
+        leaf = struct.pack("<HH", 0x1C08, 0x4770)              # adds r0, r1, #0; bx lr
+        middle_at = BASE + 4
+        middle = struct.pack("<H", 0xB508) + thumb_bl(middle_at + 2, BASE) + struct.pack("<H", 0xBD08)
+        top_at = middle_at + len(middle)
+        top = struct.pack("<HH", 0xB508, 0x2107) + thumb_bl(top_at + 4, middle_at) + struct.pack("<H", 0xBD08)
+        p = program(leaf + middle + top, [("leaf", BASE, 4, "thumb"), ("middle", middle_at, len(middle), "thumb"),
+                                          ("top", top_at, len(top), "thumb")])
+        by_key = {("arm9", middle_at): ({}, {"params": ["a"]}), ("arm9", top_at): ({}, {"params": []})}
+        leaves = abi_scan.chain_values(p, by_key, abi_scan.rom_callers(p), ("arm9", middle_at), 1)
+        self.assertEqual([(leaf["caller"], leaf["value"], leaf["class"]) for leaf in leaves],
+                         [("top", "const(0x7)", "value")])
+
 
 class CSideTests(unittest.TestCase):
     def test_value_classes_and_literals(self):
@@ -76,6 +104,11 @@ class CSideTests(unittest.TestCase):
         self.assertEqual(abi_scan.value_class("clobber(f@2000)", ["a"]), "garbage")
         self.assertEqual(abi_scan.value_class("ret(f@2000)", ["a"]), "value")
         self.assertEqual(abi_scan.value_class("?", ["a"]), "garbage")
+        self.assertEqual(abi_scan.value_class("reach(ldrsh r1, [r0, #0x56] @20a2888)", ["a"]), "value")
+        self.assertEqual(abi_scan.value_class("reach(clobber f @2000)", ["a"]), "garbage")
+        self.assertEqual(abi_scan.value_class("mixed(ldr r0, [r0, #4] @1000 | ret f @1004)", []), "value")
+        self.assertEqual(abi_scan.value_class("mixed(entry r2 | mov r2, r0 @1000)", ["a"]), "garbage")
+        self.assertEqual(abi_scan.value_class("mixed(entry r0 | mov r0, r4 @1000)", ["a"]), "value")
         self.assertEqual(abi_scan.c_literal("const(0x8)"), "8")
         self.assertEqual(abi_scan.c_literal("const(0xffffffff)"), "-1")
         self.assertEqual(abi_scan.c_literal("const(0x1234)"), "0x1234")

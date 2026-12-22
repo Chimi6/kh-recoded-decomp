@@ -4,16 +4,21 @@
   python tools/abi_scan.py scan [--jobs N] [--out build/abi_scan/report.json]
   python tools/abi_scan.py show SYMBOL      one function: ROM params, return r0, call sites
 
-Four kinds of site, as the EU issues #3-#6 describe them:
+Five kinds of site (the first four as the EU issues #3-#6 describe them):
 
   short     a call passes fewer argument words than its callee reads from r0-r3; the ROM
             hands over whatever the register held (traced: `param1`, `const(0x0)`,
-            `ret(f@addr)`, `load(param0+0x18)`, ...)
+            `ret(f@addr)`, `load(param0+0x18)`, ...; where a loop or a join loses the value,
+            the writes that reach the call: `reach(ldrsh r1, [r0, #0x56] @20a2888)` for one
+            instruction, `mixed(a | b)` for several). A register the caller passes on without
+            declaring it is followed to the callers' callers (`chain`).
   void      a caller uses r0 after calling a function the C defines `void`
   struct    a function some units declare `T f(...)` (T a struct) and others `void f(T *, ...)`
   forward   an unprototyped forwarder `T f() { return g(); }`; also any definition that
             declares fewer parameter words than its ROM code reads (the arguments pass
             through it to a callee)
+  noproto   every call through a declaration with no prototype (`extern T f();`) whose callee
+            reads registers: `short` (also in the short list) or `complete` (all words passed)
 
 The ROM side comes from tools/abi_rom.py (capstone, whole-program liveness of r0-r3).
 The C side is read from clang's JSON AST of each matched unit (`clang` on PATH, or
@@ -309,6 +314,20 @@ def value_class(value: str, caller_params: list[str] | None) -> str:
     """`value` when the register holds something the caller meant (a parameter it declares, a
     constant, an address, a load, the previous call's result); `garbage` when it is left over
     (clobbered by a call, a call's r1, an undeclared parameter, paths that disagree)."""
+    if value.startswith("reach("):
+        # one instruction wrote it on every path (a loop's load, a value loaded for a test): meant,
+        # unless that instruction is a call and the register is not its result
+        return "garbage" if value.startswith(("reach(ret1 ", "reach(clobber ")) else "value"
+    if value.startswith("mixed("):
+        # several writes reach the call (a loop variable, both arms of an if): meant when every one is
+        # an ordinary instruction, a call's result or the caller's own declared parameter
+        for part in value[6:-1].split(" | "):
+            m = re.fullmatch(r"entry r(\d)", part)
+            if m and (caller_params is None or int(m.group(1)) >= len(caller_params)):
+                return "garbage"
+            if part.startswith(("clobber ", "ret1 ")):
+                return "garbage"
+        return "value"
     m = re.fullmatch(r"param(\d)", value)
     if m:
         return "value" if caller_params is not None and int(m.group(1)) < len(caller_params) else "garbage"
@@ -337,7 +356,7 @@ def scan(jobs: int, out: Path) -> dict:
         definition = summaries[m["source"]]["functions"].get(m["source_symbol"])
         by_key[key] = (m, definition)
 
-    sites = {"short": [], "void": [], "struct": [], "forward": []}
+    sites = {"short": [], "void": [], "struct": [], "forward": [], "noproto": []}
     unpaired = []
     parse_errors = [m["source"] for m in matches if summaries[m["source"]].get("error")]
 
@@ -406,6 +425,13 @@ def scan(jobs: int, out: Path) -> dict:
                                            "caller_params": definition["params"],
                                            "caller_ptypes": definition.get("ptypes"),
                                            "actionable": meaningful > call["words"]})
+                if no_proto(call["proto"]) and callee_params and not variadic:
+                    # through a declaration with no prototype: the C says nothing of what the callee takes
+                    sites["noproto"].append({**base, "callee": call["callee"], "callee_symbol": program.name(target),
+                                             "line": call["line"], "c_words": call["words"],
+                                             "callee_words": callee_words,
+                                             "status": "short" if call["words"] is not None
+                                             and call["words"] < callee_words else "complete"})
                 if call["used"] and callee_def is not None and returns_void(callee_def["type"]) \
                         and any(r.r0_used_after for r in group):
                     callee_analysis = program.analyses[target]
@@ -416,6 +442,23 @@ def scan(jobs: int, out: Path) -> dict:
             if not paired:
                 unpaired.append({"caller": m["source_symbol"], "callee": calls[0]["callee"],
                                  "c": len(calls), "rom": len(roms)})
+
+    # Registers a caller passes on without declaring them: follow them up to the callers' callers.
+    callers = rom_callers(program)
+    for site in sites["short"]:
+        undeclared = {reg: v for reg, vs in site["missing"].items() for v in vs if v.endswith("(undeclared)")}
+        if undeclared:
+            key = next(k for k, (m, _) in by_key.items() if m["source_symbol"] == site["caller"]
+                       and m["source"] == site["source"])
+            site["chain"] = {reg: chain_values(program, by_key, callers, key, int(v[5])) for reg, v in undeclared.items()}
+    for site in sites["forward"]:
+        key = next(k for k, (m, _) in by_key.items() if m["source_symbol"] == site["caller"] and m["source"] == site["source"])
+        site["chain"] = {f"r{reg}": chain_values(program, by_key, callers, key, reg)
+                         for reg in range(site["c_words"], site["rom_words"]) if reg in program.params.get(key, ())}
+    for site in sites["short"] + sites["forward"]:
+        if site.get("chain"):
+            site["chain_actionable"] = all(leaf["class"] == "value" for leaves in site["chain"].values()
+                                           for leaf in leaves) and all(site["chain"].values())
 
     # struct returns declared both ways, across units
     forms: dict[tuple, dict] = {}
@@ -447,6 +490,41 @@ def scan(jobs: int, out: Path) -> dict:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1), encoding="utf-8")
     return report
+
+
+def rom_callers(program) -> dict[tuple, list]:
+    """(module, address) -> [(caller key, CallSite)], every candidate of a shared overlay address."""
+    out: dict[tuple, list] = {}
+    for key, analysis in program.analyses.items():
+        for call in analysis.calls:
+            if call.target and call.kind in ("call", "tail"):
+                for alt in program.alternatives.get(call.target, {call.target}):
+                    out.setdefault(alt, []).append((key, call))
+    return out
+
+
+def chain_values(program, by_key, callers, key, reg: int, depth: int = 0, seen=None) -> list[dict]:
+    """What every ROM caller of `key` holds in `reg` at its call; a caller that holds its own register
+    `reg` there without declaring it is followed to its callers in turn (a forwarding chain)."""
+    seen = set() if seen is None else seen
+    if (key, reg) in seen or depth > 6:
+        return [{"caller": program.name(key), "value": "cycle", "class": "garbage"}]
+    seen.add((key, reg))
+    leaves = []
+    for caller, call in callers.get(key, ()):
+        value = call.values[reg]
+        _, definition = by_key.get(caller, (None, None))
+        params = definition["params"] if definition else None
+        m = re.fullmatch(r"param(\d)", value)
+        if m and (params is None or int(m.group(1)) >= len(params)):
+            sub = chain_values(program, by_key, callers, caller, int(m.group(1)), depth + 1, seen)
+            leaves.extend(sub or [{"caller": program.name(caller), "value": value + " (no callers)",
+                                   "class": "garbage"}])
+            continue
+        leaves.append({"caller": program.name(caller), "site": hex(call.address),
+                       "value": describe(value, params), "class": value_class(value, params) if params is not None
+                       else ("garbage" if value_class(value, ["x"] * 4) == "garbage" else "value")})
+    return leaves
 
 
 def struct_form(qual: str, records: set) -> str:
