@@ -24,7 +24,7 @@ extern ScriptActor *func_02036240(int id);
 extern void ScriptCmd_SetElemField_02025e18(void *vm, ScriptElem *elem);
 extern u32 ScriptCmd_SetElemFieldIfFlagSet_0208de1c(void *vm, ScriptElem *elem);
 
-void ScriptCmd_BindActorTarget_0208ddc8(void *vm, ScriptElem *elem)
+u32 ScriptCmd_BindActorTarget_0208ddc8(void *vm, ScriptElem *elem)
 {
     int handle = ScriptVm_ReadOperandInt_02025de4(vm, elem->handleOperand);
     int value = ScriptVm_ReadOperandInt_02025de4(vm, elem->valueOperand);
@@ -38,5 +38,5 @@ void ScriptCmd_BindActorTarget_0208ddc8(void *vm, ScriptElem *elem)
         elem->state = 1;
     }
     ScriptCmd_SetElemField_02025e18(vm, elem);
-    ScriptCmd_SetElemFieldIfFlagSet_0208de1c(vm, elem);
+    return ScriptCmd_SetElemFieldIfFlagSet_0208de1c(vm, elem);
 }

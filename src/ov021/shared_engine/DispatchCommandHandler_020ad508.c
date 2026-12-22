@@ -1,7 +1,7 @@
 #include "nitro/types.h"
 
 typedef struct CommandOwner CommandOwner;
-typedef void (*CommandHandler)(CommandOwner *owner, void *arg, s16 *command, void *extra);
+typedef void *(*CommandHandler)(CommandOwner *owner, void *arg, s16 *command, void *extra);
 
 typedef struct {
     CommandHandler handler;
@@ -20,7 +20,7 @@ struct CommandOwner {
 extern const CommandTable data_ov021_020b500c;
 extern void func_02029f78(int unused, int mode);
 
-void DispatchCommandHandler_020ad508(CommandOwner *owner, void *arg, s16 *command, void *extra)
+void *DispatchCommandHandler_020ad508(CommandOwner *owner, void *arg, s16 *command, void *extra)
 {
     CommandTable table = data_ov021_020b500c;
     int index = -1;
@@ -68,5 +68,5 @@ void DispatchCommandHandler_020ad508(CommandOwner *owner, void *arg, s16 *comman
     }
     owner->mode = table.entries[index].mode;
     func_02029f78(0, table.entries[index].mode);
-    table.entries[index].handler(owner, arg, command, extra);
+    return table.entries[index].handler(owner, arg, command, extra);
 }

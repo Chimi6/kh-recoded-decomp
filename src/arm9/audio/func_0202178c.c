@@ -8,10 +8,10 @@ typedef struct {
 } Player;
 
 extern void func_0200b648(void *channel, void *pos, u32 zero);
-extern void func_0200b674(void *channel, u32 value2, u32 value3);
+extern u32 func_0200b674(void *channel, u32 value2, u32 value3);
 
-void func_0202178c(Player *player, u32 value2, u32 value3, u32 offset)
+u32 func_0202178c(Player *player, u32 value2, u32 value3, u32 offset)
 {
     func_0200b648(&player->channel, player->fileOffset + offset, 0);
-    func_0200b674(&player->channel, value2, value3);
+    return func_0200b674(&player->channel, value2, value3);
 }

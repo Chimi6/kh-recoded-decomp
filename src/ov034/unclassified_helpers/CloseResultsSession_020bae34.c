@@ -42,7 +42,7 @@ extern u64 func_02023d54(u64 dividend, u64 divisor);
 extern u64 func_02023d60(u64 value, u64 divisor);
 extern unsigned int func_0202a9d0(unsigned int range);
 extern unsigned int random_next_scaled_0202aa04(unsigned int upperBound);
-extern void SeedSharedRandomState_0202a984(u32 seed, u64 mix);
+extern void SeedSharedRandomState_0202a984(u32 seed, u32 mixLow, u32 mixHigh);
 extern void func_ov001_020646b8(int mode);
 extern void WriteSessionPackedBits_0206459c(int bitOffset, u32 bitCount, u32 value);
 
@@ -74,7 +74,10 @@ void CloseResultsSession_020bae34(void)
         seed = random_next_scaled_0202aa04(0xffffffff);
         mixA = random_next_scaled_0202aa04(0xffffffff);
         mixB = random_next_scaled_0202aa04(0xffffffff);
-        SeedSharedRandomState_0202a984(seed, (u64)mixA * mixB);
+        {
+            u64 mix = (u64)mixA * mixB;
+            SeedSharedRandomState_0202a984(seed, (u32)mix, (u32)(mix >> 32));
+        }
         func_ov001_020646b8(10);
         data_ov001_020a0460->resultsDone = 1;
         WriteSessionPackedBits_0206459c(0x1e19, 1, 0);
