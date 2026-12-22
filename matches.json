@@ -56188,10 +56188,10 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "func_02024408": "0x2024408",
-        "func_02024818": "0x2024818"
+        "_fmul": "0x2024408",
+        "_fsub": "0x2024818"
       },
-      "behavior": "Raises a float to an integer power by repeated multiplication, then adds another float.",
+      "behavior": "Raises a float to an integer power by repeated multiplication, then subtracts another float: the function whose root the Newton solver finds.",
       "evidence": "Rebuilt C matches all 60 bytes including relocations.",
       "uncertainty": "Callers not yet reviewed; role inferred from code only.",
       "domain": "math",
@@ -61236,8 +61236,8 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "func_02024408": "0x2024408",
-        "func_02023a98": "0x2023a98"
+        "_fmul": "0x2024408",
+        "_fflt": "0x2023a98"
       },
       "behavior": "Computes n times base raised to n minus one.",
       "evidence": "Rebuilt C matches all 80 bytes including relocations.",
@@ -123242,7 +123242,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "MI_CpuFill8_0206459c": "0x206459d"
+        "WriteSessionPackedBits_0206459c": "0x206459d"
       },
       "behavior": "A C helper sharing the donor control flow with different constants or field offsets; gameplay purpose unreviewed.",
       "evidence": "Adapted from verified arm9:func_020127e8; rebuilt C matches all 12 bytes.",
@@ -123267,7 +123267,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "MI_CpuFill8_0206459c": "0x206459d"
+        "WriteSessionPackedBits_0206459c": "0x206459d"
       },
       "behavior": "A C helper sharing the donor control flow with different constants or field offsets; gameplay purpose unreviewed.",
       "evidence": "Adapted from verified arm9:func_020127e8; rebuilt C matches all 12 bytes.",

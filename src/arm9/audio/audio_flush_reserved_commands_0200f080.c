@@ -17,7 +17,7 @@ typedef struct SNDCommandMgr {
 } SNDCommandMgr;
 
 extern SNDCommandMgr data_02057c50;
-extern SNDCommand *data_02057c74[8];
+extern SNDCommand *data_02057c74[9];
 extern SNDCommand data_02057f20[0x100];
 
 extern int OS_DisableInterrupts(void);

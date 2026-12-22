@@ -26,9 +26,7 @@ typedef struct MapLayout {
     MapFile *file;
     MapCell *grid[0x6c0];
     MapCell *cellList[0x190];
-    MapCell *groupCells[6][16];
-    int unk_2360[24];
-    u8 pad_23C0[0x120];
+    MapCell *groupCells[12][16];
     u8 unk_24E0[0x40];
     u8 groupCounts[12];
     u8 cellOrder[0x6c0];
@@ -80,7 +78,7 @@ int *AcquireMapLayout_020506dc(BOOL reload, BOOL discard)
     u8 *cellOrder;
     int savedRefCount;
     s8 *params;
-    int swap;
+    MapCell *swap;
 
     if (discard) {
         map = NULL;
@@ -222,15 +220,15 @@ int *AcquireMapLayout_020506dc(BOOL reload, BOOL discard)
             link++;
         }
         map->linkCount = linkIndex;
-        swap = map->unk_2360[0];
-        map->unk_2360[0] = map->unk_2360[1];
-        map->unk_2360[1] = swap;
-        swap = map->unk_2360[19];
-        map->unk_2360[19] = map->unk_2360[22];
-        map->unk_2360[22] = swap;
-        swap = map->unk_2360[20];
-        map->unk_2360[20] = map->unk_2360[21];
-        map->unk_2360[21] = swap;
+        swap = map->groupCells[6][0];
+        map->groupCells[6][0] = map->groupCells[6][1];
+        map->groupCells[6][1] = swap;
+        swap = map->groupCells[7][3];
+        map->groupCells[7][3] = map->groupCells[7][6];
+        map->groupCells[7][6] = swap;
+        swap = map->groupCells[7][4];
+        map->groupCells[7][4] = map->groupCells[7][5];
+        map->groupCells[7][5] = swap;
         data_020613cc = map;
     }
     map->refCount++;

@@ -5,34 +5,34 @@ typedef struct ScriptOperand {
     int raw;
 } ScriptOperand;
 
-typedef struct TimerTarget {
+typedef struct EventTriggerParams {
     int value;
     s16 x;
     s16 y;
     s16 z;
     s16 range;
-} TimerTarget;
+} EventTriggerParams;
 
 extern int ScriptVm_ReadOperandInt_02025de4(void *vm, void *operand);
-extern void func_ov001_02069370(int id, BOOL repeat, int unused, BOOL paused, BOOL silent, TimerTarget *target);
+extern void func_ov001_02069370(int id, BOOL isSecondary, int type, int kind, u32 initialBit, void *params);
 
 int ScriptOp_StartFieldTimerAt_020650e4(void *vm, ScriptOperand *operands)
 {
-    int repeat = ScriptVm_ReadOperandInt_02025de4(vm, &operands[0]);
+    int isSecondary = ScriptVm_ReadOperandInt_02025de4(vm, &operands[0]);
     int id = ScriptVm_ReadOperandInt_02025de4(vm, &operands[1]);
-    TimerTarget target;
-    int paused;
-    int silent;
+    EventTriggerParams params;
+    int kind;
+    int initialBit;
     int packed;
 
-    target.value = ScriptVm_ReadOperandInt_02025de4(vm, &operands[2]);
-    paused = ScriptVm_ReadOperandInt_02025de4(vm, &operands[3]);
-    silent = ScriptVm_ReadOperandInt_02025de4(vm, &operands[4]);
+    params.value = ScriptVm_ReadOperandInt_02025de4(vm, &operands[2]);
+    kind = ScriptVm_ReadOperandInt_02025de4(vm, &operands[3]);
+    initialBit = ScriptVm_ReadOperandInt_02025de4(vm, &operands[4]);
     packed = operands[5].raw;
-    target.x = packed;
-    target.y = packed >> 16;
-    target.z = ScriptVm_ReadOperandInt_02025de4(vm, &operands[6]);
-    target.range = ScriptVm_ReadOperandInt_02025de4(vm, &operands[7]);
-    func_ov001_02069370(id, repeat != 0, 1, paused != 0, silent != 0, &target);
+    params.x = packed;
+    params.y = packed >> 16;
+    params.z = ScriptVm_ReadOperandInt_02025de4(vm, &operands[6]);
+    params.range = ScriptVm_ReadOperandInt_02025de4(vm, &operands[7]);
+    func_ov001_02069370(id, isSecondary != 0, 1, kind != 0, initialBit != 0, &params);
     return 1;
 }

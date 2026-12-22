@@ -5,10 +5,16 @@
 extern void func_02021b08(int *out, int a, int b);
 #define func_02021b08Into func_02021b08
 #else
-extern int func_02021b08(int a, int b);
+typedef struct {
+    int quot;
+    int rem;
+} div_t;
+extern div_t func_02021b08(int a, int b);
 static inline void func_02021b08Into(int *out, int a, int b)
 {
-    *out = func_02021b08(a, b);
+    div_t value = func_02021b08(a, b);
+    out[0] = value.quot;
+    out[1] = value.rem;
 }
 #endif
 extern int func_02021a04(int *ptr, int addend);

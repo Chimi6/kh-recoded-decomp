@@ -2,9 +2,9 @@
 
 extern double Fabs_02022ac4(double x);
 extern float func_02023538(double value);
-extern void PowThenAddFloat_02049e30();
-extern void PowDerivativeTimesN_02049e6c();
-extern float func_0204c0e0(float guess, int n, float value, void (*func)(), void (*deriv)(), float tolerance);
+extern float PowThenAddFloat_02049e30(float base, float addend, s32 exponent);
+extern float PowDerivativeTimesN_02049e6c(float base, s32 n);
+extern float func_0204c0e0(float guess, s32 n, float value, float (*func)(float, float, s32), float (*deriv)(float, s32), float tolerance);
 
 float NthRootFloat_0204a03c(float value, int n)
 {

@@ -1,6 +1,6 @@
-extern void MI_CpuFill8_0206459c(void *dest, unsigned int val, unsigned int size);
+extern void WriteSessionPackedBits_0206459c(int bitOffset, unsigned int bitCount, unsigned int value);
 
-void func_ov001_020645e8(void *dest)
+void func_ov001_020645e8(int bitOffset)
 {
-    MI_CpuFill8_0206459c(dest, (unsigned char)1, 0);
+    WriteSessionPackedBits_0206459c(bitOffset, 1, 0);
 }
