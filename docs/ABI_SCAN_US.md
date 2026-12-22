@@ -160,6 +160,78 @@ the movie subtitle decoders in ov003/ov022, `NNS_SndPlayerPause`, `Actor_ChangeM
 arguments passed by value are not counted (no site found); the integer width class of EU #9 is not
 part of this scan.
 
+## Second pass (branch `us-abi2`)
+
+The first pass missed sites where the register's value is lost on the way to the call: the native
+port froze entering the Keyhole in `func_ov017_020a51c8`, a chain walk calling
+`func_ov001_0208635c(pool, index)` through `extern unsigned int func_ov001_0208635c();` with the pool
+alone. The ROM loads the next index (+0x56) into r1 for the `< 0` test and leaves it there for the
+call; on the second trip round the loop the forward pass's value was `?`, so the site counted as a
+leftover. What changed in the tool:
+
+- **Writes that reach the call.** The forward pass also carries, for r0-r3, the instructions that
+  wrote them. Where the symbolic value is lost (a loop variable, an if's arms), a call site names
+  them: `reach(ldrsh r1, [r0, #0x56] @20a2888)` when one instruction (or copies of it) wrote the
+  register on every path, `mixed(a | b)` for up to four. Both count as meant unless one of the writes
+  is a call's r1-r3 or the entry value of a parameter the caller does not declare.
+- **Forwarding chains.** A register a caller passes on without declaring it (`param2 (undeclared)`)
+  is followed to every ROM caller of that caller, and on up while it stays undeclared (`chain` in
+  the report, for short and forward sites).
+- **Calls through a register.** `ldr r3, =f; bx r3` (a long tail call) and `blx r3` with a
+  function's address from a literal are calls of `f` (they were indirect); liveness is solved again
+  with them.
+- **noproto**: every call through a declaration with no prototype whose callee reads registers is
+  listed, `short` or `complete`.
+
+Tests: a Thumb loop that leaves a loaded value in r1 for the call (`reach`), a three-function chain
+(`chain_values`), the `reach`/`mixed` value classes.
+
+Scan of `us-abi` (8e842b87d) with the new tool against this branch:
+
+| Class | Found | Fixed | Left |
+|---|---:|---:|---:|
+| short (all) | 45 | 3 | 42 |
+| short, actionable (new tracing) | 16 | 3 | 13 |
+| noproto (calls) | 1,443 | - | 4 short (in the short list), 1,439 complete |
+| forward (functions; chains followed) | 17 | 0 | 17 |
+| void, struct | 4, 6 | 0 | 4, 6 |
+
+Fixed (70050b52f): `func_ov017_020a51c8` and `func_ov020_020a2878` pass the next index
+(`*(short *)(entry + 0x56)`) to `func_ov001_0208635c(pool, index)`; `func_ov001_020691d4` passes the
+node it walks to `ReleaseTaskNode_02069030(node)` (r0: the list head, the next node or the previous
+release's result, on the three paths). The three units are not shared with EU (no wrapper includes
+them); each still compiles to the ROM's bytes.
+
+Left, actionable by the new tracing but reviewed:
+
+- the 10 of the first pass (above);
+- `HandleFallingPieceInput`'s third call of `LoadMenuPhaseGraphics_0207e0b8` (`mixed` of two stack
+  loads and an increment): the same default-path read as its other calls;
+- `decodeMovieSubtitleCodeUnit_02064ac0` (ov003) and `_020a8b90` (ov022) -> the stream event
+  handlers (`func_ov003_020649fc`, `HandleMovieStreamEvent_020a8acc`): r3 is the handlers' own
+  `counter`, read uninitialised when the stream's mode is above 4 (the C's switch has no default);
+  the `reach(add r3, lr, #1)` is the decoder's cursor arithmetic, not an argument. The forward chains
+  above the decoders end in callee-clobbered registers.
+
+The other 29 are leftovers as before; with the reaching writes, the `?` sites resolve to `mixed`
+writes that include call-clobbered registers (ov075 menus, ov054 `RefreshModeMenuHighlights`,
+`StageStateCommandMenu`'s `ApplyCurrentFieldMode` call) or an undeclared entry value (the subtitle
+decoders), or stay `?` past four writes (`Actor_SelectAction` -> `Actor_ChangeMotion`, whose r3 read
+is on a path its range tests exclude; `SelectMatrixNode`). No forward chain reaches a meant value at
+every caller.
+
+Not covered: 142 calls pass a structure by value (all through full prototypes; their words are not
+counted), 1,328 C calls through function pointers are not paired, and 76 C calls have no ROM call to
+the bound address (veneers and calls the ROM makes to addresses not in the symbol lists).
+
+Verification: the three units with `abi_scan.py verify`; `khrecoded.py progress` (all 10,373 US
+matches rebuilt and verified, 95.039%), `khrecoded.py check --profile ci` (34 tests),
+`khrecoded.py link` (exact linked ROM match, SHA-256 929f36f1...3fd3).
+
+The native port can drop `port/patches/ov017/func_ov017_020a51c8.patch` and
+`port/patches/ov020/func_ov020_020a2878.patch`. `func_ov001_020691d4` (the task list's release of
+nodes with id 0xf8 and above) had no port patch yet: natively it would have released garbage.
+
 ## For the native port (khReVita)
 
 Its patches these commits make unnecessary (`port/patches/`): arm9 `func_02008d24`,
