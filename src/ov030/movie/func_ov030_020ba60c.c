@@ -10,7 +10,7 @@ extern u32 func_ov001_02068000(u32 index);
 extern u32 func_ov001_0206802c(u32 index);
 extern void SetCachedSoundParams_0204dcec(u32 a, u32 b, u32 c);
 extern void InvokeListNodeCallbacks_0207eff0(void);
-extern void SetSlotConfigFlag38_02067870(void);
+extern void QueueAreaSoundArchives_02067870(void);
 extern u32 func_ov001_020681d4(u32 index);
 extern u32 func_ov001_020681c4(void);
 extern void func_ov001_0207b0c0(u32 a, u32 b);
@@ -32,7 +32,7 @@ u32 func_ov030_020ba60c(void)
     valueB = func_ov001_0206802c(func_ov001_02067ed4());
     SetCachedSoundParams_0204dcec(valueA, valueB, 0x7f);
     InvokeListNodeCallbacks_0207eff0();
-    SetSlotConfigFlag38_02067870();
+    QueueAreaSoundArchives_02067870();
     valueA = func_ov001_020681d4(func_ov001_02067ed4());
     valueB = func_ov001_020681c4();
     func_ov001_0207b0c0(valueB, valueA);

@@ -11,13 +11,13 @@ typedef struct {
     FrameRowTiles rows[3];
 } FrameTiles;
 
-extern FrameTiles data_ov077_020cd130;
+extern FrameTiles data_ov076_020cd130;
 extern void func_01ff88c4(void *dest, int value, u32 size);
 extern void func_01ff8684(u16 value, void *dest, u32 size);
 
 void func_ov076_020cacf0(int x, int y, int width, int height, u16 (*screen)[32])
 {
-    FrameTiles tiles = data_ov077_020cd130;
+    FrameTiles tiles = data_ov076_020cd130;
     u16 left = x;
     u16 top = y;
     u16 frameWidth;

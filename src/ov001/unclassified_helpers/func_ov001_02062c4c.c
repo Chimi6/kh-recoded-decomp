@@ -5,11 +5,9 @@ typedef struct Session {
     u8 overlayWork[0x10];
 } Session;
 
-typedef void (*OverlayWorkFunc)(void *work);
-
 extern Session *data_ov001_020a0460;
-extern u8 data_ov028_020ba6f8[];
+extern void func_ov038_020ba6f8(void *work);
 
 void func_ov001_02062c4c(void) {
-    ((OverlayWorkFunc)data_ov028_020ba6f8)(data_ov001_020a0460->overlayWork);
+    func_ov038_020ba6f8(data_ov001_020a0460->overlayWork);
 }

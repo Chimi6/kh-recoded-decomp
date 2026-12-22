@@ -132,8 +132,8 @@ extern void func_0204f2e4(void *cells, int slot);
 extern void func_0204f378(void *cells, int slot, int value);
 extern void Slot_SetMode2Bit_0204f480(void *cells, int slot, int value);
 extern void func_ov039_020bc318(int a, int b, int c, int d, int e, int f);
-extern void func_ov036_020bc414(int a, int b, int c);
-extern void func_ov034_020bde84(void *list, void *cells, int a, int b, int c, int d, int e, int f, int g);
+extern void func_ov039_020bc414(int a, int b, int c);
+extern void func_ov039_020bde84(void *list, void *cells, int a, int b, int c, int d, int e, int f, int g);
 extern void *func_0202c478(u32 fileId, int heap);
 extern void GetBgDataFromArchive_0202b554(void *dst, void *file, int x, int y, int flags);
 extern void func_02007250(void *dest, u32 offset, u32 size);
@@ -143,7 +143,7 @@ extern void RefreshEntryListIfUnlocked_020c1f78(void *list);
 extern u16 SumRecordTableAEntries_020521f8(int count);
 extern ShopRecord *func_02052224(int index);
 extern u16 FilterItemsForTab_020c14c0(ShopMenu *menu, int kind);
-extern void SetupStageParams_020bdf10(void *list, void *cells, int mode);
+extern void SetupScrollList_020bdf10(void *list, void *cells, int mode);
 
 static inline void FillShopItem(ShopItem *item, u8 *name, ShopRecord *record, ShopMenu *menu)
 {
@@ -322,10 +322,10 @@ BOOL InitShopMenu_020bf7f0(ShopMenu *menu)
     func_ov027_020b97b8(cells, menu->scrollUp, 2);
     func_ov027_020b97b8(cells, menu->scrollDown, 2);
     func_ov039_020bc318(2, 1, 1, 0, 3, 0);
-    func_ov036_020bc414(3, 0, 0x60);
+    func_ov039_020bc414(3, 0, 0x60);
     menu->visibleRows = 7;
     menu->listCount = 1;
-    func_ov034_020bde84(&menu->listCount, cells, 9, 0x1e, 0xc, 1, 0x10, 0, 0);
+    func_ov039_020bde84(&menu->listCount, cells, 9, 0x1e, 0xc, 1, 0x10, 0, 0);
     offset = data_ov085_020c22d4;
     func_ov027_020b91c8(cells, FindWidgetById_020b90a4(cells, 0x16), &offset, 4);
     menu->elements = elements;
@@ -370,7 +370,7 @@ BOOL InitShopMenu_020bf7f0(ShopMenu *menu)
     }
     menu->listCount = FilterItemsForTab_020c14c0(menu, -1);
     menu->tabChanged = 0;
-    SetupStageParams_020bdf10(&menu->listCount, menu->cells, 1);
+    SetupScrollList_020bdf10(&menu->listCount, menu->cells, 1);
     menu->savedBgMask = (REG_DISPCNT & 0x1f00) >> 8;
     REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | 0x1f00;
     if (menu->useCatalog) {

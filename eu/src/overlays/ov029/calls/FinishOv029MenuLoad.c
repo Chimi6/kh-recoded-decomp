@@ -8,7 +8,7 @@
 #define InvokeListNodeCallbacks_0207eff0 InvokeListNodeCallbacks
 #define InvokeSceneCallback_020677fc InvokeSceneCallback
 #define SetCachedSoundParams_0204dcec SetCachedSoundParams
-#define SetSlotConfigFlag38_02067870 QueueAreaSoundArchives
+#define QueueAreaSoundArchives_02067870 QueueAreaSoundArchives
 #define UpdateMenuItemLoading_02067750 UpdateMenuItemLoading
 #define func_ov001_020681c4 GetSceneResourceHandle
 #define func_ov001_020681d4 GetSceneEntryResourceId

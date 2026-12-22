@@ -13,7 +13,7 @@ typedef struct MenuImage {
     u32 texParams[2];
 } MenuImage;
 
-extern const MtxFx33 data_ov075_020ca24c;
+extern const MtxFx33 data_ov077_020ca24c;
 extern MtxFx33 data_0205a9b8;
 extern GeometryState data_0205a9a4;
 extern void func_0201931c(const VecFx32 *scale);
@@ -45,7 +45,7 @@ void func_ov077_020c9f60(const MenuImage *images, u32 select, u32 pos, fx32 dept
 {
     VecFx32 trans;
     VecFx32 scale;
-    MtxFx33 rot = data_ov075_020ca24c;
+    MtxFx33 rot = data_ov077_020ca24c;
     const MenuImage *image = &images[select >> 16];
 
     scale.x = image->width << 12;

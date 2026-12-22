@@ -52,7 +52,7 @@ typedef struct PanelState {
 } PanelState;
 
 extern PanelState *data_ov013_02074ce0;
-extern void SpawnDropsPerTenUnits_0206671c(void);
+extern void UpdateMenuTouch_0206671c(void);
 extern BOOL IsGlobalBit0Set_020632ac(void);
 extern BOOL IsButtonBPressed_020632c8(void);
 extern BOOL GetMenuTouchPressed_02066b84(int index);
@@ -69,7 +69,7 @@ extern void func_ov013_020716e4(int mode);
 void UpdatePanelDismissPrompt_02073d14(void)
 {
     u8 *panel;
-    SpawnDropsPerTenUnits_0206671c();
+    UpdateMenuTouch_0206671c();
     switch (data_ov013_02074ce0->step) {
     case 0:
         data_ov013_02074ce0->step = 5;

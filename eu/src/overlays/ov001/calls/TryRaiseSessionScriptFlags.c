@@ -1,5 +1,5 @@
 #define TryRaiseSessionScriptFlags_02063694 TryRaiseSessionScriptFlags
-#define func_ov000_02062c64 IsSessionScriptEntryReady
+#define func_ov001_02062c64 IsSessionScriptEntryReady
 #define data_ov001_020a0460 gFieldSessionWork
 #define SESSION_SCRIPT_RUN_FLAG (-0x80)
 

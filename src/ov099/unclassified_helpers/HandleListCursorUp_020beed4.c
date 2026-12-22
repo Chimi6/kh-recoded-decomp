@@ -18,7 +18,7 @@ extern BOOL func_ov099_020c0da8(int listIndex, ViewerWork *work);
 extern BOOL PlaySoundEffect_0204d924(int seqArcNo, int index);
 extern void func_ov099_020c156c(ViewerWork *work);
 extern void func_ov099_020bf818(int listIndex, ViewerWork *work);
-extern void func_ov091_020c1760(int mode, ViewerWork *work);
+extern void func_ov099_020c1760(int mode, ViewerWork *work);
 
 void HandleListCursorUp_020beed4(ViewerWork *work)
 {
@@ -32,5 +32,5 @@ void HandleListCursorUp_020beed4(ViewerWork *work)
     PlaySoundEffect_0204d924(0, 0);
     func_ov099_020c156c(work);
     func_ov099_020bf818(0, work);
-    func_ov091_020c1760(1, work);
+    func_ov099_020c1760(1, work);
 }

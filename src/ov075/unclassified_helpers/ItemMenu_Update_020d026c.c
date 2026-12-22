@@ -120,7 +120,7 @@ extern BOOL SelectItemTab_020ce3cc(MenuPanel *panel, int tab);
 extern int BuildTabItemList_020cde04(MenuPanel *panel, int tab);
 extern void SetupScrollList_020bdf10(ScrollList *list, void *container, BOOL enabled);
 extern void RefreshScrollListLayout_020be138(ScrollList *list, void *container);
-extern int UpdateScrollList_020be0c4(ScrollList *list, void *container);
+extern int UpdateScrollListInput_020be0c4(ScrollList *list, void *container);
 extern void func_0204f204(void *container, int animId, int frame);
 extern int func_ov075_020ceab0(MenuPanel *panel);
 extern int func_ov075_020ceacc(MenuPanel *panel);
@@ -234,7 +234,7 @@ int ItemMenu_Update_020d026c(MenuPanel *panel)
             panel->inputLock--;
         }
         prevCursor = panel->list.cursor;
-        if (UpdateScrollList_020be0c4(&panel->list, panel->container) != 0 || (repeat & 0xf0)) {
+        if (UpdateScrollListInput_020be0c4(&panel->list, panel->container) != 0 || (repeat & 0xf0)) {
             scrolled = TRUE;
             refresh = TRUE;
             func_0204f204(panel->container, panel->cursorElement->animId, 0);

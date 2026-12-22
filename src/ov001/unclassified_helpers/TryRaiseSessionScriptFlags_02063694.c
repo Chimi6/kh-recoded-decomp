@@ -15,7 +15,7 @@ typedef struct Session {
 } Session;
 
 extern Session *data_ov001_020a0460;
-extern int func_ov000_02062c64(void);
+extern int func_ov001_02062c64(void);
 
 #ifndef SESSION_SCRIPT_RUN_FLAG
 #define SESSION_SCRIPT_RUN_FLAG 0x80
@@ -27,7 +27,7 @@ BOOL TryRaiseSessionScriptFlags_02063694(void) {
     if (session->pendingCount > 0) {
         return FALSE;
     }
-    if (func_ov000_02062c64() == 0) {
+    if (func_ov001_02062c64() == 0) {
         return FALSE;
     }
     script->runFlags |= SESSION_SCRIPT_RUN_FLAG;

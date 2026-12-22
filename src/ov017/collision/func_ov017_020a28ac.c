@@ -23,7 +23,7 @@ typedef struct Block {
     fx32 dropOffset;
 } Block;
 
-extern const VecFx32 data_ov020_020a5df8;
+extern const VecFx32 data_ov017_020a5df8;
 extern int func_02036230(void);
 extern RayHit *func_020351b8(int handle, RayQuery *query);
 extern void addScaledVector_020301ac(fx32 scale, const VecFx32 *scaledVector, const VecFx32 *baseVector,
@@ -38,7 +38,7 @@ void func_ov017_020a28ac(Block *block)
     fx32 diff;
 
     block->dropOffset = 0;
-    down = data_ov020_020a5df8;
+    down = data_ov017_020a5df8;
     query.direction = &down;
     query.origin = &block->position;
     query.length = 0x1800;

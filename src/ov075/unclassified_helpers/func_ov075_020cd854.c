@@ -25,7 +25,7 @@ typedef struct ImageQuad {
     u16 color;
 } ImageQuad;
 
-extern const MtxFx33 data_ov076_020d1698;
+extern const MtxFx33 data_ov075_020d1698;
 extern MtxFx33 data_0205a9b8;
 extern GeometryState data_0205a9a4;
 extern void func_0201931c(const VecFx32 *scale);
@@ -57,7 +57,7 @@ void func_ov075_020cd854(const ImageQuad *quad, BOOL decal)
 {
     VecFx32 trans;
     VecFx32 scale;
-    MtxFx33 rot = data_ov076_020d1698;
+    MtxFx33 rot = data_ov075_020d1698;
     fx32 texS;
     fx32 texT;
     int polyMode;

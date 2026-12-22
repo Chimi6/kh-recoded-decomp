@@ -20,7 +20,7 @@ extern Ov039State *data_ov039_020bea00;
 extern void DestroyAllListEntries_020bc788(void);
 extern void func_ov039_020bd00c(void *work);
 extern void NNSi_FndFreeFromDefaultHeap_0202a1c4(void *block);
-extern BOOL StopOv038SoundStream_020bac24(void);
+extern BOOL LoadBgLayerSet4_020bac24(void);
 extern void func_ov039_020bcf88(void);
 extern void func_ov039_020bcef0(void *work);
 extern void func_ov039_020bab8c(void);
@@ -44,7 +44,7 @@ void ShutdownHandlersAndExit_020bb540(void)
             state->menuWork = NULL;
         }
         state->menuReady = 0;
-        StopOv038SoundStream_020bac24();
+        LoadBgLayerSet4_020bac24();
         func_ov039_020bcf88();
     }
     func_ov039_020bcef0(state->primaryWork);

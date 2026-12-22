@@ -12,7 +12,7 @@ typedef struct {
 } FieldObject;
 
 extern void func_ov016_020a6064(FieldObject *obj);
-extern void LoadMessageFiles_020bf3f0(FieldObject *obj);
+extern void StartGroupPhaseTwo_020bf3f0(FieldObject *obj);
 extern void func_ov016_020a232c(FieldObject *obj);
 extern void func_ov016_020a4a64(FieldObject *obj);
 
@@ -23,7 +23,7 @@ void RefreshFieldObjectPhase_020a5b24(FieldObject *obj)
 
     func_ov016_020a6064(obj);
     if (obj->phase >= 5) {
-        LoadMessageFiles_020bf3f0(obj);
+        StartGroupPhaseTwo_020bf3f0(obj);
     } else {
         func_ov016_020a232c(obj);
     }

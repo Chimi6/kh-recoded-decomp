@@ -118,7 +118,7 @@ from:0x020c419e kind:thumb_call to:0x020afa40 module:overlay(21)
 from:0x020c41d2 kind:thumb_call_arm to:0x02023ba4 module:main
 from:0x020c41f4 kind:thumb_call_arm to:0x02023ba4 module:main
 from:0x020c421c kind:load to:0x0205356c module:main
-from:0x020c4224 kind:load to:0x020c0d49 module:overlays(34,46)
+from:0x020c4224 kind:load to:0x020c0d49 module:overlay(46)
 from:0x020c4270 kind:thumb_call_arm to:0x01ff9e3c module:itcm
 from:0x020c428c kind:thumb_call_arm to:0x01ff9e3c module:itcm
 from:0x020c42a6 kind:thumb_call_arm to:0x0204aea8 module:main

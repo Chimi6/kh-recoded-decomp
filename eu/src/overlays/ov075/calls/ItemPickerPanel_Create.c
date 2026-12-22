@@ -1,12 +1,12 @@
 #define func_ov075_020cfbfc ItemPickerPanel_Create
-#define data_ov076_020d1674 gItemPickerObjManagerConfig
-#define data_ov076_020d1868 sMenuViewportDimensions
-#define data_ov076_020d188c sOv075_UiMenuCmnmtxP2_020d18ac
-#define data_ov076_020d18a0 sOv075_UiMenuLanguageCmnmtxP2_020d18c0
-#define data_ov076_020d1ae4 gItemPickerPanelWork
+#define data_ov075_020d1674 gItemPickerObjManagerConfig
+#define data_ov075_020d1868 sMenuViewportDimensions
+#define data_ov075_020d188c sOv075_UiMenuCmnmtxP2_020d18ac
+#define data_ov075_020d18a0 sOv075_UiMenuLanguageCmnmtxP2_020d18c0
+#define data_ov075_020d1ae4 gItemPickerPanelWork
 #define func_ov039_020bc1bc GetMenuWork
 #define AcquireRecordSlot_02051d3c AcquireRecordSlot
-#define func_ov076_020d0f50 LoadItemPickerMenuTipImages
+#define func_ov075_020d0f50 LoadItemPickerMenuTipImages
 #define QueueSoundCommandForArc_0204d670 QueueSoundCommandForArc
 #define func_0204d8b8 QueueSoundKind4
 #define G2D_InitializeLinearCanvas_02017a2c NNS_G2dCharCanvasInitForBG
@@ -23,14 +23,14 @@
 #define func_ov027_020b95e4 ClearWidgetRecordActiveBits
 #define func_ov027_020b96a0 SetWidgetAnimationFrame
 #define func_ov027_020b91c8 SetWidgetPosition
-#define func_ov034_020bde84 InitScrollListWidgets
+#define func_ov039_020bde84 InitScrollListWidgets
 #define func_0202c478 Archive_LoadFile
 #define GetBgDataFromArchive_0202b554 GetBgDataFromArchive
 #define NNSi_FndAllocFromDefaultHeap_0202a178 NNSi_FndAllocFromDefaultHeap
 #define NNSi_FndFreeFromDefaultHeap_0202a1c4 NNSi_FndFreeFromDefaultHeap
-#define func_ov076_020cf254 OpenMessageWindow
+#define func_ov075_020cf254 OpenMessageWindow
 #define func_0202c690 SetFileLoaderTextureUploadQueueMode
-#define func_ov076_020cd450 LoadItemPickerTextureDrawParams
+#define func_ov075_020cd450 LoadItemPickerTextureDrawParams
 #define InitPanelModel_020d0b74 InitMenuModel
-#define func_ov076_020cde04 BuildTabItemList
+#define func_ov075_020cde04 BuildTabItemList
 #include "src/ov075/unclassified_helpers/func_ov075_020cfbfc.c"

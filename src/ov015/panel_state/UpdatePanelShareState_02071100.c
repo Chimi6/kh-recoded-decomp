@@ -42,7 +42,7 @@ typedef struct {
 extern PanelContext *data_ov015_0207e960;
 extern WidgetIdList data_ov015_02079f7c;
 
-extern void SpawnDropsPerTenUnits_0206671c(void);
+extern void UpdateMenuTouch_0206671c(void);
 extern BOOL PlaySoundEffect_0204d924(int bank, int id);
 extern void func_ov015_0206f310(int slot);
 extern void func_ov015_0206f688(int slot, WidgetPoint *position);
@@ -78,7 +78,7 @@ void UpdatePanelShareState_02071100(void)
     void *widget;
     int slot;
 
-    SpawnDropsPerTenUnits_0206671c();
+    UpdateMenuTouch_0206671c();
     data_ov015_0207e960->holdRefresh = 0;
     if (data_ov015_0207e960->slotsDirty) {
         PlaySoundEffect_0204d924(2, 7);

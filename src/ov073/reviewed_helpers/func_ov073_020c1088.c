@@ -1,7 +1,7 @@
 #include "nitro/types.h"
 
 extern unsigned int PlaySoundEffect_0204d924();
-extern unsigned int func_020be0c4();
+extern unsigned int func_ov039_020be0c4();
 extern unsigned int func_ov039_020bca00();
 
 unsigned int func_ov073_020c1088(int work) {
@@ -12,7 +12,7 @@ unsigned int func_ov073_020c1088(int work) {
     result = -1;
   }
   else {
-    result = func_020be0c4(work + 0x10f4,*(unsigned int *)(work + 0x10e0));
+    result = func_ov039_020be0c4(work + 0x10f4,*(unsigned int *)(work + 0x10e0));
     if ((*(short *)(work + 0x10) != *(short *)(work + 0x10f6)) &&
        (input = func_ov039_020bca00(), (*(u16 *)(input + 8) & 3) == 1)) {
       result = 2;

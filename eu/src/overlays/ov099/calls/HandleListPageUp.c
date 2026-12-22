@@ -3,6 +3,6 @@
 #define PlaySoundEffect_0204d924 PlaySoundEffect
 #define func_ov099_020c156c RefreshEnemyViewerIndicators
 #define func_ov099_020bf818 DrawEntryStatsPanels
-#define func_ov091_020c1760 SetViewerMode
+#define func_ov099_020c1760 SetViewerMode
 
 #include "src/ov099/unclassified_helpers/func_ov099_020befac.c"

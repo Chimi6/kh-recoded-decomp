@@ -9,7 +9,7 @@
 #define ReleaseStatusPage_020bece0 ReleaseStatusPage
 #define SetEntrySlotsVisible_020b9580 SetEntrySlotsVisible
 #define SetScreenLayerDirty_020bc104 SetScreenLayerDirty
-#define StartCurrentAreaEvents_020bc55c LoadSlotSubBgImage
+#define LoadSlotSubBgImage_020bc55c LoadSlotSubBgImage
 #define UpdateScreenWidgetLayer_020bc1e4 UpdateScreenWidgetLayer
 #define func_01ff8740 MIi_CpuClearFast
 #define func_ov039_020bc1cc GetMenuWidgetContainer

@@ -70,7 +70,7 @@ extern void func_ov001_02062b84(void);
 extern void func_ov001_02062af0(void);
 extern void func_ov001_02062c0c(void);
 extern void func_ov001_02062c24(void);
-extern void func_ov000_02062bdc(void);
+extern void func_ov001_02062bdc(void);
 extern void func_ov001_02062b48(void);
 extern void func_ov001_02062c4c(void);
 
@@ -153,7 +153,7 @@ s32 SetSessionState_02063200(s32 newState, s32 mode) {
             func_ov001_02062c24();
             break;
         case 10:
-            func_ov000_02062bdc();
+            func_ov001_02062bdc();
             break;
         case 11:
             func_ov001_02062b48();

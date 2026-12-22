@@ -6,7 +6,7 @@ typedef struct {
     u16 highlightColor;
 } MenuWork;
 
-extern int func_ov077_020cb0cc(NNSG2dTagCallbackInfo *info, const void *str, int stopAtTag);
+extern int func_ov076_020cb0cc(NNSG2dTagCallbackInfo *info, const void *str, int stopAtTag);
 
 void func_ov076_020cb134(u16 tag, NNSG2dTagCallbackInfo *info)
 {
@@ -24,7 +24,7 @@ void func_ov076_020cb134(u16 tag, NNSG2dTagCallbackInfo *info)
         break;
     case 0x1f: {
         int areaWidth = info->txn.pCanvas->areaWidth * 8;
-        int lineWidth = func_ov077_020cb0cc(info, info->str, 0);
+        int lineWidth = func_ov076_020cb0cc(info, info->str, 0);
         info->x = (areaWidth + 1) / 2 - (lineWidth + 1) / 2;
         info->y += info->txn.vSpace + info->txn.pFont->pRes->linefeed;
         break;

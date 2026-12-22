@@ -9,7 +9,7 @@
 #define MenuPanel_SetFilterMode_020ca1dc MenuPanel_SetFilterMode
 #define PlaySoundEffect_0204d924 PlaySoundEffect
 #define RefreshScrollListLayout_020be138 RefreshScrollListLayout
-#define ScrollList_HandleInput_020be0c4 UpdateScrollListInput
+#define UpdateScrollListInput_020be0c4 UpdateScrollListInput
 #define SetContainerElementVisible_020ccce8 SetContainerElementVisible
 #define SetStatusPageAndCursor_020c2ca4 SetStatusPageAndCursor
 #define SetupScrollList_020bdf10 SetupScrollList

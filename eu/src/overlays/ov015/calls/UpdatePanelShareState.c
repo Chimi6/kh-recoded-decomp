@@ -18,7 +18,7 @@
 #define PlaySoundEffect_0204d924 PlaySoundEffect
 #define SetEntrySlotsVisible_020b9580 SetEntrySlotsVisible
 #define SetWidgetRootTouchEnabled_020b984c SetWidgetRootTouchEnabled
-#define SpawnDropsPerTenUnits_0206671c UpdateMenuTouch
+#define UpdateMenuTouch_0206671c UpdateMenuTouch
 #define StopSeqArcOrDefault_0204d960 StopSeqArcOrDefault
 #define TestContextFlagBit_0206f460 TestContextFlagBit
 #define UpdatePanelShareState_02071100 UpdatePanelShareState

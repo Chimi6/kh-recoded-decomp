@@ -1,5 +1,5 @@
 #define func_ov001_02063a38 GetFieldSessionState
-#define AllocateListEntry_020bc6b0 NotifyFlaggedActor
+#define NotifyFlaggedActor_020bc6b0 NotifyFlaggedActor
 #define ResolveTaggedValueRef_020b0374 ResolveTaggedValueRef
 #define ScriptCmd_SpawnAtPosition_020b24ac ScriptCmd_SpawnAtPosition
 #define Session_Exists_02063a24 HasSessionContext

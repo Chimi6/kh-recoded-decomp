@@ -1,6 +1,6 @@
 #define HandleListPageDown_020bf018 HandleListPageDown
 #define PlaySoundEffect_0204d924 PlaySoundEffect
-#define func_ov091_020c1760 SetViewerMode
+#define func_ov099_020c1760 SetViewerMode
 #define func_ov099_020bf818 DrawEntryStatsPanels
 #define func_ov099_020c10d8 MoveListCursorDown
 #define func_ov099_020c156c RefreshEnemyViewerIndicators

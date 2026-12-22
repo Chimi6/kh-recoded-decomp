@@ -136,7 +136,7 @@ extern u64 OS_GetTick_02003fd4(void);
 extern s64 GetCardThreadStartTick_0202726c(void);
 extern s16 SetWidgetDigitDisplay_020be234(void *cells, int widgetId, int key, u32 value);
 extern s16 func_ov039_020be358(void *cells, int widgetId, int key, u32 value);
-extern void func_ov034_020bde84(void *list, void *widgets, int x, int y, int rows, int a, int b, int c, int d);
+extern void func_ov039_020bde84(void *list, void *widgets, int x, int y, int rows, int a, int b, int c, int d);
 extern u16 *UpdateScreenWidgetLayer_020bc1e4(int widget);
 extern void *func_ov039_020bc994(void);
 extern void *func_ov039_020bc97c(void);
@@ -151,7 +151,7 @@ extern void ComputePlayerStats_02050b30(SaveData *save, PlayerStats *out, BOOL r
 extern void RefreshStatusMenuData_020c1eb4(SaveData *save, void *preview);
 extern int GetFieldCad0_020bcb00(void);
 extern int func_ov039_020bc810(void);
-extern void StartCurrentAreaEvents_020bc55c(int a, int b, int c, u16 d);
+extern void LoadSlotSubBgImage_020bc55c(int a, int b, int c, u16 d);
 extern void ResetStatusPageState_020beaa0(StatusMenu *menu);
 extern void SetEntrySlotsVisible_020b9580(void *widgets, void *widget, int visible);
 extern void func_ov039_020bc03c(BOOL flag);
@@ -308,7 +308,7 @@ int InitStatusMenu_020bed48(StatusMenu *menu)
     menu->listRows = 7;
     menu->listX = 0x30;
     menu->listWidth = 0xe8;
-    func_ov034_020bde84(menu->list, widgets, 8, 0x14, 0xc, 0, 0x10, 0, 0);
+    func_ov039_020bde84(menu->list, widgets, 8, 0x14, 0xc, 0, 0x10, 0, 0);
     menu->widgets = widgets;
     menu->recordPool = pool;
     frameA = data_ov073_020c4100;
@@ -377,7 +377,7 @@ int InitStatusMenu_020bed48(StatusMenu *menu)
         value = FALSE;
     }
     menu->eventsLocked = value;
-    StartCurrentAreaEvents_020bc55c(0, 3, 0, value);
+    LoadSlotSubBgImage_020bc55c(0, 3, 0, value);
 
     handlers = &menu->handlers[menu->page];
     ResetStatusPageState_020beaa0(menu);

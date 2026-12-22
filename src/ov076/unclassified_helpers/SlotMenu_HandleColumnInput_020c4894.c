@@ -28,7 +28,7 @@ extern u16 data_02060500;
 extern PadInput *func_ov039_020bca00(void);
 extern BOOL func_ov039_020bc0d4(void);
 extern void *func_ov039_020bc1bc(void);
-extern void ScriptCmd_ResetScreenLayer_020be0c4(ScrollList *list, void *layout);
+extern void UpdateScrollListInput_020be0c4(ScrollList *list, void *layout);
 extern void RefreshScrollListLayout_020be138(ScrollList *list, void *layout);
 extern BOOL PlaySoundEffect_0204d924(int seqArcNo, int index);
 extern BOOL SlotMenu_IsSlotPairFilled_020c4560(SlotMenu *menu, int slot);
@@ -108,7 +108,7 @@ done:
     if (func_ov039_020bc0d4()) {
         void *layout = func_ov039_020bc1bc();
 
-        ScriptCmd_ResetScreenLayer_020be0c4(&menu->list, layout);
+        UpdateScrollListInput_020be0c4(&menu->list, layout);
         RefreshScrollListLayout_020be138(&menu->list, layout);
         if (input->repeat & 0x30) {
             if (menu->column == 2 && !SlotMenu_IsSlotPairFilled_020c4560(menu, menu->list.slotIndex)) {

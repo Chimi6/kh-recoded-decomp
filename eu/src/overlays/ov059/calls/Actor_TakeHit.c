@@ -1,7 +1,7 @@
 #define Actor_TakeHit_020ccae8 Actor_TakeHit
 #define AddClampedHealth_020a75ec AddClampedHealth
 #define GetCameraOrbitOffset_020af8d4 GetCameraOrbitOffset
-#define IsMoviePlaybackIdle_020a78fc TryApplyStatusEffect
+#define TryApplyStatusEffect_020a78fc TryApplyStatusEffect
 #define RollHitEffect_020a78b0 RollHitEffect
 #define ScaleVecFx32InPlace_0204a5e4 ScaleVecFx32InPlace
 #define StartCameraParticle_020bcb38 StartCameraParticle_020bcb58

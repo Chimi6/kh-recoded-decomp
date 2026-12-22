@@ -1,4 +1,4 @@
-#define LoadMessageFiles_020bf3f0 StartGroupPhaseTwo
+#define StartGroupPhaseTwo_020bf3f0 StartGroupPhaseTwo
 #define RefreshFieldObjectPhase_020a5b24 RefreshFieldObjectPhase
 #define func_ov016_020a232c LinkStackedFieldObjects
 #define func_ov016_020a4a64 CheckFieldUnitHeightLimit

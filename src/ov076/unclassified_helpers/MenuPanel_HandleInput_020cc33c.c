@@ -116,7 +116,7 @@ extern void SetContainerElementVisible_020ccce8(void *container, int elementId, 
 extern int MenuPanel_Close_020ca970(MenuPanel *panel);
 extern BOOL MenuPanel_SetFilterMode_020ca1dc(MenuPanel *panel, int mode);
 extern void SetupScrollList_020bdf10(ScrollList *list, void *container, BOOL enabled);
-extern BOOL ScrollList_HandleInput_020be0c4(ScrollList *list, void *container);
+extern BOOL UpdateScrollListInput_020be0c4(ScrollList *list, void *container);
 extern void func_0204f204(void *container, int index, int value);
 extern int MenuPanel_ConfirmSelection_020ca988(MenuPanel *panel);
 extern int func_ov076_020ca8c0(MenuPanel *panel);
@@ -229,7 +229,7 @@ int MenuPanel_HandleInput_020cc33c(MenuPanel *panel)
             panel->inputLock--;
         }
         prevCursor = panel->list.cursor;
-        if (ScrollList_HandleInput_020be0c4(&panel->list, panel->container) || (repeat & 0xf0)) {
+        if (UpdateScrollListInput_020be0c4(&panel->list, panel->container) || (repeat & 0xf0)) {
             moved = TRUE;
             redraw = TRUE;
             func_0204f204(panel->container, panel->cursorElement->index, 0);

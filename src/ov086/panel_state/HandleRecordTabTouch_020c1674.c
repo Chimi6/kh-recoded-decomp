@@ -18,7 +18,7 @@ typedef struct {
 
 extern BOOL func_ov087_020c7c18(void);
 extern BOOL IsStatePhaseActive_020bca60(void);
-extern BOOL GetCameraToTargetDistance_020bca30(void);
+extern BOOL IsStatePhase4_020bca30(void);
 extern int CopySourceBlock_020b9f7c(TouchSample *dst);
 extern BOOL PlaySoundEffect_0204d924(int seqArcNo, int index);
 extern void func_ov086_020c080c(RecordPanel *panel);
@@ -31,7 +31,7 @@ BOOL HandleRecordTabTouch_020c1674(RecordPanel *panel, BOOL playMissSound)
     if (func_ov087_020c7c18()) {
         return FALSE;
     }
-    if (IsStatePhaseActive_020bca60() || GetCameraToTargetDistance_020bca30()) {
+    if (IsStatePhaseActive_020bca60() || IsStatePhase4_020bca30()) {
         return FALSE;
     }
     CopySourceBlock_020b9f7c(&touch);

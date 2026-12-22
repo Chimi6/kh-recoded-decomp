@@ -1,6 +1,6 @@
 #define HandleListCursorUp_020beed4 HandleListCursorUp
 #define PlaySoundEffect_0204d924 PlaySoundEffect
-#define func_ov091_020c1760 SetViewerMode
+#define func_ov099_020c1760 SetViewerMode
 #define func_ov099_020bf818 DrawEntryStatsPanels
 #define func_ov099_020c0da8 StepListCursorUp
 #define func_ov099_020c156c RefreshEnemyViewerIndicators

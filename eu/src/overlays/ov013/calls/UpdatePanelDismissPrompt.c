@@ -9,7 +9,7 @@
 #define PlaySoundEffect_0204d924 PlaySoundEffect
 #define RefreshProgressCaption_0206f06c RefreshProgressCaption
 #define SetEntrySlotsVisible_020b9580 SetEntrySlotsVisible
-#define SpawnDropsPerTenUnits_0206671c UpdateMenuTouch
+#define UpdateMenuTouch_0206671c UpdateMenuTouch
 #define UpdatePanelDismissPrompt_02073d14 UpdatePanelDismissPrompt
 #define func_ov027_020b90a4 FindWidgetById
 #define func_ov027_020b9620 SetWidgetRecordActiveBits

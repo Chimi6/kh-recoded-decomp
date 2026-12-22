@@ -1,10 +1,10 @@
 #include "nitro/types.h"
 
-extern u8 data_ov061_020d8549[];
 extern void CreateAuraBattleObject_020d8400(void);
 extern void CreateBossBattleObject_020d83dc(void);
 extern void CreateBurstBattleObject_020d8360(void);
 extern void CreateMarkedSceneTask_020d86e8(void);
+extern void CreateOv066SceneObject_020d8548(void);
 extern void CreateOv067BossObject_020d83c4(void);
 extern void CreateOv068BossObject_020d851c(void);
 extern void CreateOv069BossObject_020d88a4(void);
@@ -37,7 +37,7 @@ void *const data_ov021_020b500c[24] = {
     (void *)0x00000040,
     (void *)CreateAuraBattleObject_020d8400,
     (void *)0x00000041,
-    (void *)data_ov061_020d8549,
+    (void *)CreateOv066SceneObject_020d8548,
     (void *)0x00000042,
     (void *)CreateOv067BossObject_020d83c4,
     (void *)0x00000043,

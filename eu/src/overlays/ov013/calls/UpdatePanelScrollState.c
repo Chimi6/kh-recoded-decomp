@@ -17,7 +17,7 @@
 #define RefreshProgressCaption_0206f06c RefreshProgressCaption
 #define ScrollListPad_02063188 ScrollListPad
 #define SetEntrySlotsVisible_020b9580 SetEntrySlotsVisible
-#define SpawnDropsPerTenUnits_0206671c UpdateMenuTouch
+#define UpdateMenuTouch_0206671c UpdateMenuTouch
 #define UpdatePanelScrollState_02071b6c UpdatePanelScrollState
 #define UpdateWidgetRootOnly_020b8ca8 UpdateWidgetRootOnly
 #define func_ov013_02070ce8 RefreshPanelSlotMarkers

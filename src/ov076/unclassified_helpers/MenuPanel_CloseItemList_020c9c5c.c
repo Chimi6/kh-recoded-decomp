@@ -25,7 +25,7 @@ extern void NotifyBothOrOne_02001154(u32 a, u32 b, int index);
 extern void SetStateFlagBits_020bc688(int clearMask, int setBits);
 extern void SetNavigationElementsVisible_020ccd30(void *container, BOOL visible);
 extern void SetContainerElementVisible_020ccce8(void *container, int elementId, BOOL visible);
-extern void SetupStageParams_020bdf10(void *listView, void *layout, int mode);
+extern void SetupScrollList_020bdf10(void *listView, void *layout, int mode);
 extern void CallStateWidget_020bc14c(int a, int b, int c, int d, int e);
 
 void MenuPanel_CloseItemList_020c9c5c(ItemListMenu *menu, BOOL closing)
@@ -43,7 +43,7 @@ void MenuPanel_CloseItemList_020c9c5c(ItemListMenu *menu, BOOL closing)
     SetContainerElementVisible_020ccce8(layout, 0x1c, FALSE);
     SetContainerElementVisible_020ccce8(layout, 0, FALSE);
     SetContainerElementVisible_020ccce8(layout, 1, FALSE);
-    SetupStageParams_020bdf10(menu->listView, layout, 0);
+    SetupScrollList_020bdf10(menu->listView, layout, 0);
     menu->interactive = !closing;
     REG_BG1OFS = 0;
     if (closing) {

@@ -52571,7 +52571,7 @@
       "mode": "thumb",
       "bindings": {
         "data_ov001_020a0460": "0x20a0460",
-        "data_ov033_020baadc": "0x20baadc"
+        "func_ov029_020baadc": "0x20baadc"
       },
       "behavior": "Calls a cross-overlay function pointer with a shared context offset.",
       "evidence": "Rebuilt C matches all 24 bytes including relocations.",
@@ -73708,7 +73708,7 @@
         "func_ov001_0206802c": "0x206802d",
         "SetCachedSoundParams_0204dcec": "0x204dcec",
         "InvokeListNodeCallbacks_0207eff0": "0x207eff1",
-        "SetSlotConfigFlag38_02067870": "0x2067871",
+        "QueueAreaSoundArchives_02067870": "0x2067871",
         "func_ov001_020681d4": "0x20681d5",
         "func_ov001_020681c4": "0x20681c5",
         "func_ov001_0207b0c0": "0x207b0c1",
@@ -98556,7 +98556,7 @@
         "func_ov001_0206e4f0": "0x206e4f1",
         "func_ov001_0206e690": "0x206e691",
         "func_ov001_020690ec": "0x20690ed",
-        "func_ov000_02062c64": "0x2062c65",
+        "func_ov001_02062c64": "0x2062c65",
         "func_ov001_0206e444": "0x206e445",
         "func_ov001_0206c2f8": "0x206c2f9",
         "func_ov001_020642d0": "0x20642d1",
@@ -98628,7 +98628,7 @@
         "func_ov001_02062af0": "0x2062af1",
         "func_ov001_02062c0c": "0x2062c0d",
         "func_ov001_02062c24": "0x2062c25",
-        "func_ov000_02062bdc": "0x2062bdd",
+        "func_ov001_02062bdc": "0x2062bdd",
         "func_ov001_02062b48": "0x2062b49",
         "func_ov001_02062c4c": "0x2062c4d",
         "data_ov001_020a0460": "0x20a0460",
@@ -108884,7 +108884,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "func_ov000_02062c64": "0x2062c65",
+        "func_ov001_02062c64": "0x2062c65",
         "data_ov001_020a0460": "0x20a0460"
       },
       "behavior": "When no entries are pending and a session check passes, sets the script run flag and a status flag.",
@@ -114029,7 +114029,7 @@
         "DestroyAllListEntries_020bc788": "0x20bc788",
         "func_ov039_020bd00c": "0x20bd00c",
         "NNSi_FndFreeFromDefaultHeap_0202a1c4": "0x202a1c4",
-        "StopOv038SoundStream_020bac24": "0x20bac24",
+        "LoadBgLayerSet4_020bac24": "0x20bac24",
         "func_ov039_020bcf88": "0x20bcf88",
         "func_ov039_020bcef0": "0x20bcef0",
         "func_ov039_020bab8c": "0x20bab8c",
@@ -117441,7 +117441,7 @@
         "PlaySoundEffect_0204d924": "0x204d924",
         "func_ov099_020c156c": "0x20c156c",
         "func_ov099_020bf818": "0x20bf818",
-        "func_ov091_020c1760": "0x20c1760"
+        "func_ov099_020c1760": "0x20c1760"
       },
       "behavior": "Moves the first list cursor up and, if it moved, updates the selected entry, plays a sound and refreshes the list display.",
       "evidence": "Rebuilt C matches all 108 bytes including relocations.",
@@ -117464,7 +117464,7 @@
         "PlaySoundEffect_0204d924": "0x204d924",
         "func_ov099_020c156c": "0x20c156c",
         "func_ov099_020bf818": "0x20bf818",
-        "func_ov091_020c1760": "0x20c1760"
+        "func_ov099_020c1760": "0x20c1760"
       },
       "behavior": "Moves the first list cursor down and, if it moved, updates the selected entry, plays a sound and refreshes the list display.",
       "evidence": "Rebuilt C matches all 108 bytes including relocations.",
@@ -117487,7 +117487,7 @@
         "PlaySoundEffect_0204d924": "0x204d924",
         "func_ov099_020c156c": "0x20c156c",
         "func_ov099_020bf818": "0x20bf818",
-        "func_ov091_020c1760": "0x20c1760"
+        "func_ov099_020c1760": "0x20c1760"
       },
       "behavior": "Pages the first list down and, if it moved, updates the selected entry, plays a sound and refreshes the list display.",
       "evidence": "Rebuilt C matches all 108 bytes including relocations.",
@@ -117951,7 +117951,7 @@
       "bindings": {
         "func_ov001_0208764c": "0x208764d",
         "GetCtxModeByte_02068084": "0x2068085",
-        "func_ov016_020a2bb0": "0x20a2bb0",
+        "func_ov017_020a2bb0": "0x20a2bb0",
         "func_ov001_02063a80": "0x2063a81",
         "func_02036240": "0x2036240",
         "func_ov001_020809d0": "0x20809d1",
@@ -118701,7 +118701,7 @@
         "func_ov027_020b95e4": "0x20b95e4",
         "func_ov027_020b96a0": "0x20b96a0",
         "func_ov027_020b91c8": "0x20b91c8",
-        "func_ov034_020bde84": "0x20bde85",
+        "func_ov039_020bde84": "0x20bde85",
         "func_0202c478": "0x202c478",
         "GetBgDataFromArchive_0202b554": "0x202b555",
         "NNSi_FndAllocFromDefaultHeap_0202a178": "0x202a178",
@@ -120710,7 +120710,7 @@
       "source_symbol": "func_ov001_02062af0",
       "bindings": {
         "data_ov001_020a0460": "0x20a0460",
-        "data_ov028_020bbf7c": "0x20bbf7d"
+        "func_ov031_020bbf7c": "0x20bbf7d"
       }
     },
     {
@@ -120730,7 +120730,7 @@
       "source_symbol": "func_ov001_02062b84",
       "bindings": {
         "data_ov001_020a0460": "0x20a0460",
-        "data_ov028_020bad94": "0x20bad95"
+        "func_ov035_020bad94": "0x20bad95"
       }
     },
     {
@@ -120750,7 +120750,7 @@
       "source_symbol": "func_ov001_02062bdc",
       "bindings": {
         "data_ov001_020a0460": "0x20a0460",
-        "data_ov028_020bb79c": "0x20bb79d"
+        "func_ov032_020bb79c": "0x20bb79d"
       }
     },
     {
@@ -120770,7 +120770,7 @@
       "source_symbol": "func_ov001_02062c0c",
       "bindings": {
         "data_ov001_020a0460": "0x20a0460",
-        "data_ov028_020bc4a8": "0x20bc4a8"
+        "func_ov036_020bc4a8": "0x20bc4a8"
       }
     },
     {
@@ -120790,7 +120790,7 @@
       "source_symbol": "func_ov001_02062c4c",
       "bindings": {
         "data_ov001_020a0460": "0x20a0460",
-        "data_ov028_020ba6f8": "0x20ba6f8"
+        "func_ov038_020ba6f8": "0x20ba6f8"
       }
     },
     {
@@ -120871,7 +120871,7 @@
         "ScriptVm_ReadOperandInt_02025de4": "0x2025de5",
         "ScriptVm_ReadOperandFx32_02025df8": "0x2025df9",
         "func_ov001_02087214": "0x2087215",
-        "func_ov017_020a271c": "0x20a271d"
+        "func_ov020_020a271c": "0x20a271d"
       }
     },
     {
@@ -120891,8 +120891,8 @@
       "source_symbol": "func_ov021_020af5b4",
       "bindings": {
         "func_ov046_020c15a4": "0x20c15a5",
-        "func_ov040_020bd290": "0x20bd291",
-        "func_ov036_020bca1c": "0x20bca1c",
+        "func_ov042_020bd290": "0x20bd291",
+        "func_ov043_020bca1c": "0x20bca1c",
         "func_ov044_020d0564": "0x20d0564",
         "data_ov021_020b56a0": "0x20b56a0"
       }
@@ -120914,8 +120914,8 @@
       "source_symbol": "func_ov021_020af5f4",
       "bindings": {
         "func_ov046_020c15e8": "0x20c15e9",
-        "func_ov040_020bd0f0": "0x20bd0f1",
-        "func_ov036_020bc8bc": "0x20bc8bc",
+        "func_ov042_020bd0f0": "0x20bd0f1",
+        "func_ov043_020bc8bc": "0x20bc8bc",
         "func_ov044_020d0110": "0x20d0110",
         "data_ov021_020b56a0": "0x20b56a0"
       }
@@ -120963,7 +120963,7 @@
       "source": "src/ov003/video_playback/func_ov003_020649fc.c",
       "source_symbol": "func_ov003_020649fc",
       "bindings": {
-        "func_ov022_02064980": "0x2064980",
+        "func_ov003_02064980": "0x2064980",
         "advanceMovieStreamWindow_020649a8": "0x20649a8"
       }
     },
@@ -121297,7 +121297,7 @@
       "source": "src/ov087/unclassified_helpers/func_ov087_020c4674.c",
       "source_symbol": "func_ov087_020c4674",
       "bindings": {
-        "func_ov073_020c6218": "0x20c6218"
+        "func_ov087_020c6218": "0x20c6218"
       }
     },
     {
@@ -121400,7 +121400,7 @@
         "SetParamHalf18_02050630": "0x2050630",
         "func_020505a8": "0x20505a8",
         "func_ov073_020c2ac8": "0x20c2ac9",
-        "data_ov075_020cd168": "0x20cd168",
+        "data_ov076_020cd168": "0x20cd168",
         "data_0205fe0c": "0x205fe0c"
       }
     },
@@ -121426,7 +121426,7 @@
         "SetParamHalf18_02050630": "0x2050630",
         "func_020505a8": "0x20505a8",
         "func_ov073_020c2ac8": "0x20c2ac9",
-        "data_ov075_020ca198": "0x20ca198",
+        "data_ov077_020ca198": "0x20ca198",
         "data_0205fe0c": "0x205fe0c"
       }
     },
@@ -121448,7 +121448,7 @@
       "bindings": {
         "G2_GetBG1CharPtr_020070cc": "0x20070cc",
         "func_01ff8740": "0x1ff8740",
-        "func_ov075_020cc0e4": "0x20cc0e5"
+        "func_ov076_020cc0e4": "0x20cc0e5"
       }
     },
     {
@@ -121469,7 +121469,7 @@
       "bindings": {
         "G2_GetBG1CharPtr_020070cc": "0x20070cc",
         "func_01ff8740": "0x1ff8740",
-        "func_ov075_020c9118": "0x20c9119"
+        "func_ov077_020c9118": "0x20c9119"
       }
     },
     {
@@ -121515,7 +121515,7 @@
         "PlaySoundEffect_0204d924": "0x204d924",
         "func_ov099_020c156c": "0x20c156c",
         "func_ov099_020bf818": "0x20bf818",
-        "func_ov091_020c1760": "0x20c1760"
+        "func_ov099_020c1760": "0x20c1760"
       }
     },
     {
@@ -121536,7 +121536,7 @@
       "bindings": {
         "func_ov039_020bc1bc": "0x20bc1bc",
         "AcquireRecordSlot_02051d3c": "0x2051d3d",
-        "func_ov076_020d0f50": "0x20d0f51",
+        "func_ov075_020d0f50": "0x20d0f51",
         "QueueSoundCommandForArc_0204d670": "0x204d671",
         "func_0204d8b8": "0x204d8b8",
         "G2D_InitializeLinearCanvas_02017a2c": "0x2017a2c",
@@ -121553,22 +121553,22 @@
         "func_ov027_020b95e4": "0x20b95e4",
         "func_ov027_020b96a0": "0x20b96a0",
         "func_ov027_020b91c8": "0x20b91c8",
-        "func_ov034_020bde84": "0x20bde85",
+        "func_ov039_020bde84": "0x20bde85",
         "func_0202c478": "0x202c478",
         "GetBgDataFromArchive_0202b554": "0x202b555",
         "NNSi_FndAllocFromDefaultHeap_0202a178": "0x202a178",
         "func_01ff8ad8": "0x1ff8ad8",
-        "func_ov076_020cf254": "0x20cf255",
+        "func_ov075_020cf254": "0x20cf255",
         "NNSi_FndFreeFromDefaultHeap_0202a1c4": "0x202a1c4",
         "func_0202c690": "0x202c690",
-        "func_ov076_020cd450": "0x20cd451",
+        "func_ov075_020cd450": "0x20cd451",
         "InitPanelModel_020d0b74": "0x20d0b75",
-        "func_ov076_020cde04": "0x20cde05",
-        "data_ov076_020d1674": "0x20d1674",
-        "data_ov076_020d1868": "0x20d1868",
-        "data_ov076_020d188c": "0x20d188c",
-        "data_ov076_020d18a0": "0x20d18a0",
-        "data_ov076_020d1ae4": "0x20d1ae4"
+        "func_ov075_020cde04": "0x20cde05",
+        "data_ov075_020d1674": "0x20d1674",
+        "data_ov075_020d1868": "0x20d1868",
+        "data_ov075_020d188c": "0x20d188c",
+        "data_ov075_020d18a0": "0x20d18a0",
+        "data_ov075_020d1ae4": "0x20d1ae4"
       }
     },
     {
@@ -121589,7 +121589,7 @@
       "bindings": {
         "func_ov039_020bc1bc": "0x20bc1bc",
         "AcquireRecordSlot_02051d3c": "0x2051d3d",
-        "func_ov076_020c9dd0": "0x20c9dd1",
+        "func_ov077_020c9dd0": "0x20c9dd1",
         "QueueSoundCommandForArc_0204d670": "0x204d671",
         "func_0204d8b8": "0x204d8b8",
         "G2D_InitializeLinearCanvas_02017a2c": "0x2017a2c",
@@ -121606,22 +121606,22 @@
         "func_ov027_020b95e4": "0x20b95e4",
         "func_ov027_020b96a0": "0x20b96a0",
         "func_ov027_020b91c8": "0x20b91c8",
-        "func_ov034_020bde84": "0x20bde85",
+        "func_ov039_020bde84": "0x20bde85",
         "func_0202c478": "0x202c478",
         "GetBgDataFromArchive_0202b554": "0x202b555",
         "NNSi_FndAllocFromDefaultHeap_0202a178": "0x202a178",
         "func_01ff8ad8": "0x1ff8ad8",
-        "func_ov076_020c81d8": "0x20c81d9",
+        "func_ov077_020c81d8": "0x20c81d9",
         "NNSi_FndFreeFromDefaultHeap_0202a1c4": "0x202a1c4",
         "func_0202c690": "0x202c690",
-        "func_ov076_020c66cc": "0x20c66cd",
+        "func_ov077_020c66cc": "0x20c66cd",
         "InitPanelModel_020c9c78": "0x20c9c79",
-        "func_ov076_020c6c48": "0x20c6c49",
-        "data_ov076_020ca150": "0x20ca150",
-        "data_ov076_020ca304": "0x20ca304",
-        "data_ov076_020ca328": "0x20ca328",
-        "data_ov076_020ca33c": "0x20ca33c",
-        "data_ov076_020ca38c": "0x20ca38c"
+        "func_ov077_020c6c48": "0x20c6c49",
+        "data_ov077_020ca150": "0x20ca150",
+        "data_ov077_020ca304": "0x20ca304",
+        "data_ov077_020ca328": "0x20ca328",
+        "data_ov077_020ca33c": "0x20ca33c",
+        "data_ov077_020ca38c": "0x20ca38c"
       }
     },
     {
@@ -121640,10 +121640,10 @@
       "source": "src/ov075/unclassified_helpers/func_ov075_020ceab0.c",
       "source_symbol": "func_ov075_020ceab0",
       "bindings": {
-        "func_ov077_020ce9ac": "0x20ce9ad",
-        "func_ov077_020ce588": "0x20ce589",
-        "func_ov077_020ce440": "0x20ce441",
-        "func_ov077_020ce578": "0x20ce579"
+        "func_ov075_020ce9ac": "0x20ce9ad",
+        "func_ov075_020ce588": "0x20ce589",
+        "func_ov075_020ce440": "0x20ce441",
+        "func_ov075_020ce578": "0x20ce579"
       }
     },
     {
@@ -121662,10 +121662,10 @@
       "source": "src/ov075/unclassified_helpers/func_ov075_020ceacc.c",
       "source_symbol": "func_ov075_020ceacc",
       "bindings": {
-        "func_ov077_020ce9ac": "0x20ce9ad",
-        "func_ov077_020ce8e8": "0x20ce8e9",
-        "func_ov077_020ce5c4": "0x20ce5c5",
-        "func_ov077_020ce578": "0x20ce579"
+        "func_ov075_020ce9ac": "0x20ce9ad",
+        "func_ov075_020ce8e8": "0x20ce8e9",
+        "func_ov075_020ce5c4": "0x20ce5c5",
+        "func_ov075_020ce578": "0x20ce579"
       }
     },
     {
@@ -121684,10 +121684,10 @@
       "source": "src/ov076/unclassified_helpers/func_ov076_020ca8c0.c",
       "source_symbol": "func_ov076_020ca8c0",
       "bindings": {
-        "func_ov077_020ca7bc": "0x20ca7bd",
-        "func_ov077_020ca398": "0x20ca399",
-        "func_ov077_020ca250": "0x20ca251",
-        "func_ov077_020ca388": "0x20ca389"
+        "func_ov076_020ca7bc": "0x20ca7bd",
+        "func_ov076_020ca398": "0x20ca399",
+        "func_ov076_020ca250": "0x20ca251",
+        "func_ov076_020ca388": "0x20ca389"
       }
     },
     {
@@ -121706,10 +121706,10 @@
       "source": "src/ov076/unclassified_helpers/func_ov076_020ca8dc.c",
       "source_symbol": "func_ov076_020ca8dc",
       "bindings": {
-        "func_ov077_020ca7bc": "0x20ca7bd",
-        "func_ov077_020ca6f8": "0x20ca6f9",
-        "func_ov077_020ca3d4": "0x20ca3d5",
-        "func_ov077_020ca388": "0x20ca389"
+        "func_ov076_020ca7bc": "0x20ca7bd",
+        "func_ov076_020ca6f8": "0x20ca6f9",
+        "func_ov076_020ca3d4": "0x20ca3d5",
+        "func_ov076_020ca388": "0x20ca389"
       }
     },
     {
@@ -121850,7 +121850,7 @@
         "G2_GetBG1CharPtr_020070cc": "0x20070cc",
         "func_01ff878c": "0x1ff878c",
         "func_ov027_020b8c94": "0x20b8c94",
-        "data_ov077_020d1ae4": "0x20d1ae4"
+        "data_ov075_020d1ae4": "0x20d1ae4"
       }
     },
     {
@@ -121873,7 +121873,7 @@
         "G2_GetBG1CharPtr_020070cc": "0x20070cc",
         "func_01ff878c": "0x1ff878c",
         "func_ov027_020b8c94": "0x20b8c94",
-        "data_ov077_020cd3ec": "0x20cd3ec"
+        "data_ov076_020cd3ec": "0x20cd3ec"
       }
     },
     {
@@ -121909,7 +121909,7 @@
       "source": "src/ov075/unclassified_helpers/func_ov075_020cf1e4.c",
       "source_symbol": "func_ov075_020cf1e4",
       "bindings": {
-        "func_ov077_020cf17c": "0x20cf17d"
+        "func_ov075_020cf17c": "0x20cf17d"
       }
     },
     {
@@ -121928,7 +121928,7 @@
       "source": "src/ov076/unclassified_helpers/func_ov076_020cb134.c",
       "source_symbol": "func_ov076_020cb134",
       "bindings": {
-        "func_ov077_020cb0cc": "0x20cb0cd"
+        "func_ov076_020cb0cc": "0x20cb0cd"
       }
     },
     {
@@ -123393,7 +123393,7 @@
       "mode": "arm",
       "bindings": {
         "PlaySoundEffect_0204d924": "0x204d924",
-        "_data_ov015_02074ce0": "0x2074ce0"
+        "data_ov013_02074ce0": "0x2074ce0"
       },
       "behavior": "A C helper sharing the donor control flow with different constants or field offsets; gameplay purpose unreviewed.",
       "evidence": "Adapted from verified ov015:func_ov015_02072718; rebuilt C matches all 60 bytes.",
@@ -123413,7 +123413,7 @@
       "mode": "arm",
       "bindings": {
         "PlaySoundEffect_0204d924": "0x204d924",
-        "_data_ov015_02074ce0": "0x2074ce0"
+        "data_ov013_02074ce0": "0x2074ce0"
       },
       "behavior": "A C helper sharing the donor control flow with different constants or field offsets; gameplay purpose unreviewed.",
       "evidence": "Adapted from verified ov015:func_ov015_02072718; rebuilt C matches all 60 bytes.",
@@ -123729,7 +123729,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "data_ov003_020b7d80": "0x20b7d80"
+        "data_ov022_020b7d80": "0x20b7d80"
       },
       "behavior": "A C helper sharing the donor control flow with different constants or field offsets; gameplay purpose unreviewed.",
       "evidence": "Adapted from verified ov003:func_ov003_02064008; rebuilt C matches all 32 bytes.",
@@ -123768,8 +123768,8 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "data_ov001_020b7760": "0x20b7760",
-        "data_ov033_020b72e8": "0x20b72e9"
+        "data_ov025_020b7760": "0x20b7760",
+        "func_ov025_020b72e8": "0x20b72e9"
       },
       "behavior": "A C helper sharing the donor control flow with different constants or field offsets; gameplay purpose unreviewed.",
       "evidence": "Adapted from verified ov001:func_ov001_02062bf4; rebuilt C matches all 24 bytes.",
@@ -123788,8 +123788,8 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "data_ov001_020b7760": "0x20b7760",
-        "data_ov033_020b74f0": "0x20b74f1"
+        "data_ov025_020b7760": "0x20b7760",
+        "func_ov025_020b74f0": "0x20b74f1"
       },
       "behavior": "A C helper sharing the donor control flow with different constants or field offsets; gameplay purpose unreviewed.",
       "evidence": "Adapted from verified ov001:func_ov001_02062bf4; rebuilt C matches all 24 bytes.",
@@ -123808,8 +123808,8 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "data_ov001_020b7760": "0x20b7760",
-        "data_ov033_020b74d8": "0x20b74d9"
+        "data_ov025_020b7760": "0x20b7760",
+        "func_ov025_020b74d8": "0x20b74d9"
       },
       "behavior": "A C helper sharing the donor control flow with different constants or field offsets; gameplay purpose unreviewed.",
       "evidence": "Adapted from verified ov001:func_ov001_02062bf4; rebuilt C matches all 24 bytes.",
@@ -124010,8 +124010,8 @@
       "mode": "thumb",
       "bindings": {
         "NNSi_FndAllocFromDefaultHeap_0202a178": "0x202a178",
-        "func_ov059_020d21f4": "0x20d21f5",
-        "func_ov059_020ccae8": "0x20ccae9"
+        "func_ov053_020d21f4": "0x20d21f5",
+        "func_ov052_020ccae8": "0x20ccae9"
       },
       "behavior": "A C helper sharing the donor control flow with different constants or field offsets; gameplay purpose unreviewed.",
       "evidence": "Adapted from verified ov059:func_ov059_020c7a48; rebuilt C matches all 40 bytes.",
@@ -124031,8 +124031,8 @@
       "mode": "thumb",
       "bindings": {
         "NNSi_FndAllocFromDefaultHeap_0202a178": "0x202a178",
-        "func_ov059_020d21f4": "0x20d21f5",
-        "func_ov059_020ccae8": "0x20ccae9"
+        "func_ov054_020d21f4": "0x20d21f5",
+        "func_ov052_020ccae8": "0x20ccae9"
       },
       "behavior": "A C helper sharing the donor control flow with different constants or field offsets; gameplay purpose unreviewed.",
       "evidence": "Adapted from verified ov059:func_ov059_020c7a48; rebuilt C matches all 40 bytes.",
@@ -124052,8 +124052,8 @@
       "mode": "thumb",
       "bindings": {
         "NNSi_FndAllocFromDefaultHeap_0202a178": "0x202a178",
-        "func_ov059_020d3734": "0x20d3735",
-        "func_ov059_020ccae8": "0x20ccae9"
+        "func_ov055_020d3734": "0x20d3735",
+        "func_ov052_020ccae8": "0x20ccae9"
       },
       "behavior": "A C helper sharing the donor control flow with different constants or field offsets; gameplay purpose unreviewed.",
       "evidence": "Adapted from verified ov059:func_ov059_020c7a48; rebuilt C matches all 40 bytes.",
@@ -124073,8 +124073,8 @@
       "mode": "thumb",
       "bindings": {
         "NNSi_FndAllocFromDefaultHeap_0202a178": "0x202a178",
-        "func_ov059_020d3f34": "0x20d3f35",
-        "func_ov059_020ccae8": "0x20ccae9"
+        "func_ov057_020d3f34": "0x20d3f35",
+        "func_ov052_020ccae8": "0x20ccae9"
       },
       "behavior": "A C helper sharing the donor control flow with different constants or field offsets; gameplay purpose unreviewed.",
       "evidence": "Adapted from verified ov059:func_ov059_020c7a48; rebuilt C matches all 40 bytes.",
@@ -124112,8 +124112,8 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "data_ov001_020cffa4": "0x20cffa4",
-        "data_ov033_020cfd1c": "0x20cfd1d"
+        "data_ov059_020cffa4": "0x20cffa4",
+        "func_ov059_020cfd1c": "0x20cfd1d"
       },
       "behavior": "A C helper sharing the donor control flow with different constants or field offsets; gameplay purpose unreviewed.",
       "evidence": "Adapted from verified ov001:func_ov001_02062bf4; rebuilt C matches all 24 bytes.",
@@ -124148,7 +124148,7 @@
       "mode": "arm",
       "bindings": {
         "Msg_OpenContainerAndReadHeader_0202cc6c": "0x202cc6c",
-        "data_ov101_020c2a24": "0x20c2a24"
+        "data_ov091_020c2a24": "0x20c2a24"
       },
       "module": "ov091",
       "symbol": "func_ov091_020bf194",
@@ -124167,7 +124167,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "data_ov036_020c373c": "0x20c373c",
+        "data_ov091_020c373c": "0x20c373c",
         "func_020c2794": "0x20c2794"
       },
       "module": "ov091",
@@ -124192,11 +124192,11 @@
       "mode": "arm",
       "bindings": {
         "func_ov039_020bca00": "0x20bca00",
-        "func_ov091_020c317c": "0x20c317c",
+        "func_ov093_020c317c": "0x20c317c",
         "func_0204d924": "0x204d924",
-        "func_ov091_020c3bc4": "0x20c3bc4",
+        "func_ov093_020c3bc4": "0x20c3bc4",
         "_data_02060500": "0x2060500",
-        "_data_ov091_020c50e4": "0x20c50e4"
+        "data_ov093_020c50e4": "0x20c50e4"
       },
       "behavior": "A C helper sharing the donor control flow with different constants or field offsets; gameplay purpose unreviewed.",
       "evidence": "Adapted from verified ov091:func_ov091_020c2064; rebuilt C matches all 120 bytes.",
@@ -124211,7 +124211,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "data_ov036_020c50e4": "0x20c50e4",
+        "data_ov093_020c50e4": "0x20c50e4",
         "func_020c3bd4": "0x20c3bd4"
       },
       "module": "ov093",
@@ -124232,7 +124232,7 @@
       "mode": "arm",
       "bindings": {
         "Msg_OpenContainerAndReadHeader_0202cc6c": "0x202cc6c",
-        "data_ov101_020c1dc0": "0x20c1dc0"
+        "data_ov097_020c1dc0": "0x20c1dc0"
       },
       "module": "ov097",
       "symbol": "func_ov097_020bf6a8",
@@ -124298,7 +124298,7 @@
       "mode": "arm",
       "bindings": {
         "Msg_OpenContainerAndReadHeader_0202cc6c": "0x202cc6c",
-        "data_ov101_020c04a0": "0x20c04a0"
+        "data_ov103_020c04a0": "0x20c04a0"
       },
       "module": "ov103",
       "symbol": "func_ov103_020beef4",
@@ -125765,11 +125765,11 @@
       "source": "src/ov076/reviewed_helpers/func_ov076_020ca624.c",
       "source_symbol": "func_ov076_020ca624",
       "bindings": {
-        "func_ov075_020ca510": "0x20ca511",
+        "func_ov076_020ca510": "0x20ca511",
         "func_ov001_02063a80": "0x2063a81",
-        "func_ov075_020ca610": "0x20ca611",
-        "func_ov075_020ca608": "0x20ca609",
-        "func_ov075_020ca540": "0x20ca541"
+        "func_ov076_020ca610": "0x20ca611",
+        "func_ov076_020ca608": "0x20ca609",
+        "func_ov076_020ca540": "0x20ca541"
       }
     },
     {
@@ -125788,11 +125788,11 @@
       "source": "src/ov077/reviewed_helpers/func_ov077_020c7658.c",
       "source_symbol": "func_ov077_020c7658",
       "bindings": {
-        "func_ov075_020c7544": "0x20c7545",
+        "func_ov077_020c7544": "0x20c7545",
         "func_ov001_02063a80": "0x2063a81",
-        "func_ov075_020c7644": "0x20c7645",
-        "func_ov075_020c763c": "0x20c763d",
-        "func_ov075_020c7574": "0x20c7575"
+        "func_ov077_020c7644": "0x20c7645",
+        "func_ov077_020c763c": "0x20c763d",
+        "func_ov077_020c7574": "0x20c7575"
       }
     },
     {
@@ -127053,7 +127053,7 @@
       "bindings": {
         "updateMovieStreamLeadTime_02064e2c": "0x2064e2c",
         "IsMovieStreamReady_02064fd8": "0x2064fd8",
-        "func_ov022_02064ec4": "0x2064ec4"
+        "func_ov003_02064ec4": "0x2064ec4"
       }
     },
     {
@@ -127131,7 +127131,7 @@
       "bindings": {
         "func_01ff88c4": "0x1ff88c4",
         "func_01ff8684": "0x1ff8684",
-        "data_ov077_020d1684": "0x20d1684"
+        "data_ov075_020d1684": "0x20d1684"
       }
     },
     {
@@ -127152,7 +127152,7 @@
       "bindings": {
         "func_01ff88c4": "0x1ff88c4",
         "func_01ff8684": "0x1ff8684",
-        "data_ov077_020cd130": "0x20cd130"
+        "data_ov076_020cd130": "0x20cd130"
       }
     },
     {
@@ -131795,7 +131795,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "thumb",
       "bindings": {
-        "func_020be0c4": "0x20be0c5",
+        "func_ov039_020be0c4": "0x20be0c5",
         "func_ov039_020bca00": "0x20bca00",
         "PlaySoundEffect_0204d924": "0x204d924"
       },
@@ -144205,7 +144205,7 @@
         "func_0202a448": "0x202a448",
         "data_ov001_020a04a4": "0x20a04a4",
         "OverlayId45_0000002d": "0x2d",
-        "data_020c0800": "0x20c0800"
+        "data_ov045_020c0800": "0x20c0800"
       },
       "behavior": "Loads overlay 45 and opens the field's sub-screen layer if it is not open yet.",
       "evidence": "Rebuilt C matches all 124 bytes including relocations.",
@@ -152035,7 +152035,7 @@
       "mode": "arm",
       "bindings": {
         "func_02029f78": "0x2029f78",
-        "InitPanelState_0206c480": "0x206c480",
+        "InitPanelScene_0206c480": "0x206c480",
         "OverlayId14_0000000e": "0xe"
       },
       "behavior": "Loads overlay 14 and initializes its panel state.",
@@ -152078,7 +152078,7 @@
       "mode": "arm",
       "bindings": {
         "func_02029f78": "0x2029f78",
-        "InitPanelState_0206c480": "0x206c480",
+        "InitPanelScene_0206c480": "0x206c480",
         "OverlayId13_0000000d": "0xd"
       },
       "behavior": "Loads overlay 13 and initializes its panel state.",
@@ -158217,7 +158217,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "SpawnDropsPerTenUnits_0206671c": "0x206671c",
+        "UpdateMenuTouch_0206671c": "0x206671c",
         "IsGlobalBit0Set_020632ac": "0x20632ac",
         "IsButtonBPressed_020632c8": "0x20632c8",
         "GetMenuTouchPressed_02066b84": "0x2066b84",
@@ -159987,7 +159987,7 @@
       "mode": "thumb",
       "bindings": {
         "func_ov016_020a6064": "0x20a6065",
-        "LoadMessageFiles_020bf3f0": "0x20bf3f1",
+        "StartGroupPhaseTwo_020bf3f0": "0x20bf3f1",
         "func_ov016_020a232c": "0x20a232d",
         "func_ov016_020a4a64": "0x20a4a65"
       },
@@ -169340,7 +169340,7 @@
         "Session_Exists_02063a24": "0x2063a25",
         "func_ov001_02063a38": "0x2063a39",
         "func_ov001_0209cc6c": "0x209cc6d",
-        "AllocateListEntry_020bc6b0": "0x20bc6b1"
+        "NotifyFlaggedActor_020bc6b0": "0x20bc6b1"
       },
       "behavior": "Spawns an object kind at a script-supplied position using the mode-specific spawner.",
       "evidence": "Rebuilt C matches all 164 bytes including relocations.",
@@ -178487,7 +178487,7 @@
       "bindings": {
         "func_ov029_020ba86c": "0x20ba86c",
         "func_ov029_020ba84c": "0x20ba84c",
-        "data_ov037_020bab78": "0x20bab78",
+        "data_ov029_020bab78": "0x20bab78",
         "data_ov029_020baba0": "0x20baba0"
       },
       "behavior": "Runs scene state handlers until none requests a rerun, then applies pending scale and screen updates.",
@@ -191890,7 +191890,7 @@
       "bindings": {
         "func_ov001_0206db78": "0x206db79",
         "func_ov001_020645c8": "0x20645c9",
-        "BuildSlot3HitSphere_020cbff8": "0x20cbff9"
+        "Actor_ChangeState_020cbff8": "0x20cbff9"
       },
       "behavior": "Builds the slot 3 hit sphere, first triggering cue 0x3520 when actor flag 0x40 is set.",
       "evidence": "Rebuilt C matches all 76 bytes including relocations.",
@@ -192224,7 +192224,7 @@
         "RollHitEffect_020a78b0": "0x20a78b1",
         "func_ov021_020a766c": "0x20a766d",
         "AddClampedHealth_020a75ec": "0x20a75ed",
-        "IsMoviePlaybackIdle_020a78fc": "0x20a78fd",
+        "TryApplyStatusEffect_020a78fc": "0x20a78fd",
         "func_ov059_020cd224": "0x20cd225",
         "random_next_scaled_0202aa04": "0x202aa04",
         "GetCameraOrbitOffset_020af8d4": "0x20af8d5",
@@ -194757,7 +194757,7 @@
         "func_01ff8740": "0x1ff8740",
         "G2S_GetBG2ScrPtr_02006f0c": "0x2006f0c",
         "G2S_GetBG3ScrPtr_02007004": "0x2007004",
-        "StartCurrentAreaEvents_020bc55c": "0x20bc55c",
+        "LoadSlotSubBgImage_020bc55c": "0x20bc55c",
         "FlushBufferAndRunCallback_0200153c": "0x200153d",
         "UpdateScreenWidgetLayer_020bc1e4": "0x20bc1e4",
         "FillBackgroundLayerRect_02001a60": "0x2001a61",
@@ -196128,7 +196128,7 @@
         "func_ov001_020645e8": "0x20645e9",
         "SetupAllSelectionRecords_0204f85c": "0x204f85c",
         "func_0204fba0": "0x204fba0",
-        "func_ov045_020be6a0": "0x20be6a1",
+        "func_ov039_020be6a0": "0x20be6a1",
         "NNS_GfdResetFrmTexVramState_0201391c": "0x201391c",
         "func_02013d74": "0x2013d74",
         "data_0205fe0c": "0x205fe0c",
@@ -197820,7 +197820,7 @@
         "ZeroHalfThenFree_0202cd78": "0x202cd78",
         "SlotMenu_ReleaseSlotObjects_020c68dc": "0x20c68dd",
         "SlotMenu_ReleaseSprites_020c6c7c": "0x20c6c7d",
-        "func_ov045_020be6a0": "0x20be6a1",
+        "func_ov039_020be6a0": "0x20be6a1",
         "NNS_GfdResetFrmTexVramState_0201391c": "0x201391c",
         "func_02013d74": "0x2013d74",
         "SetStateFlagBits_020bc688": "0x20bc688",
@@ -198425,7 +198425,7 @@
         "SetStateFlagBits_020bc688": "0x20bc688",
         "SetNavigationElementsVisible_020ccd30": "0x20ccd31",
         "SetContainerElementVisible_020ccce8": "0x20ccce9",
-        "SetupStageParams_020bdf10": "0x20bdf11",
+        "SetupScrollList_020bdf10": "0x20bdf11",
         "CallStateWidget_020bc14c": "0x20bc14c",
         "data_ov076_020cd35c": "0x20cd35c",
         "data_0205fe0c": "0x205fe0c"
@@ -198755,8 +198755,8 @@
         "AcquireRecordSlot_02051d3c": "0x2051d3d",
         "MenuPanel_Create_020cbccc": "0x20cbccd",
         "func_ov039_020bc1bc": "0x20bc1bc",
-        "func_ov034_020bde84": "0x20bde85",
-        "ScriptCmd_ResetScreenLayer_020be0c4": "0x20be0c5",
+        "func_ov039_020bde84": "0x20bde85",
+        "UpdateScrollListInput_020be0c4": "0x20be0c5",
         "SetStateFlagBits_020bc688": "0x20bc688",
         "IsGlobalPackedBitSet_02027304": "0x2027305",
         "SlotMenu_BuildSlotMasks_020c4260": "0x20c4261",
@@ -198794,7 +198794,7 @@
         "PlaySoundEffect_0204d924": "0x204d924",
         "func_ov039_020bc0d4": "0x20bc0d4",
         "func_ov039_020bc1bc": "0x20bc1bc",
-        "ScriptCmd_ResetScreenLayer_020be0c4": "0x20be0c5",
+        "UpdateScrollListInput_020be0c4": "0x20be0c5",
         "RefreshScrollListLayout_020be138": "0x20be139",
         "SlotMenu_ShowSlotHint_020c827c": "0x20c827d",
         "data_02060500": "0x2060500",
@@ -199201,7 +199201,7 @@
         "ReleaseScreenResources_020c90bc": "0x20c90bd",
         "ZeroHalfThenFree_0202cd78": "0x202cd78",
         "ReleaseScreenSprites_020c5270": "0x20c5271",
-        "func_ov045_020be6a0": "0x20be6a1",
+        "func_ov039_020be6a0": "0x20be6a1",
         "NNS_GfdResetFrmTexVramState_0201391c": "0x201391c",
         "func_02013d74": "0x2013d74",
         "FillSelectionRecordFromGroup_0204f8dc": "0x204f8dc",
@@ -199557,7 +199557,7 @@
         "SetStateFlagBits_020bc688": "0x20bc688",
         "SetFlagGatedElementsVisible_020c9d7c": "0x20c9d7d",
         "SetContainerElementVisible_020c9d1c": "0x20c9d1d",
-        "SetupStageParams_020bdf10": "0x20bdf11",
+        "SetupScrollList_020bdf10": "0x20bdf11",
         "CallStateWidget_020bc14c": "0x20bc14c",
         "data_ov077_020ca2f8": "0x20ca2f8",
         "data_0205fe0c": "0x205fe0c"
@@ -200110,7 +200110,7 @@
         "ReleaseRecordManager_02051cdc": "0x2051cdd",
         "FreePointerIfSet_020ba294": "0x20ba295",
         "ZeroHalfThenFree_0202cd78": "0x202cd78",
-        "func_ov045_020be6a0": "0x20be6a1",
+        "func_ov039_020be6a0": "0x20be6a1",
         "NNS_GfdResetFrmTexVramState_0201391c": "0x201391c",
         "func_02013d74": "0x2013d74",
         "data_ov078_020c51c0": "0x20c51c0"
@@ -201653,8 +201653,8 @@
       "bindings": {
         "func_ov039_020bc1cc": "0x20bc1cc",
         "func_ov081_020c5bd8": "0x20c5bd9",
-        "func_ov034_020bde84": "0x20bde85",
-        "ScriptCmd_ResetScreenLayer_020be0c4": "0x20be0c5",
+        "func_ov039_020bde84": "0x20bde85",
+        "UpdateScrollListInput_020be0c4": "0x20be0c5",
         "func_ov082_020beb48": "0x20beb48",
         "func_ov081_020c4db4": "0x20c4db5",
         "data_020bf6c0": "0x20bf6c0"
@@ -201801,7 +201801,7 @@
         "DrawEntryRowFrames_020bf260": "0x20bf260",
         "GetSlotEntry_020c5438": "0x20c5439",
         "func_ov039_020bca00": "0x20bca00",
-        "ScriptCmd_ResetScreenLayer_020be0c4": "0x20be0c5",
+        "UpdateScrollListInput_020be0c4": "0x20be0c5",
         "func_ov082_020bf448": "0x20bf448",
         "func_ov081_020c5c0c": "0x20c5c0d",
         "func_ov082_020bef08": "0x20bef08",
@@ -202117,7 +202117,7 @@
       "bindings": {
         "func_ov087_020c7c18": "0x20c7c18",
         "IsStatePhaseActive_020bca60": "0x20bca60",
-        "GetCameraToTargetDistance_020bca30": "0x20bca30",
+        "IsStatePhase4_020bca30": "0x20bca30",
         "CopySourceBlock_020b9f7c": "0x20b9f7d",
         "PlaySoundEffect_0204d924": "0x204d924",
         "func_ov086_020c080c": "0x20c080c"
@@ -203829,7 +203829,7 @@
         "func_02036230": "0x2036230",
         "func_020351b8": "0x20351b8",
         "addScaledVector_020301ac": "0x20301ac",
-        "data_ov020_020a5df8": "0x20a5df8"
+        "data_ov017_020a5df8": "0x20a5df8"
       }
     },
     {
@@ -203882,8 +203882,8 @@
       "source": "src/ov025/status_menu/func_ov025_020b65c4.c",
       "source_symbol": "func_ov025_020b65c4",
       "bindings": {
-        "func_ov073_020b63d0": "0x20b63d1",
-        "func_ov073_020b6518": "0x20b6519",
+        "func_ov025_020b63d0": "0x20b63d1",
+        "func_ov025_020b6518": "0x20b6519",
         "RefreshListRowColors_020b634c": "0x20b634d"
       }
     },
@@ -203903,8 +203903,8 @@
       "source": "src/ov025/status_menu/func_ov025_020b6830.c",
       "source_symbol": "func_ov025_020b6830",
       "bindings": {
-        "func_ov073_020b6518": "0x20b6519",
-        "func_ov073_020b63d0": "0x20b63d1",
+        "func_ov025_020b6518": "0x20b6519",
+        "func_ov025_020b63d0": "0x20b63d1",
         "RefreshListRowColors_020b634c": "0x20b634d"
       }
     },
@@ -203987,7 +203987,7 @@
         "MI_Copy36B_01ff87c4": "0x1ff87c4",
         "FlushGeometryState_02019230": "0x2019230",
         "QueueOrSendGeometryCommand_01ffa37c": "0x1ffa37c",
-        "data_ov075_020be8e0": "0x20be8e0",
+        "data_ov034_020be8e0": "0x20be8e0",
         "data_0205a9b8": "0x205a9b8",
         "data_0205a9a4": "0x205a9a4"
       }
@@ -204013,7 +204013,7 @@
         "MI_Copy36B_01ff87c4": "0x1ff87c4",
         "FlushGeometryState_02019230": "0x2019230",
         "QueueOrSendGeometryCommand_01ffa37c": "0x1ffa37c",
-        "data_ov075_020ca24c": "0x20ca24c",
+        "data_ov077_020ca24c": "0x20ca24c",
         "data_0205a9b8": "0x205a9b8",
         "data_0205a9a4": "0x205a9a4"
       }
@@ -204034,11 +204034,11 @@
       "source": "src/ov075/unclassified_helpers/func_ov075_020ce8e8.c",
       "source_symbol": "func_ov075_020ce8e8",
       "bindings": {
-        "func_ov076_020ce814": "0x20ce815",
+        "func_ov075_020ce814": "0x20ce815",
         "DecrementByteCounter_02029370": "0x2029371",
         "GetByteCounterOrDefault_020291cc": "0x20291cd",
         "func_ov073_020c1eb4": "0x20c1eb5",
-        "func_ov076_020ceae8": "0x20ceae9",
+        "func_ov075_020ceae8": "0x20ceae9",
         "data_0205fe0c": "0x205fe0c"
       }
     },
@@ -204107,7 +204107,7 @@
         "MI_Copy36B_01ff87c4": "0x1ff87c4",
         "FlushGeometryState_02019230": "0x2019230",
         "QueueOrSendGeometryCommand_01ffa37c": "0x1ffa37c",
-        "data_ov076_020d1698": "0x20d1698",
+        "data_ov075_020d1698": "0x20d1698",
         "data_0205a9b8": "0x205a9b8",
         "data_0205a9a4": "0x205a9a4"
       }
@@ -204143,15 +204143,15 @@
         "SetupScrollList_020bdf10": "0x20bdf11",
         "RefreshScrollListLayout_020be138": "0x20be139",
         "InvokeForChannelOrBoth_0200110c": "0x200110c",
-        "func_ov076_020cdf88": "0x20cdf89",
+        "func_ov075_020cdf88": "0x20cdf89",
         "MIi_CpuCopy32_01ff8710": "0x1ff8710",
         "func_ov027_020b91c8": "0x20b91c8",
         "func_ov027_020b9360": "0x20b9360",
         "SetPackedBit": "0x202d44c",
         "PlaySoundEffect_0204d924": "0x204d924",
-        "data_ov076_020d1708": "0x20d1708",
-        "data_ov076_020d185c": "0x20d185c",
-        "func_ov076_020cee84": "0x20cee85",
+        "data_ov075_020d1708": "0x20d1708",
+        "data_ov075_020d185c": "0x20d185c",
+        "func_ov075_020cee84": "0x20cee85",
         "data_02060500": "0x2060500",
         "data_0205fe0c": "0x205fe0c"
       }
@@ -210348,7 +210348,7 @@
       "compiler": "mwccarm-4.0-1036",
       "mode": "arm",
       "bindings": {
-        "SpawnDropsPerTenUnits_0206671c": "0x206671c",
+        "UpdateMenuTouch_0206671c": "0x206671c",
         "PlaySoundEffect_0204d924": "0x204d924",
         "func_ov015_0206f310": "0x206f310",
         "func_ov015_0206f688": "0x206f688",
@@ -211538,7 +211538,7 @@
         "PlaySoundEffect_0204d924": "0x204d924",
         "func_ov013_020716e4": "0x20716e4",
         "IsButtonYPressed_02063300": "0x2063300",
-        "SpawnDropsPerTenUnits_0206671c": "0x206671c",
+        "UpdateMenuTouch_0206671c": "0x206671c",
         "func_ov013_02070ce8": "0x2070ce8",
         "GetMenuTouchHeld_02066b2c": "0x2066b2c",
         "GetMenuCursorPosition_02066bdc": "0x2066bdc",
@@ -213823,7 +213823,7 @@
         "GetMenuItemValue_0206802c": "0x206802d",
         "SetCachedSoundParams_0204dcec": "0x204dcec",
         "InvokeListNodeCallbacks_0207eff0": "0x207eff1",
-        "SetSlotConfigFlag38_02067870": "0x2067871",
+        "QueueAreaSoundArchives_02067870": "0x2067871",
         "func_ov001_020681d4": "0x20681d5",
         "func_ov001_020681c4": "0x20681c5",
         "func_ov001_0207b0c0": "0x207b0c1",
@@ -219572,7 +219572,7 @@
         "_ll_udiv": "0x2023d54",
         "SetWidgetDigitDisplay_020be234": "0x20be235",
         "func_ov039_020be358": "0x20be359",
-        "func_ov034_020bde84": "0x20bde85",
+        "func_ov039_020bde84": "0x20bde85",
         "UpdateScreenWidgetLayer_020bc1e4": "0x20bc1e4",
         "func_ov039_020bc994": "0x20bc994",
         "func_ov039_020bc97c": "0x20bc97c",
@@ -219612,7 +219612,7 @@
         "CloseStatusScreen_020c1864": "0x20c1865",
         "GetFieldCad0_020bcb00": "0x20bcb00",
         "func_ov039_020bc810": "0x20bc810",
-        "StartCurrentAreaEvents_020bc55c": "0x20bc55c",
+        "LoadSlotSubBgImage_020bc55c": "0x20bc55c",
         "ResetStatusPageState_020beaa0": "0x20beaa1",
         "SetEntrySlotsVisible_020b9580": "0x20b9580",
         "func_ov039_020bc03c": "0x20bc03c"
@@ -219896,7 +219896,7 @@
         "ToggleSharedStateFlag_020c1d1c": "0x20c1d1d",
         "SlotMenu_IsPanelModeUnchanged_020c7188": "0x20c7189",
         "SetStateFlagBits_020bc688": "0x20bc688",
-        "SetupStageParams_020bdf10": "0x20bdf11",
+        "SetupScrollList_020bdf10": "0x20bdf11",
         "G2_GetBG1ScrPtr_02006e34": "0x2006e34",
         "MIi_CpuClearFast_01ff8740": "0x1ff8740",
         "SlotMenu_CheckPointLimit_020c544c": "0x20c544d",
@@ -220887,7 +220887,7 @@
         "CancelAndCloseMenu_020c79a4": "0x20c79a5",
         "MenuPanel_SetFilterMode_020c7210": "0x20c7211",
         "SetupScrollList_020bdf10": "0x20bdf11",
-        "ScrollList_Update_020be0c4": "0x20be0c5",
+        "UpdateScrollListInput_020be0c4": "0x20be0c5",
         "func_0204f204": "0x204f204",
         "_s32_div_f": "0x2023dbc",
         "MenuPanel_ConfirmSelection_020c79bc": "0x20c79bd",
@@ -220955,7 +220955,7 @@
         "MenuPanel_Close_020ca970": "0x20ca971",
         "MenuPanel_SetFilterMode_020ca1dc": "0x20ca1dd",
         "SetupScrollList_020bdf10": "0x20bdf11",
-        "ScrollList_HandleInput_020be0c4": "0x20be0c5",
+        "UpdateScrollListInput_020be0c4": "0x20be0c5",
         "func_0204f204": "0x204f204",
         "_s32_div_f": "0x2023dbc",
         "MenuPanel_ConfirmSelection_020ca988": "0x20ca989",
@@ -220998,7 +220998,7 @@
         "CancelItemPicker_020ceb60": "0x20ceb61",
         "SelectItemTab_020ce3cc": "0x20ce3cd",
         "SetupScrollList_020bdf10": "0x20bdf11",
-        "UpdateScrollList_020be0c4": "0x20be0c5",
+        "UpdateScrollListInput_020be0c4": "0x20be0c5",
         "func_0204f204": "0x204f204",
         "_s32_div_f": "0x2023dbc",
         "ConfirmItemPicker_020ceb78": "0x20ceb79",
@@ -223113,7 +223113,7 @@
         "SetupGridMenuDisplay_020bf084": "0x20bf084",
         "LoadMenuBackgrounds_020bf550": "0x20bf550",
         "func_ov095_020bf824": "0x20bf824",
-        "RefreshSecondaryPanelList_020c0128": "0x20c0128",
+        "func_ov095_020c0128": "0x20c0128",
         "InitGridTable_020c08e8": "0x20c08e8",
         "func_ov095_020c09f8": "0x20c09f8",
         "func_ov095_020bfa18": "0x20bfa18",
@@ -227077,8 +227077,8 @@
         "func_0204f378": "0x204f378",
         "func_0204f2e4": "0x204f2e4",
         "func_ov039_020bc318": "0x20bc318",
-        "func_ov036_020bc414": "0x20bc414",
-        "func_ov034_020bde84": "0x20bde85",
+        "func_ov039_020bc414": "0x20bc414",
+        "func_ov039_020bde84": "0x20bde85",
         "func_ov027_020b91c8": "0x20b91c8",
         "func_0202c478": "0x202c478",
         "GetBgDataFromArchive_0202b554": "0x202b555",
@@ -227089,7 +227089,7 @@
         "SumRecordTableAEntries_020521f8": "0x20521f9",
         "func_02052224": "0x2052225",
         "FilterItemsForTab_020c14c0": "0x20c14c1",
-        "SetupStageParams_020bdf10": "0x20bdf11",
+        "SetupScrollList_020bdf10": "0x20bdf11",
         "func_01ff8710": "0x1ff8710",
         "data_ov085_020c22d4": "0x20c22d4"
       },

@@ -34,11 +34,11 @@ typedef struct SaveData {
 
 extern SaveData *data_0205fe0c;
 
-extern void func_ov076_020ce814(u32 reward);
+extern void func_ov075_020ce814(u32 reward);
 extern void DecrementByteCounter_02029370(u32 index);
 extern u16 GetByteCounterOrDefault_020291cc(u32 index);
 extern void func_ov073_020c1eb4(SaveData *save, int mode);
-extern BOOL func_ov076_020ceae8(ItemListMenu *menu);
+extern BOOL func_ov075_020ceae8(ItemListMenu *menu);
 
 void func_ov075_020ce8e8(ItemListMenu *menu)
 {
@@ -47,7 +47,7 @@ void func_ov075_020ce8e8(ItemListMenu *menu)
 
     if (!menu->locked) {
         stock = menu->stocks[menu->cursorIndex];
-        func_ov076_020ce814(stock->def->reward);
+        func_ov075_020ce814(stock->def->reward);
         if (stock->total > stock->used) {
             DecrementByteCounter_02029370(stock->def->handle);
             stock->total = GetByteCounterOrDefault_020291cc(stock->def->handle);
@@ -71,5 +71,5 @@ void func_ov075_020ce8e8(ItemListMenu *menu)
         func_ov073_020c1eb4(data_0205fe0c, 0);
     }
     menu->state = 4;
-    func_ov076_020ceae8(menu);
+    func_ov075_020ceae8(menu);
 }

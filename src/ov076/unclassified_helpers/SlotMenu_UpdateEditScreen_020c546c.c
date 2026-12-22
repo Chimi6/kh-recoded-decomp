@@ -106,7 +106,7 @@ extern void *func_ov039_020bc1bc(void);
 extern BOOL func_ov039_020bc0d4(void);
 extern PadState *func_ov039_020bca00(void);
 extern void SetStateFlagBits_020bc688(u8 clearMask, u8 setBits);
-extern void SetupStageParams_020bdf10(ScrollList *list, void *layout, int mode);
+extern void SetupScrollList_020bdf10(ScrollList *list, void *layout, int mode);
 extern void ToggleSharedStateFlag_020c1d1c(int flag);
 extern void *G2_GetBG1ScrPtr_02006e34(void);
 extern void MIi_CpuClearFast_01ff8740(u32 data, void *dest, u32 size);
@@ -215,7 +215,7 @@ void SlotMenu_UpdateEditScreen_020c546c(SlotMenu *menu)
         switch (menu->panelMode) {
         case 0:
             SetStateFlagBits_020bc688(1, 0);
-            SetupStageParams_020bdf10(&menu->list, layout, 1);
+            SetupScrollList_020bdf10(&menu->list, layout, 1);
             *(vu32 *)0x04000000 = (*(vu32 *)0x04000000 & ~0x1f00) | 0x1d00;
             *(vu16 *)0x0400000a = (*(vu16 *)0x0400000a & 0x43) | 0x90;
             MIi_CpuClearFast_01ff8740(0, G2_GetBG1ScrPtr_02006e34(), 0x600);
@@ -236,7 +236,7 @@ void SlotMenu_UpdateEditScreen_020c546c(SlotMenu *menu)
             menu->retryCombine = FALSE;
             break;
         case 1:
-            SetupStageParams_020bdf10(&menu->list, layout, 0);
+            SetupScrollList_020bdf10(&menu->list, layout, 0);
             *(vu16 *)0x04000042 = 0x4000;
             *(vu16 *)0x04000046 = 0xb0c0;
             SetWindow1InsidePlane(0x18, TRUE);
@@ -292,13 +292,13 @@ void SlotMenu_UpdateEditScreen_020c546c(SlotMenu *menu)
         }
     }
     if (menu->altView == 0 && menu->panelMode == 1) {
-        SetupStageParams_020bdf10(&menu->list, layout, 0);
+        SetupScrollList_020bdf10(&menu->list, layout, 0);
     }
     if (menu->altView != 0) {
         SlotMenu_SetBgScrollMode_020c74e4(menu, menu->panelMode == 1 && menu->altView == 0, menu->list.scrollY);
         func_ov076_020c7534(menu, 0);
         if (menu->panelMode == 1) {
-            SetupStageParams_020bdf10(&menu->list, layout, 1);
+            SetupScrollList_020bdf10(&menu->list, layout, 1);
         }
     } else {
         mode = menu->panelMode;

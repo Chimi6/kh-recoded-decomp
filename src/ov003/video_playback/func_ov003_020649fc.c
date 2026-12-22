@@ -7,7 +7,7 @@ typedef struct MovieStream {
     s32 mode;
 } MovieStream;
 
-extern void func_ov022_02064980(MovieStream *stream);
+extern void func_ov003_02064980(MovieStream *stream);
 extern int advanceMovieStreamWindow_020649a8(MovieStream *stream);
 
 BOOL func_ov003_020649fc(MovieStream *stream, int event)
@@ -28,7 +28,7 @@ BOOL func_ov003_020649fc(MovieStream *stream, int event)
 
     switch (event) {
     case 1:
-        func_ov022_02064980(stream);
+        func_ov003_02064980(stream);
         break;
     case 3:
         (*counter)++;

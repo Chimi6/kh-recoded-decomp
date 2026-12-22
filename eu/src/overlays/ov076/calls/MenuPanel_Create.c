@@ -23,7 +23,7 @@
 #define func_ov027_020b95e4 ClearWidgetRecordActiveBits
 #define func_ov027_020b96a0 SetWidgetAnimationFrame
 #define func_ov027_020b91c8 SetWidgetPosition
-#define func_ov034_020bde84 InitScrollListWidgets
+#define func_ov039_020bde84 InitScrollListWidgets
 #define func_0202c478 Archive_LoadFile
 #define GetBgDataFromArchive_0202b554 GetBgDataFromArchive
 #define NNSi_FndAllocFromDefaultHeap_0202a178 NNSi_FndAllocFromDefaultHeap

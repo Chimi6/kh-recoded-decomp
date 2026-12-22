@@ -8,7 +8,7 @@ typedef struct {
 
 extern void *func_ov001_0206db78(int player);
 extern BOOL func_ov001_020645c8(u32 value);
-extern BOOL BuildSlot3HitSphere_020cbff8(HitActor *actor, void *out);
+extern BOOL Actor_ChangeState_020cbff8(HitActor *actor, void *out);
 
 BOOL Actor_BuildHitSphereWithCue_020c79d8(HitActor *actor, void *out)
 {
@@ -16,5 +16,5 @@ BOOL Actor_BuildHitSphereWithCue_020c79d8(HitActor *actor, void *out)
     if (actor->flags & 0x40) {
         func_ov001_020645c8(0x3520);
     }
-    return BuildSlot3HitSphere_020cbff8(actor, out);
+    return Actor_ChangeState_020cbff8(actor, out);
 }

@@ -68,7 +68,7 @@ extern BOOL IsButtonBPressed_020632c8(void);
 extern BOOL IsButtonYPressed_02063300(void);
 extern BOOL PlaySoundEffect_0204d924(int seqArcNo, int index);
 extern void func_ov013_020716e4(int mode);
-extern u32 SpawnDropsPerTenUnits_0206671c(void);
+extern u32 UpdateMenuTouch_0206671c(void);
 extern void func_ov013_02070ce8(void);
 extern BOOL GetMenuTouchHeld_02066b2c(int index);
 extern void GetMenuCursorPosition_02066bdc(PanelPoint *out);
@@ -129,7 +129,7 @@ void UpdatePanelScrollState_02071b6c(void)
     }
     prevIndex = data_ov013_02074ce0->list.index;
     prevFirst = data_ov013_02074ce0->list.firstIndex;
-    keys = SpawnDropsPerTenUnits_0206671c();
+    keys = UpdateMenuTouch_0206671c();
     if (data_ov013_02074ce0->slotResults[data_ov013_02074ce0->list.index] == 1) {
         data_ov013_02074ce0->slotResults[data_ov013_02074ce0->list.index] = 2;
         func_ov013_02070ce8();

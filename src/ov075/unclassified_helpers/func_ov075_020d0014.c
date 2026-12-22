@@ -94,8 +94,8 @@ typedef struct MenuPanel {
     s32 pendingAction;
 } MenuPanel;
 
-extern const CategorySet data_ov076_020d1708[];
-extern const char data_ov076_020d185c[];
+extern const CategorySet data_ov075_020d1708[];
+extern const char data_ov075_020d185c[];
 extern u16 data_02060500;
 extern SaveData *data_0205fe0c;
 
@@ -115,8 +115,8 @@ extern void func_ov027_020b96a0(void *container, void *element, int mode);
 extern void SetupScrollList_020bdf10(ScrollList *list, void *container, BOOL enabled);
 extern void RefreshScrollListLayout_020be138(ScrollList *list, void *container);
 extern void InvokeForChannelOrBoth_0200110c(u32 irqMask, const char *name, void (*callback)(void), int channel);
-extern void func_ov076_020cee84(void);
-extern void func_ov076_020cdf88(MenuPanel *panel);
+extern void func_ov075_020cee84(void);
+extern void func_ov075_020cdf88(MenuPanel *panel);
 extern void func_ov027_020b91c8(void *container, void *element, ListPosition *pos, int mode);
 extern ListPosition *func_ov027_020b9360(void *container, void *element, ListPosition *pos, int mode);
 extern void SetPackedBit(u8 *bits, int index);
@@ -142,7 +142,7 @@ void func_ov075_020d0014(MenuPanel *panel, int owner)
     if (panel->state != 0) {
         return;
     }
-    set = &data_ov076_020d1708[owner];
+    set = &data_ov075_020d1708[owner];
     container = panel->container;
     func_ov027_020b90a4(container, 0);
     MIi_CpuClearFast_01ff8740(0, G2_GetBG1CharPtr_020070cc(), 0x5040);
@@ -179,8 +179,8 @@ void func_ov075_020d0014(MenuPanel *panel, int owner)
     panel->timer = 0;
     panel->pendingAction = 0;
     panel->inputLock = 2;
-    InvokeForChannelOrBoth_0200110c(1, data_ov076_020d185c, func_ov076_020cee84, 0);
-    func_ov076_020cdf88(panel);
+    InvokeForChannelOrBoth_0200110c(1, data_ov075_020d185c, func_ov075_020cee84, 0);
+    func_ov075_020cdf88(panel);
     data_02060500 = 0;
     panel->pad->repeat = 0;
     panel->owner = owner;

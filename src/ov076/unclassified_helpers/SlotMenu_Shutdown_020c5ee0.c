@@ -14,7 +14,7 @@ extern void MenuPanel_Destroy_020cc088(void *panel);
 extern int ZeroHalfThenFree_0202cd78(void *block);
 extern void SlotMenu_ReleaseSlotObjects_020c68dc(SlotMenu *menu);
 extern void SlotMenu_ReleaseSprites_020c6c7c(SlotMenu *menu);
-extern void func_ov045_020be6a0(void);
+extern void func_ov039_020be6a0(void);
 extern void NNS_GfdResetFrmTexVramState_0201391c(void);
 extern void func_02013d74(void);
 extern void SetStateFlagBits_020bc688(u8 clearMask, u8 setBits);
@@ -30,7 +30,7 @@ void SlotMenu_Shutdown_020c5ee0(SlotMenu *menu)
     ZeroHalfThenFree_0202cd78(menu->bufferB);
     SlotMenu_ReleaseSlotObjects_020c68dc(menu);
     SlotMenu_ReleaseSprites_020c6c7c(menu);
-    func_ov045_020be6a0();
+    func_ov039_020be6a0();
     *(vu32 *)0x04000014 = 0;
     *(vu32 *)0x04000018 = 0;
     *(vu32 *)0x0400001c = 0;

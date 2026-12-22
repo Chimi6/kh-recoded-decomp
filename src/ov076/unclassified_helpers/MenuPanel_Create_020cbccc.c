@@ -98,7 +98,7 @@ extern void func_ov027_020b96a0(void *container, void *element, int mode);
 #define func_ov027_020b96a0Narrow(a0, a1, a2) func_ov027_020b96a0(a0, a1, (u16)(a2))
 #endif
 extern void func_ov027_020b91c8(void *container, void *element, ElementPos *pos, int flag);
-extern void func_ov034_020bde84(void *cursor, void *container, int elementId, int arg3, int arg4, int arg5, int arg6,
+extern void func_ov039_020bde84(void *cursor, void *container, int elementId, int arg3, int arg4, int arg5, int arg6,
                                 int arg7, int arg8);
 extern void *func_0202c478(u32 fileId, u32 heapId);
 extern void GetBgDataFromArchive_0202b554(BgGraphicsData *out, void *archive, int screenIndex, int characterIndex,
@@ -169,7 +169,7 @@ void MenuPanel_Create_020cbccc(MenuPanel *panel, int recordIndex, int param)
     panel->recordIndex = recordIndex;
     panel->state = 0;
     panel->unk_20 = 1;
-    func_ov034_020bde84(panel->cursor, container, 0x1d, 8, 0x10, 0, 0x10, 1, 0);
+    func_ov039_020bde84(panel->cursor, container, 0x1d, 8, 0x10, 0, 0x10, 1, 0);
 
     archive = func_0202c478(ARCHIVE_FILE_ID(panel->buffer10, 2), 0xf);
     GetBgDataFromArchive_0202b554(&bgData, archive, 0, recordIndex, -1);

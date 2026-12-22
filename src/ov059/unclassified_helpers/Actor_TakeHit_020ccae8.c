@@ -27,7 +27,7 @@ extern BOOL TryGuardFrontalHit_020c91fc(Actor *actor, HitInfo *hit);
 extern void RollHitEffect_020a78b0(Actor *actor, HitInfo *hit);
 extern int func_ov021_020a766c(Actor *actor, HitInfo *hit, BOOL critical);
 extern BOOL AddClampedHealth_020a75ec(Actor *actor, int delta);
-extern void IsMoviePlaybackIdle_020a78fc(Actor *actor, HitInfo *hit);
+extern void TryApplyStatusEffect_020a78fc(Actor *actor, HitInfo *hit);
 extern void func_ov059_020cd224(Actor *actor);
 extern u32 random_next_scaled_0202aa04(u32 upperBound);
 extern VecFx32 GetCameraOrbitOffset_020af8d4(fx32 radians);
@@ -57,7 +57,7 @@ BOOL Actor_TakeHit_020ccae8(Actor *actor, HitInfo *hit)
     damage = func_ov021_020a766c(actor, hit, actor->mode == 10);
     AddClampedHealth_020a75ec(actor, (s16)-damage);
     hit->damage = damage;
-    IsMoviePlaybackIdle_020a78fc(actor, hit);
+    TryApplyStatusEffect_020a78fc(actor, hit);
     knockback = TRUE;
     if (hit->flags & 0x10) {
         knockback = FALSE;

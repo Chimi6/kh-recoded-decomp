@@ -29,7 +29,7 @@ from:0x020c3794 kind:thumb_call to:0x020c2c08 module:overlay(46)
 from:0x020c37c4 kind:thumb_call to:0x020afa40 module:overlay(21)
 from:0x020c37f0 kind:thumb_call to:0x020c0d38 module:overlay(46)
 from:0x020c383c kind:load to:0x02053438 module:main
-from:0x020c3848 kind:load to:0x020c0d39 module:overlays(34,46)
+from:0x020c3848 kind:load to:0x020c0d39 module:overlay(46)
 from:0x020c384e kind:thumb_call to:0x020c0d38 module:overlay(46)
 from:0x020c385e kind:thumb_call to:0x020c3500 module:overlay(48)
 from:0x020c3874 kind:load to:0x020c3511 module:overlay(48)

@@ -77,7 +77,7 @@ extern void func_ov001_0206a8c8(int value);
 extern void func_ov001_0206e4f0(int enable);
 extern int func_ov001_0206e690(int index);
 extern int func_ov001_020690ec(void);
-extern int func_ov000_02062c64(void);
+extern int func_ov001_02062c64(void);
 extern void func_ov001_0206e444(int enable);
 extern void func_ov001_0206c2f8(int enable);
 extern int func_ov001_020642d0(int index);
@@ -118,7 +118,7 @@ int SelectNextSessionState_02062150(void)
         session->flags.promptOpen = FALSE;
         return 10;
     }
-    if (func_ov001_020690ec() && func_ov000_02062c64()) {
+    if (func_ov001_020690ec() && func_ov001_02062c64()) {
         if (session->flags.promptOpen) {
             func_ov001_0206e444(0);
             func_ov001_0206c2f8(0);

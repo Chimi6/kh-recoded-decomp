@@ -1,4 +1,4 @@
 #define func_ov001_02062bf4 InstallSessionOv029Handlers
 #define data_ov001_020a0460 gFieldSessionWork
-#define data_ov033_020baadc InstallOv029SceneHandlers
+#define func_ov029_020baadc InstallOv029SceneHandlers
 #include "src/ov001/unclassified_helpers/func_ov001_02062bf4.c"

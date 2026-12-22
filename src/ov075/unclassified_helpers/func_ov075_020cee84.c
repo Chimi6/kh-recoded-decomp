@@ -18,7 +18,7 @@ typedef struct {
     u32 frameParity;
 } MenuWork;
 
-extern MenuWork *data_ov077_020d1ae4;
+extern MenuWork *data_ov075_020d1ae4;
 extern u32 func_01ff80d4(void);
 extern void *G2_GetBG1CharPtr_020070cc(void);
 extern void func_01ff878c(const void *src, void *dest, u32 size);
@@ -26,7 +26,7 @@ extern void func_ov027_020b8c94(TextRenderer *renderer, int mode);
 
 void func_ov075_020cee84(void)
 {
-    MenuWork *work = data_ov077_020d1ae4;
+    MenuWork *work = data_ov075_020d1ae4;
 
     if (work->isPaused != 0) {
         return;

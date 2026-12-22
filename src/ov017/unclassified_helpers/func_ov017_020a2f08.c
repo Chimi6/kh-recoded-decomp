@@ -58,7 +58,7 @@ typedef struct DropRequest {
 
 extern BOOL func_ov001_0208764c(void);
 extern s8 GetCtxModeByte_02068084(void);
-extern BOOL func_ov016_020a2bb0(FieldObject *object);
+extern BOOL func_ov017_020a2bb0(FieldObject *object);
 extern void func_ov001_02063a80(int id, int arg);
 extern u8 *func_02036240(int slot);
 extern void func_ov001_020809d0(void *anim, int animId, int arg);
@@ -93,7 +93,7 @@ int func_ov017_020a2f08(FieldObject *object, HitInfo *hit)
         }
     }
     if (hit->dropSlot == 0xff) {
-        if (func_ov016_020a2bb0(object)) {
+        if (func_ov017_020a2bb0(object)) {
             return 0x10;
         }
     } else if (object->kind != 2) {

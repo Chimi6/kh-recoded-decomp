@@ -63,9 +63,9 @@ extern int AcquireRecordSlot_02051d3c(int slot, int param);
 extern void MenuPanel_Create_020cbccc(void *panel, int owner, void (*onClose)(SlotMenu *menu));
 extern void func_ov076_020c8ef0(SlotMenu *menu);
 extern void *func_ov039_020bc1bc(void);
-extern void func_ov034_020bde84(ScrollList *list, void *layout, int elementId, int arg3, int arg4, int arg5, int arg6,
+extern void func_ov039_020bde84(ScrollList *list, void *layout, int elementId, int arg3, int arg4, int arg5, int arg6,
                                 int arg7, int arg8);
-extern void ScriptCmd_ResetScreenLayer_020be0c4(ScrollList *list, void *layout);
+extern void UpdateScrollListInput_020be0c4(ScrollList *list, void *layout);
 extern void SetStateFlagBits_020bc688(int flags, int value);
 extern BOOL IsGlobalPackedBitSet_02027304(int bitIndex);
 extern void SlotMenu_BuildSlotMasks_020c4260(SlotMenu *menu, int mode, BOOL checkRank);
@@ -106,8 +106,8 @@ BOOL SlotMenu_Init_020c45a8(SlotMenu *menu)
     menu->list.wrapDown = 1;
     menu->list.wrapUp = 1;
     menu->list.repeatEnabled = 1;
-    func_ov034_020bde84(&menu->list, layout, 0x75, 100, 0xe, 1, 0x40, 1, 0);
-    ScriptCmd_ResetScreenLayer_020be0c4(&menu->list, layout);
+    func_ov039_020bde84(&menu->list, layout, 0x75, 100, 0xe, 1, 0x40, 1, 0);
+    UpdateScrollListInput_020be0c4(&menu->list, layout);
     SetStateFlagBits_020bc688(1, 0);
     menu->column = 0;
     menu->hintMessage = -1;

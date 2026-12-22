@@ -10,7 +10,7 @@ typedef struct ScriptOperand {
 extern int ScriptVm_ReadOperandInt_02025de4(void *vm, ScriptOperand *operand);
 extern fx32 ScriptVm_ReadOperandFx32_02025df8(void *vm, ScriptOperand *operand);
 extern void *func_ov001_02087214(int tableIndex);
-extern void func_ov017_020a271c(void *table, u16 objectId, int slot, u16 packedLow, u8 packedHigh, VecFx32 *position,
+extern void func_ov020_020a271c(void *table, u16 objectId, int slot, u16 packedLow, u8 packedHigh, VecFx32 *position,
                                 s8 sizeX, s8 sizeY, s8 sizeZ, fx32 param);
 
 int func_ov020_020a1e10(void *vm, ScriptOperand *operands)
@@ -33,7 +33,7 @@ int func_ov020_020a1e10(void *vm, ScriptOperand *operands)
     sizeY = ScriptVm_ReadOperandInt_02025de4(vm, operands + 9);
     sizeZ = ScriptVm_ReadOperandInt_02025de4(vm, operands + 10);
 
-    func_ov017_020a271c(func_ov001_02087214(tableIndex), objectId, slot, packed, (u16)(packed >> 16), &position,
+    func_ov020_020a271c(func_ov001_02087214(tableIndex), objectId, slot, packed, (u16)(packed >> 16), &position,
                         sizeX, sizeY, sizeZ, param);
     return 1;
 }

@@ -25,7 +25,7 @@ extern void func_ov001_020645e8(int flagIndex);
 extern OverlaySelectionRecord *GetOverlaySelectionRecord(u32 selectionIndex);
 extern void SetupAllSelectionRecords_0204f85c(void);
 extern void func_0204fba0(void);
-extern void func_ov045_020be6a0(void);
+extern void func_ov039_020be6a0(void);
 extern void NNS_GfdResetFrmTexVramState_0201391c(void);
 extern void func_02013d74(void);
 
@@ -76,7 +76,7 @@ void ShutdownMatrixMenu_020c7de8(u8 *menu)
     }
     SetupAllSelectionRecords_0204f85c();
     func_0204fba0();
-    func_ov045_020be6a0();
+    func_ov039_020be6a0();
     *(vu32 *)0x0400001c = 0;
     *(vu16 *)0x04000060 = *(vu16 *)0x04000060 & ~0x3002;
     NNS_GfdResetFrmTexVramState_0201391c();

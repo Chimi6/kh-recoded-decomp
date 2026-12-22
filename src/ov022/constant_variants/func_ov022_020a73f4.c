@@ -5,9 +5,9 @@ typedef struct MovieScene {
     s32 fadeStep;
 } MovieScene;
 
-extern MovieScene *data_ov003_020b7d80;
+extern MovieScene *data_ov022_020b7d80;
 
 BOOL func_ov022_020a73f4(void)
 {
-    return data_ov003_020b7d80->fadeStep >= 16;
+    return data_ov022_020b7d80->fadeStep >= 16;
 }

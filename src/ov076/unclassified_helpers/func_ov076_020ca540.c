@@ -19,7 +19,7 @@ typedef struct {
     s8 worldId;
 } GameState;
 
-extern const ThresholdTable data_ov075_020cd168;
+extern const ThresholdTable data_ov076_020cd168;
 extern GameState *data_0205fe0c;
 
 extern int func_ov001_02064574(int id, int mode);
@@ -30,7 +30,7 @@ extern void SetParamHalf18_02050630(u16 value);
 extern void func_ov073_020c2ac8(void);
 
 void func_ov076_020ca540(int bonus) {
-    ThresholdTable table = data_ov075_020cd168;
+    ThresholdTable table = data_ov076_020cd168;
     int state = func_ov001_02064574(0x1a00, 2);
     if (GetCtxModeByte_02068084() == 5 && state != 2) {
         if (func_ov001_020645c8(0x3609) && func_ov001_020645c8(0x360a) && bonus > 0) {

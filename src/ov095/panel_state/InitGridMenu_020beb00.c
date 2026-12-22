@@ -50,7 +50,7 @@ extern int AcquireRecordSlot_02051d3c(int i, int param);
 extern void SetupGridMenuDisplay_020bf084(GridWork *work);
 extern void LoadMenuBackgrounds_020bf550(GridWork *work);
 extern void func_ov095_020bf824(GridWork *work);
-extern void RefreshSecondaryPanelList_020c0128(GridWork *work);
+extern void func_ov095_020c0128(GridWork *work);
 extern void InitGridTable_020c08e8(void *config, GridWork *work);
 extern void func_ov095_020c09f8(int column, int row, int value, int x, int y, GridWork *work);
 extern void func_ov095_020bfa18(int mode, GridWork *work);
@@ -99,7 +99,7 @@ BOOL InitGridMenu_020beb00(GridWork *work) {
     SetupGridMenuDisplay_020bf084(work);
     LoadMenuBackgrounds_020bf550(work);
     func_ov095_020bf824(work);
-    RefreshSecondaryPanelList_020c0128(work);
+    func_ov095_020c0128(work);
     *(GroupRowTable *)rows = data_ov095_020c1724;
     InitGridTable_020c08e8(data_ov095_020c1774, work);
     cellIndex = 0;
