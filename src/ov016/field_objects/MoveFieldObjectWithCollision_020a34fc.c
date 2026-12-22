@@ -8,6 +8,13 @@ typedef struct CollisionShape {
     s32 kind;
 } CollisionShape;
 
+/* The query reads the swept box from the shape (+0x20 delta, +0x2c box), as SweepActorMove_02097dc8's SweptShape. */
+typedef struct SweptShape {
+    CollisionShape shape;
+    VecFx32 delta;
+    s32 sweptBounds[6];
+} SweptShape;
+
 typedef struct BoxStorage {
     u8 data[0x40];
 } BoxStorage;
@@ -87,9 +94,7 @@ void MoveFieldObjectWithCollision_020a34fc(FieldObject *object, BOOL keepVelocit
 {
     QueryWorkspace workspace;
     CollisionQuery query;
-    s32 swept[6];
-    VecFx32 sweepDelta;
-    CollisionShape shape;
+    SweptShape shape;
     VecFx32 carrier;
     VecFx32 move;
     VecFx32 velocity;
@@ -126,9 +131,9 @@ void MoveFieldObjectWithCollision_020a34fc(FieldObject *object, BOOL keepVelocit
         center = object->position;
         center.y += 0xc00;
         extent = data_ov016_020a6e1c;
-        InitBoxShape_0203ad54(&shape, &box, &center, &extent, &data_02053444);
-        sweepDelta = velocity;
-        OffsetBoxByDelta_0203ac70(shape.bounds, swept, &sweepDelta);
+        InitBoxShape_0203ad54(&shape.shape, &box, &center, &extent, &data_02053444);
+        shape.delta = velocity;
+        OffsetBoxByDelta_0203ac70(shape.shape.bounds, shape.sweptBounds, &shape.delta);
         blocked = FALSE;
         CollisionQuery_Init_02034c74(&query, 0, actor, 0xf, 0, 1, &shape, &workspace, NULL);
         query.contact.arg = object;

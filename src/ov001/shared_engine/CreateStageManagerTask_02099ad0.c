@@ -11,6 +11,7 @@ extern void *func_0202a448(void *descriptor, void *userData);
 
 BOOL CreateStageManagerTask_02099ad0(void *userData)
 {
-    g_stageManager_020a0508->task = func_0202a448(data_ov001_020a0340, userData);
+    void *task = func_0202a448(data_ov001_020a0340, userData);
+    g_stageManager_020a0508->task = task;
     return TRUE;
 }

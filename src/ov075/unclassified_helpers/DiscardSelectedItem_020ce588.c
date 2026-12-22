@@ -10,8 +10,8 @@ typedef struct ItemPicker {
     u8 pad_0000[0xc];
     u8 keepRecord;
     u8 pad_000d[0x3c18 - 0xd];
-    ItemRecord *records[1];
-    u8 pad_3c1c[0x4d86 - 0x3c1c];
+    ItemRecord *records[1115];
+    u8 pad_4d84[0x4d86 - 0x4d84];
     s16 selected;
     u8 pad_4d88[0x7f9c - 0x4d88];
     int state;

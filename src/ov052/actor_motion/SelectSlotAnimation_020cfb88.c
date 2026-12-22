@@ -37,8 +37,8 @@ typedef struct {
     u8 pad_000[0xa51];
     s8 entryIndex;
     u8 pad_a52[0xb68 - 0xa52];
-    AnimSlot slots[1];
-    u8 pad_d98[0x1078 - 0xd98];
+    AnimSlot slots[2];
+    u8 pad_fc8[0x1078 - 0xfc8];
     AnimSource *source;
 } AnimActor;
 

@@ -33,8 +33,8 @@ typedef struct {
     ScrollList lists[2];
     u8 pad_0218[0xcde4 - 0x218];
     GlyphBuffer glyphBuffers[3];
-    EntryLayout layouts[1];
-    u8 pad_d21c[0xf0cc - 0xd21c];
+    EntryLayout layouts[8];
+    u8 pad_eea8[0xf0cc - 0xeea8];
     int entryCount;
 } MenuScene;
 

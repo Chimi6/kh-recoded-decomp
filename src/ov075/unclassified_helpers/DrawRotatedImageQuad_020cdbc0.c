@@ -82,7 +82,8 @@ void DrawRotatedImageQuad_020cdbc0(const ImageQuad *quad, BOOL highlighted, cons
     if (quad->y <= 0) {
         scale.y += FX32_ONE;
     }
-    MTX_RotZ33_01ff9258(&rot, data_0205356c[value = angle >> 4], data_0205356c[(0x400 - value) & 0xfff]);
+    value = angle >> 4;
+    MTX_RotZ33_01ff9258(&rot, data_0205356c[value], data_0205356c[(0x400 - value) & 0xfff]);
     func_0201931c(&scale);
     func_020192ec(&trans);
     MI_Copy36B_01ff87c4(&rot, &data_0205a9b8);

@@ -13,8 +13,8 @@ typedef struct NameEntry {
 
 typedef struct MatrixMenu {
     u8 pad_0000[0x3c18];
-    NameEntry *entries[1];
-    u8 pad_3c1c[0x4d86 - 0x3c1c];
+    NameEntry *entries[1115];
+    u8 pad_4d84[0x4d86 - 0x4d84];
     s16 selectedEntry;
     u8 pad_4d88[0x4e5c - 0x4d88];
     int messageTable[1];

@@ -7,8 +7,8 @@ typedef struct StageLink {
 
 typedef struct StageManager {
     u8 pad_00000[0x8];
-    StageLink links[1];
-    u8 pad_00010[0x18dec - 0x10];
+    StageLink links[12732];
+    u8 pad_18de8[0x18dec - 0x18de8];
     u16 linkCount;
 } StageManager;
 

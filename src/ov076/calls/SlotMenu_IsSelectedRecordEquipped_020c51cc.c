@@ -10,8 +10,8 @@ typedef struct SlotMenu {
     u8 reserved00000[0x14];
     s32 column;
     u8 reserved00018[0x3c3c - 0x18];
-    SlotMenuRow *rows[1];
-    u8 reserved03c40[0x4daa - 0x3c40];
+    SlotMenuRow *rows[1115];
+    u8 pad_4da8[0x4daa - 0x4da8];
     s16 cursorRow;
     u8 reserved04dac[0x11ee6 - 0x4dac];
     s16 slotIndex;

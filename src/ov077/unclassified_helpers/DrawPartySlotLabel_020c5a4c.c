@@ -15,8 +15,8 @@ typedef struct ItemSlotEntry {
 
 typedef struct ItemScreen {
     u8 pad_00000[0x80c];
-    ItemSlotEntry slots[1];
-    u8 pad_00818[0x12004 - 0x818];
+    ItemSlotEntry slots[5972];
+    u8 pad_11ffc[0x12004 - 0x11ffc];
     u8 panelTiles[2][0x680];
     u8 cursorTiles[2][0x800];
     u8 labelTiles[0x680];

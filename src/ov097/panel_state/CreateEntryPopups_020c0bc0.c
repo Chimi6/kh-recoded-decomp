@@ -27,8 +27,7 @@ typedef struct {
     u8 pad_0004[0x14];
     int fileBase;
     u8 pad_001c[0xce08 - 0x1c];
-    EntryLayout layouts[1];
-    u8 pad_d21c[0xeea8 - 0xd21c];
+    EntryLayout layouts[8];
     PopupEntry popups[10];
     int popupCount;
 } MenuScene;

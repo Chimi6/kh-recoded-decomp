@@ -15,8 +15,7 @@ typedef struct MatrixNode {
 typedef struct {
     u8 pad_0000[0x98];
     u8 *columns;
-    MatrixNode *nodes[1];
-    u8 pad_00a0[0x2be8 - 0xa0];
+    MatrixNode *nodes[2771];
     u8 levels[1];
 } MatrixMap;
 

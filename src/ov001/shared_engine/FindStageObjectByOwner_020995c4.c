@@ -9,8 +9,8 @@ typedef struct StageObjectRecord {
 
 typedef struct StageManager {
     u8 pad_00000[0x214];
-    StageObjectRecord records[1];
-    u8 pad_00338[0x18dea - 0x338];
+    StageObjectRecord records[347];
+    u8 pad_18de0[0x18dea - 0x18de0];
     u16 recordCount;
 } StageManager;
 

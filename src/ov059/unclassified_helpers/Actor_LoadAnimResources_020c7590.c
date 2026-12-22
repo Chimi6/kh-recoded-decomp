@@ -13,8 +13,8 @@ typedef struct Actor {
     u8 pad_0000[0x230];
     AnimHolder *anim;
     u8 pad_0234[0x76c - 0x234];
-    AnimSlot animSlots[1];
-    u8 pad_0798[0x908 - 0x798];
+    AnimSlot animSlots[9];
+    u8 pad_8f8[0x908 - 0x8f8];
     int (*mapKindToSlot)(int kind);
     u8 pad_090c[0x930 - 0x90c];
     u8 playerIndex;

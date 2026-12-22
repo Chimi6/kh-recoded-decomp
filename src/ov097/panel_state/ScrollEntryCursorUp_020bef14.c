@@ -25,8 +25,8 @@ typedef struct {
     u8 pad_008[0x180 - 0x8];
     ScrollList lists[2];
     u8 pad_218[0xce08 - 0x218];
-    EntryLayout layouts[1];
-    u8 pad_d21c[0xf064 - 0xd21c];
+    EntryLayout layouts[8];
+    u8 pad_eea8[0xf064 - 0xeea8];
     BOOL isTouchScrolling;
     s32 scrollOffsetY;
     u8 pad_f06c[0xf0c4 - 0xf06c];
