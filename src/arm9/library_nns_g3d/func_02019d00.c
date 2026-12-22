@@ -59,10 +59,6 @@ typedef enum {
 } GXMtxMode;
 int G3X_GetClipMtx(MtxFx44 * m);
 int G3X_GetVectorMtx(MtxFx33 * m);
-extern void G3_MtxMode(GXMtxMode mode);
-extern void G3_PushMtx(void);
-extern void G3_PopMtx(int num);
-extern void G3_Identity(void);
 static inline void G3_MtxMode (GXMtxMode mode)
 {
     (*( REGType32v *) (0x04000000 + 0x440)) = ((u32) ((mode) << 0)) ;
@@ -79,7 +75,6 @@ static inline void G3_Identity ()
 {
     (*( REGType32v *) (0x04000000 + 0x454)) = 0;
 }
-extern void MTX_Copy44To43(const MtxFx44 * pSrc, MtxFx43 * pDst);
 void MTX_Copy44To43_(register const MtxFx44 * pSrc, register MtxFx43 * pDst);
 static inline void MTX_Copy44To43 (const MtxFx44 * pSrc, MtxFx43 * pDst)
 {

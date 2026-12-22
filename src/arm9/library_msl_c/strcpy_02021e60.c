@@ -32,11 +32,11 @@ char *strcpy_02021e60(char *dst, const char *src)
     t &= K1;
     if (t)
         goto bytecopy;
-    --((int *)(destb));
+    destb -= sizeof(int);
 
     do {
-        *(++((int *)(destb))) = w;
-        w = *(++((int *)(fromb)));
+        *(int *)(destb += sizeof(int)) = w;
+        w = *(int *)(fromb += sizeof(int));
 
         t = w + K2;
         t &= ~w;
@@ -46,7 +46,7 @@ char *strcpy_02021e60(char *dst, const char *src)
     } while (1);
 
 adjust:
-    ++((int *)(destb));
+    destb += sizeof(int);
 bytecopy:
     if ((*destb = *fromb) == 0)
         return dst;

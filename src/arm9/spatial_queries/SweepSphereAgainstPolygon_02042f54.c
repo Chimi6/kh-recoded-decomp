@@ -35,6 +35,12 @@ typedef struct SweepResult {
     u8 pad_33;
 } SweepResult;
 
+/* CodeWarrior takes the address of a returned structure; standard C needs an object. */
+#if defined(__MWERKS__)
+#define ResultAddress(type, call) (&call)
+#else
+#define ResultAddress(type, call) ((type[1]){call})
+#endif
 extern int FX_Div_01ff9c84(int numer, int denom);
 extern int FX_Sqrt_01ff9cfc(int value);
 extern void VEC_Subtract_01ff9e3c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
@@ -160,7 +166,7 @@ BOOL SweepSphereAgainstPolygon_02042f54(Sphere **sphereRef, CollisionPolygon **p
     if (verticalOnly && flatPolygon) {
         useVertical = TRUE;
     }
-    dirRef = &NormalizedDirection(velocity, verticalOnly);
+    dirRef = ResultAddress(VecFx32, NormalizedDirection(velocity, verticalOnly));
     dir = *dirRef;
     edgeCount = polygon->edgeCount;
     for (i = 0; i < edgeCount; i++) {

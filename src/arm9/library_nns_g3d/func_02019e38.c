@@ -27,7 +27,6 @@ typedef enum {
     GX_FIFOINTR_COND_EMPTY        = 2
 } GXFifoIntrCond;
 void G3X_Init(void);
-extern void G3X_SetFifoIntrCond(GXFifoIntrCond cond);
 static inline void G3X_SetFifoIntrCond (GXFifoIntrCond cond)
 {
     (*( REGType32v *) (0x04000000 + 0x600)) = (((*( REGType32v *) (0x04000000 + 0x600)) & ~0xc0000000 ) |

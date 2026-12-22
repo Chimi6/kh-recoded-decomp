@@ -78,6 +78,12 @@ static inline VecFx32 NegateVecFx32Into_0203f9b0Value(const VecFx32 *src)
     return out;
 }
 #endif
+/* CodeWarrior takes the address of a returned structure; standard C needs an object. */
+#if defined(__MWERKS__)
+#define ResultAddress(type, call) (&call)
+#else
+#define ResultAddress(type, call) ((type[1]){call})
+#endif
 extern PenetrationResult func_0203fb74(void);
 extern BOOL func_0203fba4(fx32 extent, const VecFx32 *delta, const VecFx32 *axis, u8 featureId, PenetrationResult *result);
 /* func_0203ff74 is defined in the pointer form. CodeWarrior passes the result's address in r0 either way,
@@ -164,7 +170,7 @@ BOOL TestSegmentAgainstCylinder_02040ca4(CylinderShapeRef *segmentRef, CylinderS
     u8 i;
 
     if (parallel) {
-        ComputeVectorRejection_02040aec(&normal, &delta, &NormalizedVector_0203f580(&segmentHalf));
+        ComputeVectorRejection_02040aec(&normal, &delta, ResultAddress(VecFx32, NormalizedVector_0203f580(&segmentHalf)));
         if (func_0203f534(&normal)) {
             func_0204ad4cInto(&normal, &segmentHalf);
         }
@@ -192,8 +198,8 @@ BOOL TestSegmentAgainstCylinder_02040ca4(CylinderShapeRef *segmentRef, CylinderS
                 VecFx32 *axis = axes[i];
                 VecFx32 *otherHalf = halves[(u8)(i ^ 1)];
                 fx32 extent;
-                VecFx32 toNear = VectorRejection_02040aec(&AddVecFx32Into_0203f980Value(&delta, &NegateVecFx32Into_0203f9b0Value(otherHalf)), axis);
-                VecFx32 toFar = VectorRejection_02040aec(&AddVecFx32Into_0203f980Value(&delta, otherHalf), axis);
+                VecFx32 toNear = VectorRejection_02040aec(ResultAddress(VecFx32, AddVecFx32Into_0203f980Value(&delta, ResultAddress(VecFx32, NegateVecFx32Into_0203f9b0Value(otherHalf)))), axis);
+                VecFx32 toFar = VectorRejection_02040aec(ResultAddress(VecFx32, AddVecFx32Into_0203f980Value(&delta, otherHalf)), axis);
                 if (VEC_Mag_01ff9f28(&toNear) < VEC_Mag_01ff9f28(&toFar)) {
                     NormalizeVectorInto_0203f580(&normal, &toNear);
                 } else {

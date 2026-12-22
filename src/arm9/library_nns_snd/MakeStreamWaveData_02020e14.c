@@ -274,7 +274,9 @@ void MakeStreamWaveData_02020e14(LoadCommand *command)
                     u32 end;
 
                     if (blockOffsetSample == 0) {
-                        *state = *((AdpcmState *)src)++;
+                        u8 *header = src;
+                        src += sizeof(AdpcmState);
+                        *state = *(AdpcmState *)header;
                     }
 
                     end = blockOffsetSample + samples;

@@ -64,7 +64,6 @@ typedef struct NNSG2dImageProxy {
     NNSG2dVRamLocation vramLocation;
     NNSG2dImageAttr attr;
 } NNSG2dImageProxy;
-extern void InitializeVRamLocation_(NNSG2dVRamLocation * pVramLocation);
 static inline void InitializeVRamLocation_ (NNSG2dVRamLocation * pVramLocation)
 {
     int i;

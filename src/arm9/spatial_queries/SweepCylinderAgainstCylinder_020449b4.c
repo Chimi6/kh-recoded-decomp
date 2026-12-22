@@ -43,6 +43,12 @@ typedef struct Vec2Fx32 {
     fx32 y;
 } Vec2Fx32;
 
+/* CodeWarrior takes the address of a returned structure; standard C needs an object. */
+#if defined(__MWERKS__)
+#define ResultAddress(type, call) (&call)
+#else
+#define ResultAddress(type, call) ((type[1]){call})
+#endif
 extern const VecFx32 data_02053438;
 extern fx32 FX_Div_01ff9c84(fx32 numerator, fx32 denominator);
 extern void VEC_Add_01ff9e0c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
@@ -251,7 +257,7 @@ BOOL SweepCylinderAgainstCylinder_020449b4(CylinderShapeRef *refA, CylinderShape
     fx32 halfLengthA;
 
     if (parallel) {
-        GetUnitRejectionFromAxis_0204aea8Into(&axis, &delta, &Normalized(&halfA));
+        GetUnitRejectionFromAxis_0204aea8Into(&axis, &delta, ResultAddress(VecFx32, Normalized(&halfA)));
         VEC_NormalizeUnchecked_01ff9f88(&axis, &axis);
     } else {
         VEC_NormalizeUnchecked_01ff9f88(&cross, &axis);
@@ -281,9 +287,9 @@ BOOL SweepCylinderAgainstCylinder_020449b4(CylinderShapeRef *refA, CylinderShape
 
             if (AreVecsWithinRange16_0204a8f4(&side, &data_02053438)) {
                 const VecFx32 *otherHalf = halves[other];
-                const VecFx32 *nearEnd = &VecAdd(&delta, &Negated(*otherHalf));
+                const VecFx32 *nearEnd = ResultAddress(VecFx32, VecAdd(&delta, ResultAddress(VecFx32, Negated(*otherHalf))));
                 VecFx32 rejA = RejectFromAxis(nearEnd, axisI, VEC_DotProduct_01ff9e6c(nearEnd, axisI));
-                const VecFx32 *farEnd = &VecAdd(&delta, otherHalf);
+                const VecFx32 *farEnd = ResultAddress(VecFx32, VecAdd(&delta, otherHalf));
                 VecFx32 rejB = RejectFromAxis(farEnd, axisI, VEC_DotProduct_01ff9e6c(farEnd, axisI));
 
                 if (VEC_Mag_01ff9f28(&rejA) < VEC_Mag_01ff9f28(&rejB)) {
@@ -292,7 +298,7 @@ BOOL SweepCylinderAgainstCylinder_020449b4(CylinderShapeRef *refA, CylinderShape
                     axis = Normalized(&rejB);
                 }
             } else {
-                const VecFx32 *unitSide = &Normalized(&side);
+                const VecFx32 *unitSide = ResultAddress(VecFx32, Normalized(&side));
                 VecFx32 normal = *unitSide;
                 VecFx32 perp = Cross(&normal, axisI);
                 dist = VEC_DotProduct_01ff9e6c(&normal, &delta);

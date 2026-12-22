@@ -200,7 +200,7 @@ BOOL SweepSphereAgainstCylinder_02042678(CollShape *sphereShape, CollShape *cyli
         CollShape pathShape;
         CollisionSegment path = cylinder->axis;
 
-        path.end = VecSum(&path.end, &Negated(velocity));
+        path.end = VecSum(&path.end, ((VecFx32[1]){Negated(velocity)}));
         pathShape.data = &path;
         return TestSegmentAgainstSphere_0203b580(&pathShape, sphereShape, contact, ~flags & 1);
     } else {

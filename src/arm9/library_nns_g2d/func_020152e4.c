@@ -101,8 +101,6 @@ typedef enum {
     GX_OBJVRAMMODE_CHAR_1D_128K = (1 << 4 ) | (2 << 20 ),
     GX_OBJVRAMMODE_CHAR_1D_256K = (1 << 4 ) | (3 << 20 )
 } GXOBJVRamModeChar;
-extern void GX_SetOBJVRamModeChar(GXOBJVRamModeChar mode);
-extern void GXS_SetOBJVRamModeChar(GXOBJVRamModeChar mode);
 static inline void GX_SetOBJVRamModeChar (GXOBJVRamModeChar mode)
 {
     (*( REGType32v *) (0x04000000 + 0x000)) = (u32)((*( REGType32v *) (0x04000000 + 0x000)) &
