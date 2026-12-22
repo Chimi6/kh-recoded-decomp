@@ -1,6 +1,6 @@
 #include "nitro/types.h"
 
-extern unsigned int func_ov001_0208635c();
+extern unsigned int func_ov001_0208635c(unsigned int pool, int index);
 
 int func_ov020_020a2878(int entry) {
   int selected;
@@ -11,7 +11,7 @@ int func_ov020_020a2878(int entry) {
       selected = entry;
     }
     if (*(short *)(entry + 0x56) < 0) break;
-    entry = func_ov001_0208635c(*(unsigned int *)(entry + 4));
+    entry = func_ov001_0208635c(*(unsigned int *)(entry + 4), *(short *)(entry + 0x56));
   }
   return selected;
 }
