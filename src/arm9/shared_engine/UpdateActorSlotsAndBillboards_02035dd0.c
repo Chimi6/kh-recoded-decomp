@@ -9,8 +9,8 @@ struct ActorSlot {
     u16 flags;
     u8 pad_0a[0xb8 - 0x0a];
     u8 cullSphere[0x140 - 0xb8];
-    u8 cullBox[0x15c - 0x140];
-    int cullBoxState;
+    u8 cullShape[0x15c - 0x140];
+    int cullShapeState;
     u8 pad_160[0x1c0 - 0x160];
     int cullPlanes;
     u8 pad_1c4[2];
@@ -57,7 +57,7 @@ static inline void UpdateSlotList(ActorSlot *slot)
                 BOOL visible;
                 if (flags & 0x400) {
                     visible = func_ov021_020af778(slot->cullSphere, slot->cullPlanes);
-                } else if (slot->cullBoxState == -1 || func_ov021_020af738(slot->cullBox, slot->cullPlanes)) {
+                } else if (slot->cullShapeState == -1 || func_ov021_020af738(slot->cullShape, slot->cullPlanes)) {
                     visible = TRUE;
                 } else {
                     visible = FALSE;

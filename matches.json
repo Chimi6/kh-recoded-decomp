@@ -29085,7 +29085,7 @@
       "source": "src/ov053/object_factory/func_ov053_020d21e0.c",
       "source_symbol": "func_ov053_020d21e0",
       "bindings": {
-        "CreateOverlay060Object_020d2b20": "0x20d2b21",
+        "func_ov053_020d2b20": "0x20d2b21",
         "SetOverlayObjectFactory": "0x206dd85"
       }
     },
@@ -29105,7 +29105,7 @@
       "source": "src/ov054/object_factory/func_ov054_020d21e0.c",
       "source_symbol": "func_ov054_020d21e0",
       "bindings": {
-        "CreateOverlay060Object_020d362c": "0x20d362d",
+        "func_ov054_020d362c": "0x20d362d",
         "SetOverlayObjectFactory": "0x206dd85"
       }
     },
@@ -29125,7 +29125,7 @@
       "source": "src/ov055/object_factory/func_ov055_020d3720.c",
       "source_symbol": "func_ov055_020d3720",
       "bindings": {
-        "CreateOverlay060Object_020d3db4": "0x20d3db5",
+        "func_ov055_020d3db4": "0x20d3db5",
         "SetOverlayObjectFactory": "0x206dd85"
       }
     },
@@ -29145,7 +29145,7 @@
       "source": "src/ov057/object_factory/func_ov057_020d3f20.c",
       "source_symbol": "func_ov057_020d3f20",
       "bindings": {
-        "CreateOverlay060Object_020d428c": "0x20d428d",
+        "func_ov057_020d428c": "0x20d428d",
         "SetOverlayObjectFactory": "0x206dd85"
       }
     },
@@ -29165,7 +29165,7 @@
       "source": "src/ov059/object_factory/func_ov059_020c7460.c",
       "source_symbol": "func_ov059_020c7460",
       "bindings": {
-        "CreateOverlay060Object_020c7a48": "0x20c7a49",
+        "func_ov059_020c7a48": "0x20c7a49",
         "SetOverlayObjectFactory": "0x206dd85"
       }
     },
